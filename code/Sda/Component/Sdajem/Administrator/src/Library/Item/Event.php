@@ -88,11 +88,12 @@ class Event extends EventTableItem
 	public ?FittingsCollection $eventFittings;
 
 	/**
-	 * @since 1.4.0
-	 *
 	 * @param   array  $data  the event data as an array
 	 *
 	 * @return self
+	 * @throws \Exception
+	 * @since 1.4.0
+	 *
 	 */
 	public static function createFromArray(array $data = []): static
 	{

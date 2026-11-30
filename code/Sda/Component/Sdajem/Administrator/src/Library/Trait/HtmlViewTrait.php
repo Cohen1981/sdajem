@@ -7,6 +7,9 @@
 namespace Sda\Component\Sdajem\Administrator\Library\Trait;
 
 use Joomla\CMS\Document\Document;
+use Joomla\CMS\Factory;
+use Joomla\CMS\User\CurrentUserTrait;
+use Joomla\CMS\User\User;
 use Joomla\Registry\Registry;
 
 /**
@@ -17,6 +20,8 @@ use Joomla\Registry\Registry;
  */
 trait HtmlViewTrait
 {
+	use CurrentUserTrait;
+
 	/**
 	 * @var Registry
 	 * Represents the state or status, used to track or indicate conditions.
@@ -55,5 +60,16 @@ trait HtmlViewTrait
 	public function getParams():Registry|null
 	{
 		return $this->params;
+	}
+
+	/**
+	 * Retrieves the identity of the current user.
+	 *
+	 * @return User The identity of the current user.
+	 * @since 2.1.1
+	 */
+	public function getIdentity(): User
+	{
+		return $this->getCurrentUser();
 	}
 }

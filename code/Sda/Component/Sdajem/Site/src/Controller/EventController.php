@@ -131,51 +131,6 @@ class EventController extends FormController
 	}
 
 	/**
-	 * Gets the URL arguments to append to an item redirect.
-	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
-	 * @param   string   $urlVar    The name of the URL variable for the id.
-	 * @param   integer  $recordId  The primary key id for the item.
-	 *
-	 * @return  string    The arguments to append to the redirect URL.
-	 */
-	protected function getRedirectToItemAppend($recordId = null, $urlVar = 'id'): string
-	{
-		// Need to override the parent method completely.
-		$tmpl   = $this->input->get('tmpl');
-		$append = '';
-
-		// Setup redirect info.
-		if ($tmpl)
-		{
-			$append .= '&tmpl=' . $tmpl;
-		}
-
-		$append .= '&layout=edit';
-
-		if ($recordId)
-		{
-			$append .= '&' . $urlVar . '=' . (int) $recordId;
-		}
-
-		$itemId = $this->input->getInt('Itemid');
-		$return = $this->getReturnPage();
-
-		if ($itemId)
-		{
-			$append .= '&Itemid=' . $itemId;
-		}
-
-		if ($return)
-		{
-			$append .= '&return=' . base64_encode($return);
-		}
-
-		return $append;
-	}
-
-	/**
 	 * Get the return URL.
 	 * If a "return" variable has been passed in the request
 	 *
@@ -313,6 +268,7 @@ class EventController extends FormController
 	/**
 	 * Saves a working state of the planingTool
 	 *
+	 * @throws Exception
 	 * @since 1.2.0
 	 */
 	public function savePlan(): void
@@ -373,9 +329,13 @@ class EventController extends FormController
 
 				$attending->fittings = (count($attFittings) > 0) ? json_encode($attFittings) : null;
 
-				if (!$attendingForm->save($attending->toArray()))
+				try
 				{
-					$this->app->enqueueMessage(Text::_('COM_SDAJEM_ATTENDING_SAVE_ERROR'), 'error');
+					$attendingForm->save($attending->toArray());
+				}
+				catch (Exception $e)
+				{
+					$this->app->enqueueMessage(Text::_('COM_SDAJEM_ATTENDING_SAVE_ERROR' . ': ' . $e->getMessage()), 'error');
 				}
 			}
 		}

@@ -298,6 +298,7 @@ class Icon
 	 *                                  - view: The view to be used for the edit link which translates to the Controller in the task parameter.
 	 *
 	 * @return  string  The generated edit link HTML markup or an empty string if not applicable.
+	 * @throws Exception
 	 * @since   1.7.2
 	 *
 	 */

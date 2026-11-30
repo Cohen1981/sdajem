@@ -95,11 +95,12 @@ class AttendingModel extends AdminModel
 	/**
 	 * Prepare and sanitise the table prior to saving.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   AttendingTable  $table  The Table object
 	 *
 	 * @return  void
+	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	protected function prepareTable($table): void
 	{

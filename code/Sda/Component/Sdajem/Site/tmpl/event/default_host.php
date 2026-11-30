@@ -9,7 +9,6 @@
 
 defined('_JEXEC') or die();
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Sda\Component\Sdajem\Site\View\Event\HtmlView;
@@ -17,7 +16,7 @@ use Sda\Component\Sdajem\Site\View\Event\HtmlView;
 /** @var HtmlView $this */
 
 $canDo = ContentHelper::getActions('com_sdajem', 'event');
-$user  = Factory::getApplication()->getIdentity();
+$user  = $this->getIdentity();
 
 $event = $this->getItem();
 

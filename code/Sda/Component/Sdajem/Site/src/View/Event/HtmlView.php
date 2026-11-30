@@ -65,22 +65,6 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	protected ?Event $item = null;
 
 	/**
-	 * The event location if set
-	 * @var Location|null
-	 * @since 1.5.3
-	 * @deprecated use from event
-	 */
-	protected ?Location $location = null;
-
-	/**
-	 * The User object of the organizer if set
-	 * @var UserModel|null
-	 * @since 1.5.3
-	 * @deprecated use from event
-	 */
-	protected ?UserModel $organizer = null;
-
-	/**
 	 * The Contact object of the host if set
 	 * @var ContactItem|null
 	 * @since 1.5.3
@@ -94,35 +78,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	public string $return_page;
 
 	/**
-	 * Attendings to the event
-	 * @var AttendingsCollection|null
-	 * @since 1.5.3
-	 * @deprecated use from event
-	 */
-	protected ?AttendingsCollection $interests;
-
-	/**
 	 * Fittings of the users
 	 * @var FittingTableItemsCollection|null
 	 * @since 1.5.3
 	 */
 	protected ?FittingTableItemsCollection $userFittings = null;
-
-	/**
-	 * Fittings of the event
-	 * @var FittingsCollection|null
-	 * @since 1.5.3
-	 * @deprecated use from event
-	 */
-	protected ?FittingsCollection $eventFittings = null;
-
-	/**
-	 * Comments to the event
-	 * @var CommentsCollection|null
-	 * @since 1.5.3
-	 * @deprecated use from event
-	 */
-	protected ?CommentsCollection $comments = null;
 
 	/**
 	 * @var string

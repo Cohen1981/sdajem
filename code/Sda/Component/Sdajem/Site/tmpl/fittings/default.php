@@ -14,10 +14,11 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
+use Sda\Component\Sdajem\Site\View\Fittings\HtmlView;
 
 defined('_JEXEC') or die();
 
-/** @var \Sda\Component\Sdajem\Site\View\Fittings\HtmlView $this */
+/** @var HtmlView $this */
 
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('table.columns');
@@ -26,7 +27,7 @@ $wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
 
 $canChange = true;
 $canDo = ContentHelper::getActions('com_sdajem');
-$currentUser = Factory::getApplication()->getIdentity();
+$currentUser = $this->getIdentity();
 
 $listOrder = $this->escape($this->getState()->get('list.ordering'));
 $listDirn  = $this->escape($this->getState()->get('list.direction'));

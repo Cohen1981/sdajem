@@ -7,15 +7,16 @@
  * @since       1.5.3
  */
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Site\Model\UserModel;
+use Sda\Component\Sdajem\Site\View\Location\HtmlView;
 
 defined('_JEXEC') or die();
 
-/** @var \Sda\Component\Sdajem\Site\View\Location\HtmlView $this */
+/** @var HtmlView $this */
 
 $wa=$this->getDocument()->getWebAssetManager();
 $wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
@@ -23,7 +24,7 @@ $wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
 $item = $this->getItem();
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'location');
-$user = Factory::getApplication()->getIdentity();
+$user = $this->getIdentity();
 
 try
 {
@@ -71,19 +72,17 @@ if (!$user->guest)
 ?>
 
 <div class="clearfix">
-	<?php if (!empty($canEdit))
-	{
-		if ($canEdit) : ?>
-			<div class="icons float-end">
-				<?php
-				$linkParams = new \Joomla\Registry\Registry();
-				$linkParams->set('view', 'location');
-				$linkParams->set('text', 'COM_SDAJEM_EDIT_LOCATION');
-				echo HTMLHelper::_('sdajemIcon.editLink', $item, $linkParams);
-				?>
-			</div>
-		<?php endif;
-	} ?>
+
+    <?php if ($canEdit) : ?>
+        <div class="icons float-end">
+            <?php
+            $linkParams = new Registry();
+            $linkParams->set('view', 'location');
+            $linkParams->set('text', 'COM_SDAJEM_EDIT_LOCATION');
+            echo HTMLHelper::_('sdajemIcon.editLink', $item, $linkParams);
+            ?>
+        </div>
+    <?php endif;?>
     <h1><?php echo $item->title; ?></h1>
     <p><?php echo $item->street; ?></p>
     <p><?php echo $item->postalCode; ?></p>

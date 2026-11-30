@@ -155,7 +155,7 @@ class EventModel extends AdminModel
 			}
 			catch (FilesystemException $e)
 			{
-				echo Text::sprintf(
+				echo $e->getCode() . ': ' . $e->getMessage() . ' - ' . Text::sprintf(
 						'FILES_JOOMLA_ERROR_FILE_FOLDER', $eventItem->alias
 					) . '<br>';
 			}
@@ -306,9 +306,15 @@ class EventModel extends AdminModel
 
 		foreach ($recipientsUsers as $recipientUser)
 		{
-			$mailer->addRecipient(
-				$userFactory->loadUserById($recipientUser)->email
-			);
+			$user = $userFactory->loadUserById($recipientUser);
+
+			// the creator of the event should not receive the email
+			if ($user->id !== $event->created_by)
+			{
+				$mailer->addRecipient(
+					$userFactory->loadUserById($recipientUser)->email
+				);
+			}
 		}
 
 		// Set subject, and body of the email
@@ -340,9 +346,18 @@ class EventModel extends AdminModel
 		}
 		catch (Exception $e)
 		{
-			Factory::getApplication()->enqueueMessage(
-				$e->getMessage(), 'error'
-			);
+			if ($e->getCode() == 2)
+			{
+				Factory::getApplication()->enqueueMessage(
+					$e->getMessage(), 'info'
+				);
+			}
+			else
+			{
+				Factory::getApplication()->enqueueMessage(
+					$e->getCode() . ': ' . $e->getMessage(), 'error'
+				);
+			}
 		}
 	}
 }

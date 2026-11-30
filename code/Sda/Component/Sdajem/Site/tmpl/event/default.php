@@ -9,7 +9,6 @@
 
 defined('_JEXEC') or die();
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -32,11 +31,9 @@ $wa->useScript('bootstrap.collapse');
 $wa->useScript('joomla.dialog-autocreate');
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'event');
-$user = Factory::getApplication()->getIdentity();
+$user = $this->getIdentity();
 
 $event = $this->getItem();
-
-$canEdit = false;
 
 try
 {
@@ -44,6 +41,7 @@ try
 }
 catch (Exception $e)
 {
+    $canEdit = false;
 }
 
 $tparams = $this->getParams();
@@ -54,9 +52,7 @@ $host = (($this->getHost()) ?? null);
 
 $uAdressString = null;
 
-$currentUser = Factory::getApplication()->getIdentity();
-
-if ($currentUser->guest)
+if ($user->guest)
 {
     $icsDownloadable = $tparams->get('sda_ics_open_download', false);
 }
@@ -83,9 +79,9 @@ else
                     echo $event->getEnd();
                     ?>
                 </h4>
-                <?php if (!$currentUser->guest) : ?>
+                <?php if (!$user->guest) : ?>
                 <h5>
-	                <?php if ($currentUser->id == $event->organizerId || $canDo->get('core.manage')) : ?>
+	                <?php if ($user->id == $event->organizerId || $canDo->get('core.manage')) : ?>
 
 		                <?php
 		                $class = $event->eventStatusEnum->getStatusColorClass();

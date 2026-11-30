@@ -174,12 +174,12 @@ $templatePath = 'templates/' . $this->template;
 
 
 
-        <?php if ($this->countModules('menu', true) || $this->countModules('search', true)) : ?>
+        <?php if ($this->countModules('menu', true) || $this->countModules('login', true)) : ?>
             <div class="grid-child container-nav">
                 <?php if ($this->countModules('menu', true)) : ?>
                     <jdoc:include type="modules" name="menu" style="none" />
                 <?php endif; ?>
-	            <?php if ($this->countModules('search', true)) : ?>
+	            <?php if ($this->countModules('login', true)) : ?>
 
                     <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSearch" aria-expanded="false" aria-controls="collapseSearch">
 	                    <?php if(Factory::getApplication()->getIdentity()->guest) : ?>
@@ -193,7 +193,7 @@ $templatePath = 'templates/' . $this->template;
 	            <?php endif; ?>
             </div>
             <div class="container-search collapse grid-child-search" id="collapseSearch">
-                <jdoc:include type="modules" name="search" style="none" />
+                <jdoc:include type="modules" name="login" style="none" />
             </div>
         <?php endif; ?>
     </header>

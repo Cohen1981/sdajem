@@ -80,6 +80,7 @@ class LocationController extends FormController
 	 * Redirects the user to the return page after the process.
 	 *
 	 * @return  boolean  True on successful execution.
+	 * @throws \Exception
 	 * @since   1.5.3
 	 */
 	public function delete(): bool

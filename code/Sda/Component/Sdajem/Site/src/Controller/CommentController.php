@@ -52,6 +52,15 @@ class CommentController extends FormController
 		$this->app->setUserState('com_sdajem.callContext', $this->input->get('callContext', ''));
 	}
 
+	/**
+	 * @param $key
+	 * @param $urlVar
+	 *
+	 * @return bool
+	 *
+	 * @throws \Exception
+	 * @since version
+	 */
 	public function save($key = null, $urlVar = null)
 	{
 		$data = $this->input->post->get('jform', [], 'array');

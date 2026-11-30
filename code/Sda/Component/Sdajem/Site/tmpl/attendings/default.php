@@ -115,7 +115,7 @@ $items = $this->getItems();
 
                                     </td>
 									<td class="small d-none d-md-table-cell">
-										<?php if ($canDo->get('core.edit') || ($canDo->get('core.edit.own') && $item->users_user_id == Factory::getApplication()->getIdentity()->id)) : ?>
+										<?php if ($canDo->get('core.edit') || ($canDo->get('core.edit.own') && $item->users_user_id == $this->getIdentity()->id)) : ?>
 											<div class="icons">
 												<?php
 												$linkParams = new Registry();
