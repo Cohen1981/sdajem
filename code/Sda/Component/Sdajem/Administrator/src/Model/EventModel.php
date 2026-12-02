@@ -22,6 +22,7 @@ use Joomla\Registry\Registry;
 use Joomla\Utilities\ArrayHelper;
 use Sda\Component\Sdajem\Administrator\Library\Item\EventTableItem;
 use Sda\Component\Sdajem\Administrator\Table\EventTable;
+use Sda\Component\Sdajem\Site\Model\AttendingModel;
 use stdClass;
 use function defined;
 
@@ -175,19 +176,56 @@ class EventModel extends AdminModel
 	 */
 	public function save($data): bool
 	{
+		// try to get an id from the post data
+		$table      = $this->getTable();
+		$key   = $table->getKeyName();
+		$pk    = $data[$key] ?? (int) $this->getState($this->getName() . '.id');
+
+		// if an id is found
+		if ($pk > 0)
+		{
+			// get the event item and old start year
+			$event = $this->getItem();
+			$startYear = date('Y', strtotime($event->startDateTime));
+
+			// if the start year has changed we handle the event as a new event
+			if ((int)date('Y', strtotime($data['startDateTime'])) === (int)$startYear + 1)
+			{
+				// delete all old attendings to the event
+				$attendingsModel = new AttendingsModel();
+				$attendings = $attendingsModel->getAttendingIdsToEvent($event->id);
+
+				if($attendings)
+				{
+					$attendingModel = new AttendingModel();
+					$delStatus = $attendingModel->delete($attendings);
+				}
+
+				// clear the svg data
+				$data['svg'] = '';
+
+				// set the edit as new flag
+				$editAsNew = true;
+			}
+		}
+
 		$return = parent::save($data);
 
 		if ($return)
 		{
-			$id        = ($this->state->get('eventform.id')) ??
-				$this->state->get('event.id');
+			$id = ($this->state->get('eventform.id')) ?? $this->state->get('event.id');
 			$eventItem = $this->getItem($id);
 			$this->makeIcal($eventItem);
 
-			$new             = ($this->state->get('eventform.new')) ??
-				$this->state->get('event.new');
+			$new = ($this->state->get('eventform.new')) ?? $this->state->get('event.new');
+
+			// update the new flag if editAsNew is set
+			$new = (isset($editAsNew)) ? $editAsNew : $new;
+
+			// get the component params
 			$componentParams = ComponentHelper::getParams('com_sdajem');
 
+			// send mail if new event and mail setting is enabled
 			if ($new && $componentParams->get('sda_mail_on_new_event'))
 			{
 				$this->sendMail($eventItem, $componentParams);

@@ -363,25 +363,15 @@ class AttendingController extends FormController
 		{
 			try
 			{
-				$send = $mailer->Send(); // Attempt to send the email
+				$mailer->Send(); // Attempt to send the email
 
-				if ($send !== true)
-				{
-					Factory::getApplication()->enqueueMessage(
-						'Error: ' . $send->__toString()
-					); // Display error message if sending fails
-				}
-				else
-				{
-					Factory::getApplication()->enqueueMessage(
+				Factory::getApplication()->enqueueMessage(
 						Text::_('SDA_EMAIL_EVENT_SUCCESS'), 'info'
 					);
-				}
 			}
 			catch (Exception $e)
 			{
-				$this->app->enqueueMessage($e->getMessage(), 'error'
-				);
+				$this->app->enqueueMessage($e->getCode() . ': ' . $e->getMessage(), 'error');
 			}
 		}
 	}
