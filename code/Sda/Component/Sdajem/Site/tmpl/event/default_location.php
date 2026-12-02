@@ -20,7 +20,7 @@ defined('_JEXEC') or die();
 /** @var HtmlView $this */
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'location');
-$user = Factory::getApplication()->getIdentity();
+$user = $this->getIdentity();
 $tparams = $this->getParams();
 
 $location = (($this->getLocation()) ?? null);
@@ -107,5 +107,6 @@ if (!$user->guest)
 		<p><?php echo $location->street; ?></p>
 		<p><?php echo $location->postalCode; ?></p>
 		<p><?php echo $location->city; ?></p>
+        <p><?php echo $location->description; ?></p>
 	</div>
 </div>

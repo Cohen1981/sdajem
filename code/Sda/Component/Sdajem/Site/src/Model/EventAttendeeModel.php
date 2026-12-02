@@ -58,6 +58,7 @@ class EventAttendeeModel extends UserModel
 	 *
 	 * @param   Attending  $data  An object containing the necessary data for initialization.
 	 *
+	 * @throws \Exception
 	 * @since 1.5.3
 	 */
 	public function __construct(Attending $data)

@@ -9,7 +9,6 @@
 
 defined('_JEXEC') or die();
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -26,7 +25,7 @@ $wa->getRegistry()->addExtensionRegistryFile('com_sdajem');
 $wa->registerAndUseScript('com_sdajem.checkbox', 'com_sdajem/checkbox.js');
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'attendings');
-$user = Factory::getApplication()->getIdentity();
+$user = $this->getIdentity();
 $tparams = $this->getParams();
 $tparams->set('callContext', 'event.attending');
 

@@ -48,6 +48,7 @@ class UserModel
 	 *
 	 * @param   int|null  $userId  The ID of the user to load. If null, no user data will be loaded.
 	 *
+	 * @throws \Exception
 	 * @since 1.0.0
 	 */
 	public function __construct(int|null $userId = null)

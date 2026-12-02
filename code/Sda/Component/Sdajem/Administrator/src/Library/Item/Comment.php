@@ -28,6 +28,7 @@ class Comment extends CommentTableItem
 	 * @param   array  $data  The array containing data to populate the class properties.
 	 *
 	 * @return static Returns an instance of the class populated with the provided data.
+	 * @throws \Exception
 	 * @since 1.5.3
 	 */
 	public static function createFromArray(array $data = []): static

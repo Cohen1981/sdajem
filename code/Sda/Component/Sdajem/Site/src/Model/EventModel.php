@@ -31,6 +31,7 @@ class EventModel extends \Sda\Component\Sdajem\Administrator\Model\EventModel
 	 *
 	 * @return Event The event item containing all relevant data, including its metadata, location, organizer, and statistics
 	 *                       such as attendee counts and feedback.
+	 * @throws \Exception
 	 * @since   1.5.3
 	 */
 	public function getItem($pk = null): Event

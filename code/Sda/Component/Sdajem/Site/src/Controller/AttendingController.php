@@ -129,6 +129,7 @@ class AttendingController extends FormController
 	 * @param   IntAttStatusEnum  $attStatus
 	 *
 	 * @throws Exception
+	 *
 	 * @since 1.6.2
 	 */
 	private function setAttending(
@@ -143,7 +144,7 @@ class AttendingController extends FormController
 		{
 			$pks[0] = $this->input->get('event_id');
 		}
-		// if called from another function we assume $ecentId is set
+		// if called from another function we assume $eventId is set
 		elseif ($eventId !== null)
 		{
 			$pks[0] = $eventId;
@@ -164,7 +165,7 @@ class AttendingController extends FormController
 			}
 			else
 			{
-				$currUser = Factory::getApplication()->getIdentity();
+					$currUser = Factory::getApplication()->getIdentity();
 			}
 
 			foreach ($pks as $id)
@@ -234,7 +235,14 @@ class AttendingController extends FormController
 	 */
 	public function guest($eventId = null, $userId = null): void
 	{
-		$this->setAttending($eventId, $userId, IntAttStatusEnum::GUEST);
+		try
+		{
+			$this->setAttending($eventId, $userId, IntAttStatusEnum::GUEST);
+		}
+		catch (Exception $e)
+		{
+			$this->app->enqueueMessage($e->getMessage(), 'error');
+		}
 	}
 
 	/**
@@ -266,42 +274,6 @@ class AttendingController extends FormController
 	protected function allowEdit($data = [], $key = 'id')
 	{
 		return !$this->app->getIdentity()->guest;
-	}
-
-	/**
-	 * Gets the URL arguments to append to an item redirect.
-	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
-	 * @param   string   $urlVar    The name of the URL variable for the id.
-	 * @param   integer  $recordId  The primary key id for the item.
-	 *
-	 * @return  string    The arguments to append to the redirect URL.
-	 */
-	protected function getRedirectToItemAppend($recordId = 0, $urlVar = 'id')
-	{
-		// Need to override the parent method completely.
-		$tmpl   = $this->input->get('tmpl');
-		$append = '';
-		// Setup redirect info.
-		if ($tmpl)
-		{
-			$append .= '&tmpl=' . $tmpl;
-		}
-		$append .= '&layout=edit';
-		$append .= '&' . $urlVar . '=' . (int) $recordId;
-		$itemId = $this->input->getInt('Itemid');
-		$return = $this->getReturnPage();
-		if ($itemId)
-		{
-			$append .= '&Itemid=' . $itemId;
-		}
-		if ($return)
-		{
-			$append .= '&return=' . base64_encode($return);
-		}
-
-		return $append;
 	}
 
 	/**
@@ -391,25 +363,15 @@ class AttendingController extends FormController
 		{
 			try
 			{
-				$send = $mailer->Send(); // Attempt to send the email
+				$mailer->Send(); // Attempt to send the email
 
-				if ($send !== true)
-				{
-					Factory::getApplication()->enqueueMessage(
-						'Error: ' . $send->__toString()
-					); // Display error message if sending fails
-				}
-				else
-				{
-					Factory::getApplication()->enqueueMessage(
+				Factory::getApplication()->enqueueMessage(
 						Text::_('SDA_EMAIL_EVENT_SUCCESS'), 'info'
 					);
-				}
 			}
 			catch (Exception $e)
 			{
-				$this->app->enqueueMessage($e->getMessage(), 'error'
-				);
+				$this->app->enqueueMessage($e->getCode() . ': ' . $e->getMessage(), 'error');
 			}
 		}
 	}

@@ -18,7 +18,7 @@ use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlListViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
-use Sda\Component\Sdajem\Site\Model\FittingsModel;
+use Sda\Component\Sdajem\Administrator\Model\FittingsModel;
 
 /**
  * @since 1.5.3

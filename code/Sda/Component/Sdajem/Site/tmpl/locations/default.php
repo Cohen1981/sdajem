@@ -9,7 +9,6 @@
  * @license     A "Slug" license name e.g. GPL2
  */
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
@@ -17,8 +16,9 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
+use Sda\Component\Sdajem\Site\View\Locations\HtmlView;
 
-/** @var \Sda\Component\Sdajem\Site\View\Locations\HtmlView $this */
+/** @var HtmlView $this */
 
 defined('_JEXEC') or die();
 
@@ -30,6 +30,7 @@ $wa->useScript('form.validate');
 $wa->getRegistry()->addExtensionRegistryFile('com_sdajem');
 $wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
 
+$user = $this->getIdentity();
 $canChange = true;
 $canDo = ContentHelper::getActions('com_sdajem');
 
@@ -85,7 +86,7 @@ $params = new Registry($state->get('params'));
 							</caption>
 							<thead>
 							<tr>
-                                <?php if (!Factory::getApplication()->getIdentity()->guest) :?>
+                                <?php if (!$user->guest) :?>
                                     <td style="width:1%" class="text-center d-sm-table-cell d-none">
                                         <?php echo HTMLHelper::_('grid.checkall'); ?>
                                     </td>
@@ -104,7 +105,7 @@ $params = new Registry($state->get('params'));
                             foreach ($items as $i => $item) :
 								?>
 								<tr class="row<?php echo $i % 2; ?>">
-                                    <?php if (!Factory::getApplication()->getIdentity()->guest) :?>
+                                    <?php if (!$user->guest) :?>
                                         <td class="text-center d-sm-table-cell d-none">
                                             <?php echo HTMLHelper::_('grid.id', $i, $item->id); ?>
                                         </td>
@@ -120,7 +121,7 @@ $params = new Registry($state->get('params'));
 										<?php echo $item->postalCode; ?>
                                     </td>
 									<td class="small d-none d-md-table-cell">
-										<?php if ($canDo->get('core.edit') || ($canDo->get('core.edit.own') && $item->created_by == Factory::getApplication()->getIdentity()->id)): ?>
+										<?php if ($canDo->get('core.edit') || ($canDo->get('core.edit.own') && $item->created_by == $user->id)): ?>
 											<div class="icons">
                                                 <?php
                                                 $linkParams = new Registry();

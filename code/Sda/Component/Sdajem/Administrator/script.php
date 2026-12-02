@@ -92,7 +92,7 @@ return new class () implements ServiceProviderInterface {
 							return false;
 						}
 					}
-					echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_PREFLIGHT');
+					//echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_PREFLIGHT');
 
 					return true;
 				}
@@ -108,6 +108,7 @@ return new class () implements ServiceProviderInterface {
 					{
 						try
 						{
+							$this->app->enqueueMessage(Text::_('COM_SDAJEM_SETTING_UP_PLANING_TOOL'));
 							$this->app->enqueueMessage(
 								Text::_('COM_SDAJEM_CREATING_FOLDER')
 								. $destinationFolder

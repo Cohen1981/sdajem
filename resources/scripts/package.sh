@@ -1,16 +1,3 @@
-config_read_file() {
-    (grep -E "^${2}=" -m 1 "${1}" 2>/dev/null || echo "VAR=__UNDEFINED__") | head -n 1 | cut -d '=' -f 2-;
-}
-
-config_get() {
-  # .env when started in make context. Else change to ../../.env
-    val="$(config_read_file "${PWD}"/.env "${1}")";
-    if [ "${val}" = "__UNDEFINED__" ]; then
-        val="$(config_read_file config.cfg.defaults "${1}")";
-    fi
-    printf -- "%s" "${val%%[[:cntrl:]]}";
-}
-
 upper_first ()
 {
     printf "$1" | cut -c1 -z | tr -d '\0' | tr [:lower:] [:upper:]
@@ -24,8 +11,8 @@ packageDir="${PWD}"/resources/packages;
 rm -rf "${packageDir}";
 mkdir -p "${PWD}"/tmp "${packageDir}";
 
-namespaceRoot="$(config_get NAMESPACE_ROOT)";
-components="$(config_get COMPONENTS)";
+namespaceRoot="${NAMESPACE_ROOT}";
+components="${COMPONENTS}";
 if [ "${components}" != "__UNDEFINED__" ]; then
 
   tmpDir="${PWD}"/tmp/comp;
@@ -55,7 +42,7 @@ if [ "${components}" != "__UNDEFINED__" ]; then
   done
 fi
 
-templates="$(config_get SITE_TEMPLATES)";
+templates="${SITE_TEMPLATES}";
 if [ "${templates}" != "__UNDEFINED__" ]; then
 
   tmpDir="${PWD}"/tmp/tmpl

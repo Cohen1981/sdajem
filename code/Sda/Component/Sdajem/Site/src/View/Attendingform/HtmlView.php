@@ -50,7 +50,7 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 * @var    string
 	 * @since  __DEPLOY_VERSION__
 	 */
-	public $return_page;
+	public string $return_page;
 	/**
 	 * @var    string
 	 * @since  __DEPLOY_VERSION__
@@ -71,14 +71,14 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
-	 * @return  mixed|void  A string if successful, otherwise an Error object.
+	 * @return  void  A string if successful, otherwise an Error object.
 	 *
 	 * @throws Exception
 	 * @since  __DEPLOY_VERSION__
 	 */
 	public function display($tpl = null)
 	{
-		$user = Factory::getApplication()->getIdentity();
+		$user = $this->getIdentity();
 		$app  = Factory::getApplication();
 		/** @var AttendingformModel $model */
 		$model = $this->getModel();
@@ -122,11 +122,11 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 *
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected function _prepareDocument()
+	protected function _prepareDocument() : void
 	{
 		$app   = Factory::getApplication();
 		$menus = $app->getMenu();
-		$title = null;
+
 		// Because the application sets a default page title,
 		// we need to get it from the menu item itself
 		$menu = $menus->getActive();

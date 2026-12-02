@@ -47,7 +47,7 @@ if ($saveOrder && !empty($items))
 }
 
 $params = ComponentHelper::getParams('com_sdajem');
-$currentUser = Factory::getApplication()->getIdentity();
+$currentUser = $this->getIdentity();
 
 $userAuthorizedViewLevels = $currentUser->getAuthorisedViewLevels();
 

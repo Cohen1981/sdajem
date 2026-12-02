@@ -9,7 +9,6 @@
 
 defined('_JEXEC') or die();
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -24,7 +23,7 @@ $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('form.validate');
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'event');
-$user = Factory::getApplication()->getIdentity();
+$user = $this->getIdentity();
 $tparams = $this->getParams();
 
 $event = $this->getItem();
