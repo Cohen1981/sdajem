@@ -1,3 +1,5 @@
+#!/bin/bash
+
 upper_first ()
 {
     printf "$1" | cut -c1 -z | tr -d '\0' | tr [:lower:] [:upper:]
@@ -29,6 +31,8 @@ if [ "${components}" != "__UNDEFINED__" ]; then
     cp -rf "${sources}"/media/com_"${component}" "${tmpDir}"/media;
     # copy the component.xml
     cp -f "${tmpDir}"/administrator/components/com_"${component}"/"${component}".xml "${tmpDir}"/;
+    # copy script.php
+    cp -f "${tmpDir}"/administrator/components/com_"${component}"/script.php "${tmpDir}"/
 
     # make the zip
     cd "${tmpDir}" || exit;

@@ -67,6 +67,30 @@ return new class () implements ServiceProviderInterface {
 				{
 					$this->app->enqueueMessage(Text::_('COM_SDAJEM_INSTALLERSCRIPT_UNINSTALL'));
 
+					$folder = '/images/lagerplanung';
+
+					$status = [
+						'files_exist'     => [],
+						'folders_exist'   => [],
+						'files_deleted'   => [],
+						'folders_deleted' => [],
+						'files_errors'    => [],
+						'folders_errors'  => [],
+					];
+
+					if (is_dir(JPATH_ROOT . $folder)) {
+						$this->app->enqueueMessage(Text::_('COM_SDAJEM_DELETING_FILES_ON_UNINSTALL'));
+						$status['folders_exist'][] = $folder;
+
+						if (Folder::delete(JPATH_ROOT . $folder)) {
+							$status['folders_deleted'][] = $folder;
+						} else {
+							$status['folders_errors'][] = \sprintf('Error on deleting file or folder %s', $folder);
+						}
+
+					}
+					// ToDo need to delete the lagerplanung folder in images
+
 					return true;
 				}
 
@@ -92,43 +116,49 @@ return new class () implements ServiceProviderInterface {
 							return false;
 						}
 					}
-					//echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_PREFLIGHT');
+					echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_PREFLIGHT');
 
 					return true;
 				}
 
 				public function postflight(string $type, InstallerAdapter $adapter): bool
 				{
-					$this->app->enqueueMessage(Text::_('COM_SDAJEM_INSTALLERSCRIPT_POSTFLIGHT'));
-
-					$destinationFolder = JPATH_SITE . '/' . "images/lagerplanung";
-					$sourceFolder = JPATH_SITE . '/media/com_sdajem/images/lagerplanung';
-
-					if(is_dir($sourceFolder) && !is_dir($destinationFolder))
+					echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_POSTFLIGHT');
+					if ($type === 'install' || $type === 'discover_install')
 					{
+						$destinationFolder = JPATH_SITE . '/' . "images/lagerplanung";
+						$sourceFolder      = JPATH_SITE . '/media/com_sdajem/images/lagerplanung';
+
+						if (is_dir($sourceFolder) && !is_dir($destinationFolder))
+						{
+							try
+							{
+								$this->app->enqueueMessage(Text::_('COM_SDAJEM_SETTING_UP_PLANING_TOOL'));
+								$this->app->enqueueMessage(
+									Text::_('COM_SDAJEM_CREATING_FOLDER')
+									. $destinationFolder
+								);
+								Folder::create($destinationFolder);
+							}
+							catch (FilesystemException $e)
+							{
+								$this->app->enqueueMessage($e->getMessage(), 'error');
+							}
+						}
+
 						try
 						{
-							$this->app->enqueueMessage(Text::_('COM_SDAJEM_SETTING_UP_PLANING_TOOL'));
 							$this->app->enqueueMessage(
-								Text::_('COM_SDAJEM_CREATING_FOLDER')
+								Text::_('COM_SDAJEM_FILES_COPY') . $sourceFolder
+								. ' -> '
 								. $destinationFolder
 							);
-							Folder::create($destinationFolder);
-						} catch (FilesystemException $e) {
+							Folder::copy($sourceFolder, $destinationFolder, null, true, true);
+						}
+						catch (FilesystemException $e)
+						{
 							$this->app->enqueueMessage($e->getMessage(), 'error');
 						}
-					}
-
-					try
-					{
-						$this->app->enqueueMessage(
-							Text::_('COM_SDAJEM_FILES_COPY') . $sourceFolder
-							. ' -> '
-							. $destinationFolder
-						);
-						Folder::copy($sourceFolder, $destinationFolder,null,true,true);
-					} catch (FilesystemException $e) {
-						$this->app->enqueueMessage($e->getMessage(), 'error');
 					}
 
 					if ($type === 'update')
