@@ -1,5 +1,4 @@
 #!/bin/bash
-
 upper_first ()
 {
     printf "$1" | cut -c1 -z | tr -d '\0' | tr [:lower:] [:upper:]
