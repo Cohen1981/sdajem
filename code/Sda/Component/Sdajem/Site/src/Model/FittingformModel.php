@@ -1,9 +1,9 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -35,8 +35,8 @@ class FittingformModel extends FittingModel
 	/**
 	 * Get the return URL.
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string  The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	public function getReturnPage()
 	{
@@ -64,9 +64,9 @@ class FittingformModel extends FittingModel
 	 * Method to auto-populate the model state.
 	 * Note. Calling getState in this method will result in recursion.
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  void
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function populateState()
 	{
@@ -87,14 +87,14 @@ class FittingformModel extends FittingModel
 	/**
 	 * Method to get a table object, load it if necessary.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $name     The table name. Optional.
 	 * @param   string  $prefix   The class prefix. Optional.
 	 * @param   array   $options  Configuration array for model. Optional.
 	 *
 	 * @return  Table  A Table object
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function getTable($name = 'Fitting', $prefix = 'Administrator', $options = [])
 	{

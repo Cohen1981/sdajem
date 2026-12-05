@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -44,13 +44,13 @@ class EventModel extends AdminModel
 	public $typeAlias = 'com_sdajem.event';
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   boolean  $loadData  If true, the form is loaded with data from the database. Default is true.
 	 * @param   array    $data      The data to populate the form with. Default is an empty array.
 	 *
 	 * @return Form|false
 	 * @throws Exception
+	 * @since 1.0.0
+	 *
 	 */
 	public function getForm($data = array(), $loadData = true): Form|false
 	{
@@ -76,7 +76,9 @@ class EventModel extends AdminModel
 
 	/**
 	 * Method to get a single record.
-	 * @param   int|null       $pk The id of the primary key.
+	 *
+	 * @param   int|null  $pk  The id of the primary key.
+	 *
 	 * @return  EventTableItem
 	 * @since 1.0.0
 	 */
@@ -84,12 +86,13 @@ class EventModel extends AdminModel
 	{
 		return EventTableItem::createFromObject(parent::getItem($pk));
 	}
+
 	/**
 	 * Method to get the data that should be injected in the form.
 	 *
-	 * @since   1.0.0
 	 * @return  EventTableItem  The data for the form.
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function loadFormData(): EventTableItem
 	{
@@ -117,12 +120,12 @@ class EventModel extends AdminModel
 	/**
 	 * Prepare and sanitise the table prior to saving.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   EventTable  $table  The Table object
 	 *
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	protected function prepareTable($table): void
 	{
@@ -177,7 +180,7 @@ class EventModel extends AdminModel
 	public function save($data): bool
 	{
 		// try to get an id from the post data
-		$table      = $this->getTable();
+		$table = $this->getTable();
 		$key   = $table->getKeyName();
 		$pk    = $data[$key] ?? (int) $this->getState($this->getName() . '.id');
 
@@ -185,20 +188,20 @@ class EventModel extends AdminModel
 		if ($pk > 0)
 		{
 			// get the event item and old start year
-			$event = $this->getItem();
+			$event     = $this->getItem();
 			$startYear = date('Y', strtotime($event->startDateTime));
 
 			// if the start year has changed we handle the event as a new event
-			if ((int)date('Y', strtotime($data['startDateTime'])) === (int)$startYear + 1)
+			if ((int) date('Y', strtotime($data['startDateTime'])) === (int) $startYear + 1)
 			{
 				// delete all old attendings to the event
 				$attendingsModel = new AttendingsModel();
-				$attendings = $attendingsModel->getAttendingIdsToEvent($event->id);
+				$attendings      = $attendingsModel->getAttendingIdsToEvent($event->id);
 
-				if($attendings)
+				if ($attendings)
 				{
 					$attendingModel = new AttendingModel();
-					$delStatus = $attendingModel->delete($attendings);
+					$delStatus      = $attendingModel->delete($attendings);
 				}
 
 				// clear the svg data
@@ -213,7 +216,7 @@ class EventModel extends AdminModel
 
 		if ($return)
 		{
-			$id = ($this->state->get('eventform.id')) ?? $this->state->get('event.id');
+			$id        = ($this->state->get('eventform.id')) ?? $this->state->get('event.id');
 			$eventItem = $this->getItem($id);
 			$this->makeIcal($eventItem);
 
@@ -323,7 +326,8 @@ class EventModel extends AdminModel
 	 * @since 1.7.3
 	 */
 	private function sendMail(EventTableItem $event, Registry $componentParams
-	): void {
+	): void
+	{
 		$mailer = Factory::getContainer()->get(MailerFactoryInterface::class)
 			->createMailer();
 

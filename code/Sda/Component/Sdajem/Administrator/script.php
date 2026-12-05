@@ -14,6 +14,7 @@ use Joomla\Filesystem\Folder;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
+
 // phpcs:enable PSR1.Files.SideEffects
 
 return new class () implements ServiceProviderInterface {
@@ -79,13 +80,17 @@ return new class () implements ServiceProviderInterface {
 						'folders_errors'  => [],
 					];
 
-					if (is_dir(JPATH_ROOT . $folder)) {
+					if (is_dir(JPATH_ROOT . $folder))
+					{
 						$this->app->enqueueMessage(Text::_('COM_SDAJEM_DELETING_FILES_ON_UNINSTALL'));
 						$status['folders_exist'][] = $folder;
 
-						if (Folder::delete(JPATH_ROOT . $folder)) {
+						if (Folder::delete(JPATH_ROOT . $folder))
+						{
 							$status['folders_deleted'][] = $folder;
-						} else {
+						}
+						else
+						{
 							$status['folders_errors'][] = \sprintf('Error on deleting file or folder %s', $folder);
 						}
 
@@ -96,23 +101,28 @@ return new class () implements ServiceProviderInterface {
 
 				public function preflight(string $type, InstallerAdapter $adapter): bool
 				{
-					if ($type !== 'uninstall') {
+					if ($type !== 'uninstall')
+					{
 						// Check for the minimum PHP version before continuing
-						if (!empty($this->minimumPHPVersion) && version_compare(PHP_VERSION, $this->minimumPHPVersion, '<')) {
+						if (!empty($this->minimumPHPVersion) && version_compare(PHP_VERSION, $this->minimumPHPVersion, '<'))
+						{
 							Log::add(
 								Text::sprintf('JLIB_INSTALLER_MINIMUM_PHP', $this->minimumPHPVersion),
 								Log::WARNING,
 								'jerror'
 							);
+
 							return false;
 						}
 						// Check for the minimum Joomla version before continuing
-						if (!empty($this->minimumJoomlaVersion) && version_compare(JVERSION, $this->minimumJoomlaVersion, '<')) {
+						if (!empty($this->minimumJoomlaVersion) && version_compare(JVERSION, $this->minimumJoomlaVersion, '<'))
+						{
 							Log::add(
 								Text::sprintf('JLIB_INSTALLER_MINIMUM_JOOMLA', $this->minimumJoomlaVersion),
 								Log::WARNING,
 								'jerror'
 							);
+
 							return false;
 						}
 					}
@@ -170,8 +180,8 @@ return new class () implements ServiceProviderInterface {
 				/**
 				 * Delete files that should not exist
 				 *
-				 * @param bool  $dryRun          If set to true, will not actually delete files, but just report their status for use in CLI
-				 * @param bool  $suppressOutput   Set to true to suppress echoing any errors, and just return the $status array
+				 * @param   bool  $dryRun          If set to true, will not actually delete files, but just report their status for use in CLI
+				 * @param   bool  $suppressOutput  Set to true to suppress echoing any errors, and just return the $status array
 				 *
 				 * @return  array
 				 * @since 2.0.2
@@ -189,7 +199,7 @@ return new class () implements ServiceProviderInterface {
 
 					$files = [
 						// FROM 2.1.2 to 2.2.0
-						'/components/sdajem/src/Dispatcher/Dispatcher.php'
+						'/components/com_sdajem/Dispatcher/Dispatcher.php'
 						// From 6.2.0-beta2 to 6.2.0-beta3
 						//'/media/vendor/tinymce/langs/cy.min.js',
 						//'/media/vendor/tinymce/langs/cy.min.js.gz',
@@ -197,7 +207,7 @@ return new class () implements ServiceProviderInterface {
 
 					$folders = [
 						// FROM 2.1.2 to 2.2.0
-						'/components/sdajem/src/Dispatcher'
+						'/components/com_sdajem/Dispatcher'
 						// From 5.x to 6.0
 						//'/libraries/vendor/voku/portable-utf8/src/voku/helper/data',
 					];
@@ -205,28 +215,40 @@ return new class () implements ServiceProviderInterface {
 					$status['files_checked']   = $files;
 					$status['folders_checked'] = $folders;
 
-					foreach ($files as $file) {
-						if (is_file(JPATH_ROOT . $file)) {
+					foreach ($files as $file)
+					{
+						if (is_file(JPATH_ROOT . $file))
+						{
 							$status['files_exist'][] = $file;
 
-							if ($dryRun === false) {
-								if (File::delete(JPATH_ROOT . $file)) {
+							if ($dryRun === false)
+							{
+								if (File::delete(JPATH_ROOT . $file))
+								{
 									$status['files_deleted'][] = $file;
-								} else {
+								}
+								else
+								{
 									$status['files_errors'][] = \sprintf('Error on deleting file or folder %s', $file);
 								}
 							}
 						}
 					}
 
-					foreach ($folders as $folder) {
-						if (is_dir(JPATH_ROOT . $folder)) {
+					foreach ($folders as $folder)
+					{
+						if (is_dir(JPATH_ROOT . $folder))
+						{
 							$status['folders_exist'][] = $folder;
 
-							if ($dryRun === false) {
-								if (Folder::delete(JPATH_ROOT . $folder)) {
+							if ($dryRun === false)
+							{
+								if (Folder::delete(JPATH_ROOT . $folder))
+								{
 									$status['folders_deleted'][] = $folder;
-								} else {
+								}
+								else
+								{
 									$status['folders_errors'][] = \sprintf('Error on deleting file or folder %s', $folder);
 								}
 							}
@@ -235,11 +257,13 @@ return new class () implements ServiceProviderInterface {
 
 					$this->fixFilenameCasing();
 
-					if ($suppressOutput === false && \count($status['folders_errors'])) {
+					if ($suppressOutput === false && \count($status['folders_errors']))
+					{
 						echo implode('<br>', $status['folders_errors']);
 					}
 
-					if ($suppressOutput === false && \count($status['files_errors'])) {
+					if ($suppressOutput === false && \count($status['files_errors']))
+					{
 						echo implode('<br>', $status['files_errors']);
 					}
 
@@ -259,11 +283,13 @@ return new class () implements ServiceProviderInterface {
 						// From 5.x to 6.0
 					];
 
-					foreach ($files as $old => $expected) {
+					foreach ($files as $old => $expected)
+					{
 						$oldRealpath = realpath(JPATH_ROOT . $old);
 
 						// On Unix without incorrectly cased file.
-						if ($oldRealpath === false) {
+						if ($oldRealpath === false)
+						{
 							continue;
 						}
 
@@ -273,7 +299,8 @@ return new class () implements ServiceProviderInterface {
 						$expectedBasename = basename($expected);
 
 						// On Windows or Unix with only the incorrectly cased file.
-						if ($newBasename !== $expectedBasename) {
+						if ($newBasename !== $expectedBasename)
+						{
 							// Rename the file.
 							File::move(JPATH_ROOT . $old, JPATH_ROOT . $old . '.tmp');
 							File::move(JPATH_ROOT . $old . '.tmp', JPATH_ROOT . $expected);
@@ -282,18 +309,24 @@ return new class () implements ServiceProviderInterface {
 						}
 
 						// There might still be an incorrectly cased file on other OS than Windows.
-						if ($oldBasename === basename($old)) {
+						if ($oldBasename === basename($old))
+						{
 							// Check if case-insensitive file system, eg on OSX.
-							if (fileinode($oldRealpath) === fileinode($newRealpath)) {
+							if (fileinode($oldRealpath) === fileinode($newRealpath))
+							{
 								// Check deeper because even realpath or glob might not return the actual case.
-								if (!\in_array($expectedBasename, scandir(\dirname($newRealpath)))) {
+								if (!\in_array($expectedBasename, scandir(\dirname($newRealpath))))
+								{
 									// Rename the file.
 									File::move(JPATH_ROOT . $old, JPATH_ROOT . $old . '.tmp');
 									File::move(JPATH_ROOT . $old . '.tmp', JPATH_ROOT . $expected);
 								}
-							} else {
+							}
+							else
+							{
 								// On Unix with both files: Delete the incorrectly cased file.
-								if (is_file(JPATH_ROOT . $old)) {
+								if (is_file(JPATH_ROOT . $old))
+								{
 									File::delete(JPATH_ROOT . $old);
 								}
 							}

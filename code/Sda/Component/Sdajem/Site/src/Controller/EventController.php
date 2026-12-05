@@ -36,6 +36,7 @@ use Sda\Component\Sdajem\Site\Model\EventModel;
 class EventController extends FormController
 {
 	use AuthentificationTrait;
+
 	/**
 	 * The URL view item variable.
 	 *
@@ -93,11 +94,11 @@ class EventController extends FormController
 	/**
 	 * Method to cancel an edit.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $key  The name of the primary key of the URL variable.
 	 *
 	 * @return  boolean  True if access level checks pass, false otherwise.
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function cancel($key = null): bool
 	{
@@ -134,8 +135,8 @@ class EventController extends FormController
 	 * Get the return URL.
 	 * If a "return" variable has been passed in the request
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string    The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function getReturnPage(): string
 	{
@@ -242,6 +243,7 @@ class EventController extends FormController
 
 	/**
 	 * @param   int  $access
+	 *
 	 * @return  void
 	 *
 	 * @since v1.2.0

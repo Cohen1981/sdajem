@@ -44,7 +44,7 @@
                 name="image"
                 type="media"
                 label="COM_SDAJEM_EVENT_IMAGE_LABEL"
-                />
+        />
         <field
                 name="url"
                 type="text"

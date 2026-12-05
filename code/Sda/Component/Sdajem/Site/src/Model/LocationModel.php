@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -33,12 +33,12 @@ class LocationModel extends BaseDatabaseModel
 	/**
 	 * Gets a location
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   integer  $pk  Id for the location
 	 *
 	 * @return  mixed Object or null
 	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	public function getItem($pk = null): Location
 	{
@@ -84,7 +84,9 @@ class LocationModel extends BaseDatabaseModel
 
 	/**
 	 * Counts the number of events using a location
-	 * @param   int $pk Location primary key
+	 *
+	 * @param   int  $pk  Location primary key
+	 *
 	 * @return  integer    Number of events
 	 * @since 1.5.3
 	 */
@@ -101,9 +103,9 @@ class LocationModel extends BaseDatabaseModel
 	 * Method to auto-populate the model state.
 	 * Note. Calling getState in this method will result in recursion.
 	 *
-	 * @since   1.0.0
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function populateState()
 	{

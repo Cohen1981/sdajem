@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Locations;
@@ -71,14 +71,14 @@ class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 	 */
 	public function display($tpl = null): void
 	{
-		$model = $this->getModel();
+		$model       = $this->getModel();
 		$this->items = $model->getItems();
 
-		$this->pagination = $model->getPagination();
-		$this->filterForm = $model->getFilterForm();
+		$this->pagination    = $model->getPagination();
+		$this->filterForm    = $model->getFilterForm();
 		$this->activeFilters = $model->getActiveFilters();
-		$this->state = $model->getState();
-		$this->return_page = base64_encode(Uri::getInstance());
+		$this->state         = $model->getState();
+		$this->return_page   = base64_encode(Uri::getInstance());
 
 		// Preprocess the list of items to find ordering divisions.
 		foreach ($this->items as &$item)
@@ -136,7 +136,7 @@ class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 	 * @return Document The document instance.
 	 * @since 1.5.3
 	 */
-	public function getDocument():Document
+	public function getDocument(): Document
 	{
 		return parent::getDocument();
 	}

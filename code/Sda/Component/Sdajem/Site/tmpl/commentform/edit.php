@@ -17,9 +17,9 @@ use Joomla\CMS\Router\Route;
 
 HTMLHelper::_('behavior.keepalive');
 HTMLHelper::_('behavior.formvalidator');
-$this->tab_name  = 'com-comment-form';
+$this->tab_name         = 'com-comment-form';
 $this->ignore_fieldsets = ['details', 'item_associations', 'language'];
-$this->useCoreUI = true;
+$this->useCoreUI        = true;
 
 $wa = $this->getDocument()->getWebAssetManager();
 

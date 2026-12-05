@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -32,11 +32,11 @@ class CommentsModel extends ListModel
 	/**
 	 * Constructor.
 	 *
-	 * @since    1.0.0
-	 *
 	 * @param   array  $config  An optional associative array of configuration settings.
 	 *
 	 * @throws \Exception
+	 * @since    1.0.0
+	 *
 	 */
 	public function __construct($config = array())
 	{
@@ -64,9 +64,9 @@ class CommentsModel extends ListModel
 	/**
 	 * Build an SQL query to load the list data.
 	 *
-	 * @since   1.0.0
 	 * @return  QueryInterface
 	 * @throws \Exception
+	 * @since   1.0.0
 	 */
 	protected function getListQuery(): QueryInterface
 	{
@@ -121,9 +121,9 @@ class CommentsModel extends ListModel
 	/**
 	 * Retrieves a collection of comment table items.
 	 *
-	 * @since 1.5.3
 	 * @return CommentTableItemsCollection A collection of comment table items.
 	 * @throws \Exception
+	 * @since 1.5.3
 	 */
 	public function getItems(): CommentTableItemsCollection
 	{

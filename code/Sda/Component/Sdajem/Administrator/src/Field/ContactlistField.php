@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field;
@@ -45,7 +45,7 @@ class ContactlistField extends ListField
 	{
 		$options = [];
 
-		$key = 'id';
+		$key   = 'id';
 		$value = 'name';
 
 		// Get the database object.
@@ -78,7 +78,7 @@ class ContactlistField extends ListField
 
 		try
 		{
-			$app = Factory::getApplication();
+			$app   = Factory::getApplication();
 			$items = $db->loadObjectList();
 		}
 		catch (ExecutionFailureException $e)
@@ -93,7 +93,7 @@ class ContactlistField extends ListField
 		}
 		else
 		{
-			$header_title=$this->element['header'];
+			$header_title = $this->element['header'];
 		}
 
 		$options[] = HTMLHelper::_('select.option', '', $header_title);
@@ -103,7 +103,7 @@ class ContactlistField extends ListField
 		{
 			foreach ($items as $item)
 			{
-					$options[] = HTMLHelper::_('select.option', $item->$key, $item->$value);
+				$options[] = HTMLHelper::_('select.option', $item->$key, $item->$value);
 			}
 		}
 

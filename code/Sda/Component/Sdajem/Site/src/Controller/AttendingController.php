@@ -1,6 +1,6 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Controller
+ * @package        Sda\Component\Sdajem\Site\Controller
  * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
@@ -12,16 +12,15 @@ namespace Sda\Component\Sdajem\Site\Controller;
 defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Access\Access;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
-use Joomla\CMS\Language\Text;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
@@ -29,7 +28,6 @@ use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Site\Model\AttendingModel;
 use Sda\Component\Sdajem\Site\Model\EventModel;
-use Joomla\CMS\Component\ComponentHelper;
 
 /**
  * @package     Sda\Component\Sdajem\Site\Controller
@@ -77,13 +75,13 @@ class AttendingController extends FormController
 	}
 
 	/**
-	 * @since 1.0.1
-	 *
 	 * @param   null  $urlVar
 	 * @param   null  $key
 	 *
 	 * @return bool
 	 * @throws Exception
+	 * @since 1.0.1
+	 *
 	 */
 	public function save($key = null, $urlVar = null)
 	{
@@ -112,7 +110,7 @@ class AttendingController extends FormController
 		}
 
 		// if the event is planing, we set the event status to planing. Otherwise, we set it to open. We use this to determine if we have an interest or a real attending.
-		$event                 = (new EventModel())->getItem($input['event_id']);
+		$event                = (new EventModel())->getItem($input['event_id']);
 		$input['is_interest'] = ($event->eventStatusEnum
 			== EventStatusEnum::PLANING) ? 1 : 0;
 
@@ -136,7 +134,8 @@ class AttendingController extends FormController
 		$eventId = null,
 		$userId = null,
 		IntAttStatusEnum $attStatus = IntAttStatusEnum::NA
-	): void {
+	): void
+	{
 		$pks = $this->getPks();
 
 		// if called from event page, we get the event_id from input
@@ -165,7 +164,7 @@ class AttendingController extends FormController
 			}
 			else
 			{
-					$currUser = Factory::getApplication()->getIdentity();
+				$currUser = Factory::getApplication()->getIdentity();
 			}
 
 			foreach ($pks as $id)
@@ -181,7 +180,7 @@ class AttendingController extends FormController
 				$data->event_id      = (int) $id;
 				$data->users_user_id = (int) $currUser->id;
 				$data->status        = (int) $attStatus->value;
-				$data->is_interest = (int) ($event->eventStatusEnum == EventStatusEnum::PLANING) ? 1 : 0;
+				$data->is_interest   = (int) ($event->eventStatusEnum == EventStatusEnum::PLANING) ? 1 : 0;
 
 				$this->input->set('jform', $data->toArray());
 
@@ -193,7 +192,7 @@ class AttendingController extends FormController
 				if ($attStatus === IntAttStatusEnum::NEGATIVE
 					&& $attending->status !== IntAttStatusEnum::NEGATIVE->value
 					&& $attending->status !== IntAttStatusEnum::NA->value
-					&& (bool)$params->get('send_mail_attending_cancel', 0))
+					&& (bool) $params->get('send_mail_attending_cancel', 0))
 				{
 					$this->sendMail($event, $currUser, $params->get('cancel_mail_text', ''));
 				}
@@ -202,12 +201,12 @@ class AttendingController extends FormController
 	}
 
 	/**
-	 * @since 1.0.1
-	 *
 	 * @param   null  $userId
 	 * @param   null  $eventId
 	 *
 	 * @throws Exception
+	 * @since 1.0.1
+	 *
 	 */
 	public function attend($eventId = null, $userId = null): void
 	{
@@ -215,14 +214,14 @@ class AttendingController extends FormController
 	}
 
 	/**
-	 * @since 1.0.1
-	 *
 	 * @param   null  $userId
 	 * @param   null  $eventId
 	 *
 	 * @throws Exception
+	 * @since 1.0.1
+	 *
 	 */
-	public function unattend($eventId = null, $userId = null):void
+	public function unattend($eventId = null, $userId = null): void
 	{
 		$this->setAttending($eventId, $userId, IntAttStatusEnum::NEGATIVE);
 	}
@@ -249,11 +248,11 @@ class AttendingController extends FormController
 	 * Method to check if you can add a new record.
 	 * Extended classes can override this if necessary.
 	 *
-	 * @since   1.6
-	 *
 	 * @param   array  $data  An array of input data.
 	 *
 	 * @return  boolean
+	 * @since   1.6
+	 *
 	 */
 	protected function allowAdd($data = [])
 	{
@@ -264,12 +263,12 @@ class AttendingController extends FormController
 	 * Method to check if you can edit an existing record.
 	 * Extended classes can override this if necessary.
 	 *
-	 * @since   1.6
-	 *
 	 * @param   string  $key   The name of the key for the primary key; default is id.
 	 * @param   array   $data  An array of input data.
 	 *
 	 * @return  boolean
+	 * @since   1.6
+	 *
 	 */
 	protected function allowEdit($data = [], $key = 'id')
 	{
@@ -280,8 +279,8 @@ class AttendingController extends FormController
 	 * Get the return URL.
 	 * If a "return" variable has been passed in the request
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string    The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function getReturnPage()
 	{
@@ -302,7 +301,8 @@ class AttendingController extends FormController
 	 *
 	 * Sends an email to all current participants of an event
 	 */
-	private function sendMail(Event $event, User $user, string $cancelMailText = ''): void {
+	private function sendMail(Event $event, User $user, string $cancelMailText = ''): void
+	{
 
 		$mailer = Factory::getContainer()->get(MailerFactoryInterface::class)
 			->createMailer();
@@ -315,19 +315,19 @@ class AttendingController extends FormController
 
 		if ($cancelMailText !== '')
 		{
-			$body    = $cancelMailText;
+			$body = $cancelMailText;
 		}
 		else
 		{
-			$body    = $event->title;
+			$body = $event->title;
 		}
 
-		$userFactory     = Factory::getContainer()->get(
+		$userFactory = Factory::getContainer()->get(
 			UserFactoryInterface::class
 		);
 
 		$attendingsModel = new AttendingsModel();
-		$attendings = $attendingsModel->getAttendingsToEvent($event->id);
+		$attendings      = $attendingsModel->getAttendingsToEvent($event->id);
 
 		$recipients = [];
 
@@ -344,7 +344,7 @@ class AttendingController extends FormController
 				&& $attending->users_user_id !== $event->organizerId)
 			{
 				$recipientEmail = $userFactory->loadUserById($attending->users_user_id)->email;
-				$recipients[] = $recipientEmail;
+				$recipients[]   = $recipientEmail;
 				$mailer->addRecipient($recipientEmail);
 			}
 		}
@@ -366,8 +366,8 @@ class AttendingController extends FormController
 				$mailer->Send(); // Attempt to send the email
 
 				Factory::getApplication()->enqueueMessage(
-						Text::_('SDA_EMAIL_EVENT_SUCCESS'), 'info'
-					);
+					Text::_('SDA_EMAIL_EVENT_SUCCESS'), 'info'
+				);
 			}
 			catch (Exception $e)
 			{

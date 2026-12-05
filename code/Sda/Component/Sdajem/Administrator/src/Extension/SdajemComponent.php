@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Extension;
@@ -43,13 +43,13 @@ class SdajemComponent extends MVCComponent implements BootableExtensionInterface
 	 * If required, some initial set up can be done from services of the container, eg.
 	 * registering HTML services.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   ContainerInterface  $container  The container
 	 *
 	 * @return  void
 	 * @throws NotFoundExceptionInterface
 	 * @throws ContainerExceptionInterface
+	 * @since   1.0.0
+	 *
 	 */
 	public function boot(ContainerInterface $container)
 	{
@@ -57,11 +57,11 @@ class SdajemComponent extends MVCComponent implements BootableExtensionInterface
 	}
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   string|null  $section  The section
 	 *
 	 * @return string
+	 * @since 1.0.0
+	 *
 	 */
 	protected function getStateColumnForSection(string|null $section = null): string
 	{

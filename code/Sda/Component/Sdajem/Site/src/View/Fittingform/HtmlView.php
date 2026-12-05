@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\View
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\View
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Fittingform;
@@ -85,10 +85,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$user = Factory::getApplication()->getIdentity();
 		$app  = Factory::getApplication();
 
-		$model = $this->getModel();
-		$this->state = $model->getState();
-		$this->item = $model->getItem();
-		$this->form = $model->getForm();
+		$model             = $this->getModel();
+		$this->state       = $model->getState();
+		$this->item        = $model->getItem();
+		$this->form        = $model->getForm();
 		$this->return_page = $model->getReturnPage();
 
 		if (empty($this->item->id))
@@ -125,6 +125,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 
 		parent::display($tpl);
 	}
+
 	/**
 	 * Prepares the document
 	 *
@@ -134,7 +135,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 *
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected function _prepareDocument():void
+	protected function _prepareDocument(): void
 	{
 		$app   = Factory::getApplication();
 		$menus = $app->getMenu();
@@ -170,7 +171,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 * @return FittingTableItem The item retrieved by this method.
 	 * @since 1.5.3
 	 */
-	public function getItem():FittingTableItem
+	public function getItem(): FittingTableItem
 	{
 		return $this->item;
 	}

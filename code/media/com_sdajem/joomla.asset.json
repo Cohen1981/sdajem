@@ -24,7 +24,9 @@
       "name": "com_sdajem.checkbox",
       "type": "script",
       "uri": "com_sdajem/checkbox.js",
-      "dependencies": ["core"],
+      "dependencies": [
+        "core"
+      ],
       "attributes": {
         "defer": true
       }
@@ -44,7 +46,9 @@
       "name": "com_sdajem.draw",
       "type": "script",
       "uri": "com_sdajem/draw.js",
-      "dependencies": ["core"],
+      "dependencies": [
+        "core"
+      ],
       "attributes": {
         "defer": true
       }
@@ -53,7 +57,9 @@
       "name": "com_sdajem.plan",
       "type": "script",
       "uri": "com_sdajem/plan.js",
-      "dependencies": ["core"],
+      "dependencies": [
+        "core"
+      ],
       "attributes": {
         "defer": true
       }

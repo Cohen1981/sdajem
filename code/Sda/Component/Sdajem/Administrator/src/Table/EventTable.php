@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Table;
@@ -31,9 +31,10 @@ class EventTable extends Table
 	/**
 	 * Constructor
 	 *
+	 * @param   DatabaseDriver  $db  Database connector object
+	 *
 	 * @since   1.0.0
 	 *
-	 * @param   DatabaseDriver  $db  Database connector object
 	 */
 	public function __construct(DatabaseDriver $db)
 	{
@@ -45,8 +46,8 @@ class EventTable extends Table
 	 * Generate a valid alias from title / date.
 	 * Remains public to be able to check for duplicated alias before saving
 	 *
-	 * @since   1.0.0
 	 * @return  string
+	 * @since   1.0.0
 	 */
 	public function generateAlias(): string
 	{
@@ -64,9 +65,9 @@ class EventTable extends Table
 	}
 
 	/**
-	 * @since  1.0.0
 	 * @return boolean
 	 * @throws Exception
+	 * @since  1.0.0
 	 */
 	public function check(): bool
 	{
@@ -170,11 +171,11 @@ class EventTable extends Table
 	}
 
 	/**
-	 * @since 1.0.2
-	 *
 	 * @param   bool  $updateNulls  True to update fields even if they are null.
 	 *
 	 * @return boolean
+	 * @since 1.0.2
+	 *
 	 */
 	public function store($updateNulls = true): bool
 	{

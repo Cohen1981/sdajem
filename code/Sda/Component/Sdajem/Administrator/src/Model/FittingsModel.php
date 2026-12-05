@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -33,11 +33,11 @@ class FittingsModel extends ListModel
 	/**
 	 * Constructor.
 	 *
-	 * @since    1.0.0
-	 *
 	 * @param   array  $config  An optional associative array of configuration settings.
 	 *
 	 * @throws \Exception
+	 * @since    1.0.0
+	 *
 	 */
 	public function __construct($config = array())
 	{
@@ -57,8 +57,8 @@ class FittingsModel extends ListModel
 	/**
 	 * Build an SQL query to load the list data.
 	 *
-	 * @since   1.0.0
 	 * @return  QueryInterface
+	 * @since   1.0.0
 	 */
 	protected function getListQuery(): QueryInterface
 	{
@@ -114,7 +114,7 @@ class FittingsModel extends ListModel
 	}
 
 	/**
-	 * @param   int|null $userId The unique identifier of the user whose fittings are to be retrieved.
+	 * @param   int|null  $userId  The unique identifier of the user whose fittings are to be retrieved.
 	 *
 	 * @return FittingTableItemsCollection
 	 * @throws Exception
@@ -166,11 +166,11 @@ class FittingsModel extends ListModel
 	/**
 	 * Get all fittings for a given event
 	 *
-	 * @since   1.1.4
-	 *
 	 * @param   int  $eventId  The event id
 	 *
 	 * @return  FittingsCollection|null
+	 * @since   1.1.4
+	 *
 	 */
 	public function getFittingsForEvent(int $eventId): ?FittingsCollection
 	{

@@ -50,9 +50,10 @@ class Icon
 	/**
 	 * Service constructor
 	 *
+	 * @param   CMSApplication  $application  The application
+	 *
 	 * @since   __DEPLOY_VERSION__
 	 *
-	 * @param   CMSApplication  $application  The application
 	 */
 	public function __construct(CMSApplication $application)
 	{
@@ -67,36 +68,39 @@ class Icon
 	 *
 	 * @since 2.0.1
 	 */
-	private static function getButton(IntAttStatusEnum $status, bool $planing = false):string
+	private static function getButton(IntAttStatusEnum $status, bool $planing = false): string
 	{
 		$button = '<button type="button" class="sda_button_spacer btn ' . $status->getButtonClass()
 			. '" onclick="Joomla.submitbutton(\'' . $status->getAction() . '\')">'
 			. '<span class="icon-spacer ' . $status->getIcon() . '" aria-hidden="true"></span>';
 
-		if ($planing) {
+		if ($planing)
+		{
 			$button .= Text::_($status->getInterestButtonLabel()) . '</button>';
 		}
-		else {
+		else
+		{
 			$button .= Text::_($status->getAttendingButtonLabel()) . '</button>';
 		}
+
 		return $button;
 	}
 
 	/**
-	 * @param   Event                               $event     The event information
-	 * @param   FittingTableItemsCollection|null    $fittings  The fittings
-	 * @param   Registry|null                       $params    The item parameters
-	 * @param   array                               $attribs   The attributes for the link
+	 * @param   Event                             $event     The event information
+	 * @param   FittingTableItemsCollection|null  $fittings  The fittings
+	 * @param   Registry|null                     $params    The item parameters
+	 * @param   array                             $attribs   The attributes for the link
 	 *
 	 * @return string
 	 * @throws Exception
 	 * @since 1.0.0
 	 */
 	public static function register(
-		Event                       $event,
+		Event                            $event,
 		FittingTableItemsCollection|null $fittings,
-		Registry|null               $params = null,
-		array                       $attribs = [],
+		Registry|null                    $params = null,
+		array                            $attribs = [],
 	): string
 	{
 		$user = Factory::getApplication()->getIdentity();
@@ -142,16 +146,16 @@ class Icon
 		}
 		else
 		{
-			$interest         = new Attending;
+			$interest             = new Attending;
 			$interest->statusEnum = IntAttStatusEnum::NA;
 		}
 
 		// check if there is a deadline for registration
 		if (isset($event->registerUntil))
 		{
-            $registerUntil = date('Y-m-d', strtotime($event->registerUntil));
-            $now = date('Y-m-d');
-			$canRegister = $registerUntil >= $now;
+			$registerUntil = date('Y-m-d', strtotime($event->registerUntil));
+			$now           = date('Y-m-d');
+			$canRegister   = $registerUntil >= $now;
 		}
 		else
 		{
@@ -243,7 +247,7 @@ class Icon
 			$text .= '</div></div>';
 		}
 
-		$text   .= '</form>';
+		$text .= '</form>';
 
 		return $text;
 	}
@@ -252,7 +256,7 @@ class Icon
 	/**
 	 * Switches the status of an event and generates the corresponding action link
 	 *
-	 * @param   Event  $event  The event object containing event information including the ID
+	 * @param   Event            $event    The event object containing event information including the ID
 	 * @param   EventStatusEnum  $action   The specific event status action to perform
 	 * @param   array            $attribs  Additional HTML attributes for the generated link
 	 *
@@ -260,8 +264,8 @@ class Icon
 	 * @since   1.2.0
 	 *
 	 */
-	public static function switchEventStatus(Event $event,
-		EventStatusEnum $action, array $attribs = []
+	public static function switchEventStatus(Event           $event,
+	                                         EventStatusEnum $action, array $attribs = []
 	)
 	{
 		$uri = Uri::getInstance();
@@ -271,8 +275,7 @@ class Icon
 		$attribs['class'] = 'dropdown-item';
 
 		$eventUrl = '?option=com_sdajem&view=events';
-		$url      = $eventUrl . '&task=' . $action->getEventAction(
-		) . '&eventId=' . $event->id . '&return=' . base64_encode($uri);
+		$url      = $eventUrl . '&task=' . $action->getEventAction() . '&eventId=' . $event->id . '&return=' . base64_encode($uri);
 
 		$icon = $action->getIcon();
 

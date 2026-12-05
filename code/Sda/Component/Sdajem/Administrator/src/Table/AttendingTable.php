@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Table;
@@ -32,16 +32,17 @@ defined('_JEXEC') or die;
  * @property  int    users_user_id
  * @property  int    status
  * @property  string fittings
- * @property  int is_interest
+ * @property  int    is_interest
  */
 class AttendingTable extends Table
 {
 	/**
 	 * Constructor
 	 *
+	 * @param   DatabaseDriver  $db  Database connector object
+	 *
 	 * @since   1.0.0
 	 *
-	 * @param   DatabaseDriver  $db  Database connector object
 	 */
 	public function __construct(DatabaseDriver $db)
 	{
@@ -101,11 +102,11 @@ class AttendingTable extends Table
 	}
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   bool  $updateNulls
 	 *
 	 * @return bool
+	 * @since 1.0.0
+	 *
 	 */
 	public function store($updateNulls = true): bool
 	{

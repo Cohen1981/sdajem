@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Trait;
@@ -22,8 +22,8 @@ trait ItemsTrait
 	private array $items = [];
 
 	/**
-	 * @since 1.5.3
 	 * @return ArrayIterator
+	 * @since 1.5.3
 	 */
 	public function getIterator(): ArrayIterator
 	{
@@ -31,8 +31,8 @@ trait ItemsTrait
 	}
 
 	/**
-	 * @since 1.5.3
 	 * @return integer
+	 * @since 1.5.3
 	 */
 	public function count(): int
 	{

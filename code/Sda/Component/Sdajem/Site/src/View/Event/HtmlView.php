@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\View
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\View
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Event;
@@ -93,14 +93,14 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Execute and display a template script.
 	 *
-	 * @since 1.0.0
-	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
 	 * @return  void
 	 * @throws Exception
+	 * @since 1.0.0
+	 *
 	 */
-	public function display($tpl = null):void
+	public function display($tpl = null): void
 	{
 		$model = $this->getModel();
 
@@ -111,9 +111,9 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$pathway = $app->getPathway();
 		$pathway->addItem($item->title);
 
-		$state      = $this->state = $model->getState();
+		$state = $this->state = $model->getState();
 
-		$activeAccordion = $app->getUserState('com_sdajem.callContext', $this->activeAccordion);
+		$activeAccordion       = $app->getUserState('com_sdajem.callContext', $this->activeAccordion);
 		$this->activeAccordion = $activeAccordion;
 		$app->setUserState('com_sdajem.callContext', '');
 
@@ -143,7 +143,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		{
 			if ($this->params->get('sda_events_use_fittings'))
 			{
-				$this->userFittings  = $this->getModel('fittings')->getFittingsForUser();
+				$this->userFittings = $this->getModel('fittings')->getFittingsForUser();
 			}
 		}
 
@@ -172,7 +172,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$contentEventArguments = [
 			'context' => 'com_sdajem.event',
 			'subject' => &$item,
-			'params' => &$this->params
+			'params'  => &$this->params
 		];
 
 		$dispatcher = $this->getDispatcher();
@@ -205,7 +205,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 * @return Event The retrieved item or null if no item is found.
 	 * @since 1.5.3
 	 */
-	public function getItem():Event
+	public function getItem(): Event
 	{
 		return $this->item;
 	}

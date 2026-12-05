@@ -52,11 +52,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Display the view.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
 	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	public function display($tpl = null)
 	{
@@ -72,9 +72,9 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Add the page title and toolbar.
 	 *
-	 * @since   1.0.0
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function addToolbar()
 	{

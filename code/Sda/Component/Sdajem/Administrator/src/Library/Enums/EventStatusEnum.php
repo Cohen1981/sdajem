@@ -1,10 +1,10 @@
 <?php
 
 /**
- * @package     Sda\Component\Sdajem\Site\Enums
- * @subpackage  com_sdajem
+ * @package       Sda\Component\Sdajem\Site\Enums
+ * @subpackage    com_sdajem
  * @copyright (C) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Enums;
@@ -14,7 +14,7 @@ use Joomla\CMS\Language\Text;
 /**
  * @since 1.0.0
  */
-enum EventStatusEnum : int
+enum EventStatusEnum: int
 {
 	case OPEN = 0;
 	case APPLIED = 1;
@@ -32,7 +32,7 @@ enum EventStatusEnum : int
 	 */
 	public function getStatusLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN => 'COM_SDAJEM_EVENT_STATUS_OPEN',
 			self::APPLIED => 'COM_SDAJEM_EVENT_STATUS_APPLIED',
@@ -52,7 +52,7 @@ enum EventStatusEnum : int
 	 */
 	public function getEventAction(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN => 'event.open',
 			self::APPLIED => 'event.applied',
@@ -72,7 +72,7 @@ enum EventStatusEnum : int
 	 */
 	public function getIcon(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN, self::PLANING => 'fas fa-question',
 			self::APPLIED => 'fas fa-clipboard',
@@ -89,7 +89,7 @@ enum EventStatusEnum : int
 	 */
 	public function getStatusBadge(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN => '<span class="badge color-neutral eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_OPEN') . '</span>',
 			self::APPLIED => '<span class="badge color-warning eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_APPLIED') . '</span>',
@@ -107,7 +107,7 @@ enum EventStatusEnum : int
 	 */
 	public function getStatusColorClass(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN, self::PLANING => 'color-neutral',
 			self::APPLIED => 'color-warning',
@@ -124,7 +124,7 @@ enum EventStatusEnum : int
 	 */
 	public function getColor(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::OPEN, self::PLANING => '#c7cfd2',
 			self::APPLIED => '#F9eb53',

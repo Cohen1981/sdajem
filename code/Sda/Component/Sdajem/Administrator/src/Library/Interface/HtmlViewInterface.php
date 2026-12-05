@@ -6,6 +6,7 @@
  * @copyright   A copyright
  * @license     A "Slug" license name e.g. GPL2
  */
+
 namespace Sda\Component\Sdajem\Administrator\Library\Interface;
 
 use Joomla\CMS\Document\Document;
@@ -22,14 +23,15 @@ interface HtmlViewInterface
 	 *
 	 * @since 1.5.3
 	 */
-	public function getItem():ItemInterface;
+	public function getItem(): ItemInterface;
+
 	/**
 	 * Retrieves the current state.
 	 *
 	 * @return Registry|null The current state if available, or null if not set.
 	 * @since 1.5.3
 	 */
-	public function getState():Registry|null;
+	public function getState(): Registry|null;
 
 	/**
 	 * Retrieves the document instance.
@@ -37,5 +39,5 @@ interface HtmlViewInterface
 	 * @return Document The document object associated with the method.
 	 * @since 1.5.3
 	 */
-	public function getDocument():Document;
+	public function getDocument(): Document;
 }

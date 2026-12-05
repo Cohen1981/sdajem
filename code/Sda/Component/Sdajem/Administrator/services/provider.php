@@ -33,7 +33,8 @@ return new class implements ServiceProviderInterface {
 	 * @return void
 	 * @since  joomla 3.1
 	 */
-	public function register(Container $container) {
+	public function register(Container $container)
+	{
 		$container->registerServiceProvider(new CategoryFactory('\\Sda\\Component\\Sdajem'));
 
 		$container->registerServiceProvider(new MVCFactory('\\Sda\\Component\\Sdajem'));

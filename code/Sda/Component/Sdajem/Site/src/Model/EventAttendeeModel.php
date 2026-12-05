@@ -17,7 +17,7 @@ use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 
 /**
- * @since      1.0.0
+ * @since       1.0.0
  * @package     Sda\Component\Sdajem\Site\Model
  *
  */
@@ -69,9 +69,9 @@ class EventAttendeeModel extends UserModel
 			$this->users_user_id = $data->users_user_id;
 		}
 
-		$this->event_id = $data->event_id;
+		$this->event_id    = $data->event_id;
 		$this->attendingId = $data->id;
-		$this->status = $data->statusEnum;
+		$this->status      = $data->statusEnum;
 
 		if (isset($data->is_interest))
 		{

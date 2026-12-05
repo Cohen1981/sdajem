@@ -31,12 +31,12 @@ class LocationModel extends AdminModel
 	public $typeAlias = 'com_sdajem.location';
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   bool   $loadData
 	 * @param   array  $data
 	 *
 	 * @return Form|false
+	 * @since 1.0.0
+	 *
 	 */
 	public function getForm($data = array(), $loadData = true): false|Form
 	{
@@ -64,9 +64,9 @@ class LocationModel extends AdminModel
 	/**
 	 * Method to get the data that should be injected in the form.
 	 *
-	 * @since   1.0.0
 	 * @return  mixed  The data for the form.
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function loadFormData(): LocationTableItem
 	{
@@ -88,11 +88,11 @@ class LocationModel extends AdminModel
 	/**
 	 * Prepare and sanitise the table prior to saving.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   LocationTable  $table  The Table object
 	 *
 	 * @return  void
+	 * @since   1.0.0
+	 *
 	 */
 	protected function prepareTable($table): void
 	{
@@ -103,11 +103,11 @@ class LocationModel extends AdminModel
 	/**
 	 * Retrieves an item from the parent, converts it into a LocationTableItem instance, and returns it.
 	 *
-	 * @since 1.0.0
-	 *
 	 * @param   int|null  $pk  The primary key of the item to retrieve.
 	 *
 	 * @return LocationTableItem The converted LocationTableItem instance.
+	 * @since 1.0.0
+	 *
 	 */
 	public function getItem($pk = null): LocationTableItem
 	{

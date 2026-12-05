@@ -248,6 +248,7 @@ class Router extends RouterView
 	/**
 	 * @param   mixed  $id
 	 * @param   mixed  $query
+	 *
 	 * @return array
 	 * @since 1.7.2
 	 */

@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -35,8 +35,8 @@ class FittingModel extends AdminModel
 	public $typeAlias = 'com_sdajem.fitting';
 
 	/**
-	 * @param   array  $data     An optional associative array of data for the model.
-	 * @param   bool   $loadData True if the model instance should load its own data (if available); false to return a clean empty object.
+	 * @param   array  $data      An optional associative array of data for the model.
+	 * @param   bool   $loadData  True if the model instance should load its own data (if available); false to return a clean empty object.
 	 *
 	 * @return Form|false
 	 * @since 1.0.0
@@ -70,7 +70,7 @@ class FittingModel extends AdminModel
 	 *
 	 * @return  ItemInterface  The data for the form.
 	 * @throws Exception
-	 *@since   1.0.0
+	 * @since   1.0.0
 	 */
 	protected function loadFormData(): ItemInterface
 	{
@@ -90,12 +90,12 @@ class FittingModel extends AdminModel
 	}
 
 	/**
-	 * @since 1.5.3
-	 *
 	 * @param   int|null  $pk  The primary key of the item to retrieve.
 	 *                         Retrieves an item as a FittingTableItem instance.
 	 *
 	 * @return FittingTableItem The item retrieved and returned as a FittingTableItem instance.
+	 * @since 1.5.3
+	 *
 	 */
 	public function getItem($pk = null): FittingTableItem
 	{

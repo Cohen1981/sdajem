@@ -22,9 +22,10 @@ class EventsCollection extends \ArrayObject implements CollectionInterface
 	/**
 	 * the constructor
 	 *
+	 * @param   array|null  $items  The items to add to the collection
+	 *
 	 * @since 1.5.3
 	 *
-	 * @param   array|null  $items  The items to add to the collection
 	 */
 	public function __construct(array|null $items = null)
 	{

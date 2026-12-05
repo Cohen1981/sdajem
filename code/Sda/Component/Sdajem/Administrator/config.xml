@@ -29,11 +29,11 @@
                 default=""
         />
         <field
-            name="sda_events_new_location"
-            type="list"
-            label="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_LABEL"
-            default="1"
-            description="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_DESC"
+                name="sda_events_new_location"
+                type="list"
+                label="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_LABEL"
+                default="1"
+                description="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_DESC"
         >
             <option value="0">JNO</option>
             <option value="1">JYES</option>

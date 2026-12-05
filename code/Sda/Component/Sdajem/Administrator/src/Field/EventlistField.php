@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field;
@@ -38,7 +38,7 @@ class EventlistField extends ListField
 	 * @throws \Exception
 	 * @since   1.0.1
 	 */
-	protected function getOptions():array
+	protected function getOptions(): array
 	{
 		$options = [];
 
@@ -79,7 +79,7 @@ class EventlistField extends ListField
 		}
 		else
 		{
-			$header_title=$this->element['header'];
+			$header_title = $this->element['header'];
 		}
 
 		$options[] = HTMLHelper::_('select.option', '', $header_title);
@@ -89,9 +89,9 @@ class EventlistField extends ListField
 		{
 			foreach ($items as $item)
 			{
-					$startDate = Factory::getDate($item->startDate,'UTC');
-					$endDate = Factory::getDate($item->endDate,'UTC');
-					$options[] = HTMLHelper::_('select.option', $item->$key, $item->title . ' ' . $startDate->format('d.m.Y') . ' - ' .$endDate->format('d.m.Y'));
+				$startDate = Factory::getDate($item->startDate, 'UTC');
+				$endDate   = Factory::getDate($item->endDate, 'UTC');
+				$options[] = HTMLHelper::_('select.option', $item->$key, $item->title . ' ' . $startDate->format('d.m.Y') . ' - ' . $endDate->format('d.m.Y'));
 			}
 		}
 

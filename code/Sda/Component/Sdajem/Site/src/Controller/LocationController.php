@@ -1,25 +1,24 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Controller
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Controller
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Controller;
 
 defined('_JEXEC') or die();
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Utilities\ArrayHelper;
-use Sda\Component\Sdajem\Site\Model\LocationModel;
 use Sda\Component\Sdajem\Administrator\Library\Trait\AuthentificationTrait;
+use Sda\Component\Sdajem\Site\Model\LocationModel;
 
 /**
  * @since   __DEPLOY_VERSION__
@@ -27,6 +26,7 @@ use Sda\Component\Sdajem\Administrator\Library\Trait\AuthentificationTrait;
 class LocationController extends FormController
 {
 	use AuthentificationTrait;
+
 	/**
 	 * The URL view item variable.
 	 *

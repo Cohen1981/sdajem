@@ -75,7 +75,7 @@
                 name="image"
                 type="media"
                 label="COM_SDAJEM_LOCATION_IMAGE_LABEL"
-                />
+        />
     </fieldset>
     <fieldset name="language" label="JFIELD_LANGUAGE_LABEL">
         <field

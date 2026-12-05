@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Table;
@@ -27,9 +27,10 @@ class FittingTable extends Table
 	/**
 	 * Constructor
 	 *
+	 * @param   DatabaseDriver  $db  Database connector object
+	 *
 	 * @since   1.0.0
 	 *
-	 * @param   DatabaseDriver  $db  Database connector object
 	 */
 	public function __construct(DatabaseDriver $db)
 	{
@@ -42,7 +43,7 @@ class FittingTable extends Table
 	 * Remains public to be able to check for duplicated alias before saving
 	 *
 	 * @return  string
-	 *@throws Exception
+	 * @throws Exception
 	 * @since   1.0.0
 	 */
 	public function generateAlias(): string
@@ -91,11 +92,11 @@ class FittingTable extends Table
 	}
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   bool  $updateNulls
 	 *
 	 * @return bool
+	 * @since 1.0.0
+	 *
 	 */
 	public function store($updateNulls = true): bool
 	{

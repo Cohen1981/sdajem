@@ -201,6 +201,7 @@ class EventTableItem extends ItemClass
 	 * @since 2.1.0
 	 */
 	public ?string $accessLevel;
+
 	/**
 	 * Retrieves the start date and time of an event.
 	 *

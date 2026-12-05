@@ -14,13 +14,14 @@ use Joomla\CMS\Layout\LayoutHelper;
 
 $displayData = [
 	'textPrefix' => 'COM_SDAJEM',
-	'formURL' => '?option=com_sdajem',
-	'icon' => 'icon-copy',
+	'formURL'    => '?option=com_sdajem',
+	'icon'       => 'icon-copy',
 ];
 
 $user = Factory::getApplication()->getIdentity();
 
-if ($user->authorise('core.create', 'com_sdajem') || count($user->getAuthorisedCategories('com_sdajem', 'core.create')) > 0) {
+if ($user->authorise('core.create', 'com_sdajem') || count($user->getAuthorisedCategories('com_sdajem', 'core.create')) > 0)
+{
 	$displayData['createURL'] = '?option=com_sdajem&task=location.add';
 }
 

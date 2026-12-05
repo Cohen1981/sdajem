@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -28,12 +28,12 @@ class CommentModel extends AdminModel
 	public $typeAlias = 'com_sdajem.comment';
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   bool   $loadData
 	 * @param   array  $data
 	 *
 	 * @return Form|false
+	 * @since 1.0.0
+	 *
 	 */
 	public function getForm($data = array(), $loadData = true): Form|false
 	{
@@ -58,9 +58,9 @@ class CommentModel extends AdminModel
 	/**
 	 * Method to get the data that should be injected in the form.
 	 *
-	 * @since   1.0.0
 	 * @return  mixed  The data for the form.
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function loadFormData(): CommentTableItem
 	{
@@ -80,7 +80,7 @@ class CommentModel extends AdminModel
 	}
 
 	/**
-	 * @param   int|null  $pk The primary key.
+	 * @param   int|null  $pk  The primary key.
 	 *
 	 * @return CommentTableItem
 	 *

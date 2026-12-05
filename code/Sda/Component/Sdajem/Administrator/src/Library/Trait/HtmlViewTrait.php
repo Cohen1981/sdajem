@@ -7,7 +7,6 @@
 namespace Sda\Component\Sdajem\Administrator\Library\Trait;
 
 use Joomla\CMS\Document\Document;
-use Joomla\CMS\Factory;
 use Joomla\CMS\User\CurrentUserTrait;
 use Joomla\CMS\User\User;
 use Joomla\Registry\Registry;
@@ -35,7 +34,7 @@ trait HtmlViewTrait
 	 * @return Registry|null The state stored in the property.
 	 * @since 1.5.3
 	 */
-	public function getState():Registry|null
+	public function getState(): Registry|null
 	{
 		return $this->state;
 	}
@@ -43,8 +42,8 @@ trait HtmlViewTrait
 	/**
 	 * Retrieves the document instance.
 	 *
-	 * @since 1.5.3
 	 * @return Document The document instance.
+	 * @since 1.5.3
 	 */
 	public function getDocument(): Document
 	{
@@ -57,7 +56,7 @@ trait HtmlViewTrait
 	 * @return Registry|null The parameters stored in the Registry.
 	 * @since 1.5.3
 	 */
-	public function getParams():Registry|null
+	public function getParams(): Registry|null
 	{
 		return $this->params;
 	}

@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Collection;
@@ -25,7 +25,7 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 	 *
 	 * @param   array|null  $items  The items to add to the collection
 	 *
-	 *@since 1.5.3
+	 * @since 1.5.3
 	 *
 	 */
 	public function __construct(?array $items = null)
@@ -39,8 +39,8 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 	}
 
 	/**
-	 * @param   IntAttStatusEnum  $status       the status of the attending to count
-	 * @param   bool              $isInterest   if the attending is interest (true if interest, false if attending)
+	 * @param   IntAttStatusEnum  $status      the status of the attending to count
+	 * @param   bool              $isInterest  if the attending is interest (true if interest, false if attending)
 	 *
 	 * @return int  the count of attendings
 	 *
@@ -48,13 +48,13 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 	 */
 	public function countAttendingStatus(IntAttStatusEnum $status, bool $isInterest = false)
 	{
-		$count =  0;
+		$count = 0;
 
 		/** @var Attending $item */
 		foreach ($this->items as $item)
 		{
 			if ($item->statusEnum == $status
-				&& (bool)$item->is_interest == $isInterest
+				&& (bool) $item->is_interest == $isInterest
 				&& isset($item->users_user_id))
 			{
 				$count++;
@@ -78,7 +78,7 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 		/** @var Attending $item */
 		foreach ($this->items as $item)
 		{
-			if ((bool)$item->is_interest == $isInterest
+			if ((bool) $item->is_interest == $isInterest
 				&& isset($item->users_user_id)
 				&& $item->status !== IntAttStatusEnum::NA)
 			{

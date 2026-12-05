@@ -74,7 +74,9 @@
     <changelogurl></changelogurl>
     -->
     <updateservers>
-        <server type="extension" name="Sdajem Updates">https://github.com/Cohen1981/sdajem/tree/master/resources/packages/com_sdajem_update.xml</server>
+        <server type="extension" name="Sdajem Updates">
+            https://github.com/Cohen1981/sdajem/tree/master/resources/packages/com_sdajem_update.xml
+        </server>
     </updateservers>
-    <dlid prefix="dlid=" suffix="" />
+    <dlid prefix="dlid=" suffix=""/>
 </extension>
