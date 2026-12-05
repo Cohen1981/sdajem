@@ -1,11 +1,12 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Administrator\Library\Item
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Administrator\Library\Item
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
+
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
 use Joomla\Database\DatabaseInterface;
@@ -68,7 +69,7 @@ class Attending extends AttendingTableItem
 	public ?IntAttStatusEnum $statusEnum;
 
 	/**
-	 * @param   array  $data The item data as an array
+	 * @param   array  $data  The item data as an array
 	 *
 	 * @return $this
 	 *
@@ -95,7 +96,7 @@ class Attending extends AttendingTableItem
 		return $item;
 	}
 
-	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db):QueryInterface
+	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db): QueryInterface
 	{
 		$query = parent::getBaseQuery($query, $db);
 

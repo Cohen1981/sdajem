@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\View
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\View
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Attendingform;
@@ -66,6 +66,7 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 * @since  __DEPLOY_VERSION__
 	 */
 	protected Registry $params;
+
 	/**
 	 * Execute and display a template script.
 	 *
@@ -81,22 +82,26 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 		$user = $this->getIdentity();
 		$app  = Factory::getApplication();
 		/** @var AttendingformModel $model */
-		$model = $this->getModel();
-		$this->state = $model->getState();
-		$this->item = $model->getItem();
-		$this->form = $model->getForm();
+		$model             = $this->getModel();
+		$this->state       = $model->getState();
+		$this->item        = $model->getItem();
+		$this->form        = $model->getForm();
 		$this->return_page = $model->getReturnPage();
 		if (empty($this->item->id))
 		{
 			$authorised = $user->authorise('core.create', 'com_sdajem');
-		} else {
+		}
+		else
+		{
 			$authorised = $user->authorise('core.edit', 'com_sdajem');
 
-			if ($authorised !== true) {
+			if ($authorised !== true)
+			{
 				$authorised = $user->id == $this->item->users_user_id;
 			}
 		}
-		if ($authorised !== true) {
+		if ($authorised !== true)
+		{
 			$app->redirect('?option=com_users&view=login');
 		}
 		// Create a shortcut to the parameters.
@@ -113,6 +118,7 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 
 		parent::display($tpl);
 	}
+
 	/**
 	 * Prepares the document
 	 *
@@ -122,7 +128,7 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 *
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected function _prepareDocument() : void
+	protected function _prepareDocument(): void
 	{
 		$app   = Factory::getApplication();
 		$menus = $app->getMenu();
@@ -130,15 +136,21 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 		// Because the application sets a default page title,
 		// we need to get it from the menu item itself
 		$menu = $menus->getActive();
-		if ($menu) {
+		if ($menu)
+		{
 			$this->params->def('page_heading', $this->params->get('page_title', $menu->title));
-		} else {
+		}
+		else
+		{
 			$this->params->def('page_heading', Text::_('COM_SDAJEM_FORM_EDIT_ATTENDING'));
 		}
 		$title = $this->params->def('page_title', Text::_('COM_SDAJEM_FORM_EDIT_ATTENDING'));
-		if ($app->get('sitename_pagetitles', 0) == 1) {
+		if ($app->get('sitename_pagetitles', 0) == 1)
+		{
 			$title = Text::sprintf('JPAGETITLE', $app->get('sitename'), $title);
-		} else if ($app->get('sitename_pagetitles', 0) == 2) {
+		}
+		else if ($app->get('sitename_pagetitles', 0) == 2)
+		{
 			$title = Text::sprintf('JPAGETITLE', $title, $app->get('sitename'));
 		}
 		$this->getDocument()->setTitle($title);

@@ -11,7 +11,8 @@
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('modal-content-select');
 
-if ($this->getItem()) {
+if ($this->getItem())
+{
 	$data['id']    = $this->getItem()->id;
 	$data['title'] = $this->getItem()->title;
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Controller
+ * @package        Sda\Component\Sdajem\Site\Controller
  * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
@@ -25,6 +25,7 @@ use Sda\Component\Sdajem\Administrator\Library\Trait\AuthentificationTrait;
 class CommentController extends FormController
 {
 	use AuthentificationTrait;
+
 	/**
 	 * The URL view item variable.
 	 *
@@ -66,7 +67,7 @@ class CommentController extends FormController
 		$data = $this->input->post->get('jform', [], 'array');
 
 		$data['sdajem_event_id'] = ($data['sdajem_event_id'] <> '') ? $data['sdajem_event_id'] : $this->app->getUserState('com_sdajem.comment.sdajem_event_id');
-		$data['users_user_id'] = ($data['users_user_id'] <> '') ? $data['users_user_id'] : Factory::getApplication()->getIdentity()->id;
+		$data['users_user_id']   = ($data['users_user_id'] <> '') ? $data['users_user_id'] : Factory::getApplication()->getIdentity()->id;
 		$this->input->post->set('jform', $data);
 
 		return parent::save($key, $urlVar);
@@ -75,13 +76,13 @@ class CommentController extends FormController
 	/**
 	 * Method to get a model object, loading it if required.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $prefix  The class prefix. Optional.
 	 * @param   array   $config  Configuration array for model. Optional.
 	 * @param   string  $name    The model name. Optional.
 	 *
 	 * @return  BaseDatabaseModel  The model.
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function getModel($name = 'commentform', $prefix = '', $config = ['ignore_request' => true])
 	{
@@ -91,11 +92,11 @@ class CommentController extends FormController
 	/**
 	 * Method to cancel an edit.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $key  The name of the primary key of the URL variable.
 	 *
 	 * @return  boolean  True if access level checks pass, false otherwise.
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function cancel($key = null)
 	{
@@ -123,8 +124,8 @@ class CommentController extends FormController
 	 * Get the return URL.
 	 * If a "return" variable has been passed in the request
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string    The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function getReturnPage()
 	{

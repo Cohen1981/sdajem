@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -37,7 +37,7 @@ class AttendingModel extends \Sda\Component\Sdajem\Administrator\Model\Attending
 	public function getItem($pk = null): Attending
 	{
 		$app = Factory::getApplication();
-		$pk = (int) ($pk) ?: $app->input->getInt('id');
+		$pk  = (int) ($pk) ?: $app->input->getInt('id');
 
 		try
 		{
@@ -77,7 +77,7 @@ class AttendingModel extends \Sda\Component\Sdajem\Administrator\Model\Attending
 	 * @throws Exception
 	 * @since   1.5.3
 	 */
-	protected function populateState():void
+	protected function populateState(): void
 	{
 		$app = Factory::getApplication();
 

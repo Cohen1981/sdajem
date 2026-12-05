@@ -67,12 +67,12 @@ class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 	/**
 	 * Method to display the view.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   string  $tpl  A template file to load. [optional]
 	 *
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	public function display($tpl = null): void
 	{
@@ -109,9 +109,9 @@ class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 	/**
 	 * Add the page title and toolbar.
 	 *
-	 * @since   1.0.0
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function addToolbar(): void
 	{

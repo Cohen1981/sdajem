@@ -1,5 +1,5 @@
 :root {
-  --survivants-color-primary: hsl(210deg, 9%, 31%);
-  --survivants-color-link: #A62C40;
-  --survivants-color-hover: hsl(242deg, 30%, 36%);
+    --survivants-color-primary: hsl(210deg, 9%, 31%);
+    --survivants-color-link: #A62C40;
+    --survivants-color-hover: hsl(242deg, 30%, 36%);
 }

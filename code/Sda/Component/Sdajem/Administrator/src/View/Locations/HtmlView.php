@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\View\Locations;
@@ -82,11 +82,11 @@ class  HtmlView extends BaseHtmlView implements HtmlListViewInterface
 		/** @var LocationsModel $model */
 		$model = $this->getModel();
 
-		$this->items = $model->getItems();
+		$this->items      = $model->getItems();
 		$this->filterForm = $model->getFilterForm();
 
 		$this->activeFilters = $model->getActiveFilters();
-		$this->state = $model->getState();
+		$this->state         = $model->getState();
 
 		// Preprocess the list of items to find ordering divisions.
 		foreach ($this->items as &$item)

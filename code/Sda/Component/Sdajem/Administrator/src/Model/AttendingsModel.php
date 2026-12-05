@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -28,9 +28,11 @@ class AttendingsModel extends ListModel
 {
 	/**
 	 * Constructor.
+	 *
 	 * @param   array  $config  An optional associative array of configuration settings.
-	 * @since    1.0.0
+	 *
 	 * @throws \Exception
+	 * @since    1.0.0
 	 */
 	public function __construct($config = array())
 	{
@@ -64,7 +66,7 @@ class AttendingsModel extends ListModel
 		$currentUser = Factory::getApplication()->getIdentity();
 
 		// Create a new query object.
-		$db = $this->getDatabase();
+		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
 		$query = Attending::getBaseQuery($query, $db);
@@ -116,7 +118,7 @@ class AttendingsModel extends ListModel
 		}
 
 		// Add the list ordering clause.
-		$orderCol = $this->state->get('list.ordering', 'e.startDateTime');
+		$orderCol  = $this->state->get('list.ordering', 'e.startDateTime');
 		$orderDirn = $this->state->get('list.direction', 'asc');
 
 		$query->order($db->escape($orderCol . ' ' . $orderDirn));
@@ -125,7 +127,7 @@ class AttendingsModel extends ListModel
 	}
 
 	/**
-	 * @param   int|null  $eventId The event id
+	 * @param   int|null  $eventId  The event id
 	 *
 	 * @return array|null
 	 *
@@ -134,7 +136,7 @@ class AttendingsModel extends ListModel
 	public function getAttendingIdsToEvent(int|null $eventId = null): ?array
 	{
 		// Create a new query object.
-		$db = $this->getDatabase();
+		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.
@@ -159,10 +161,10 @@ class AttendingsModel extends ListModel
 	 * @return AttendingsCollection A collection of attending records for the specified user.
 	 * @since 1.5.3
 	 */
-	public function getAttendingsForUser(int $userId):AttendingsCollection
+	public function getAttendingsForUser(int $userId): AttendingsCollection
 	{
 		// Create a new query object.
-		$db = $this->getDatabase();
+		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.
@@ -180,16 +182,16 @@ class AttendingsModel extends ListModel
 	/**
 	 * Retrieves a collection of attendings for a specific event.
 	 *
-	 * @param   int       $eventId  The unique identifier of the event whose attendings are to be retrieved.
+	 * @param   int  $eventId       The unique identifier of the event whose attendings are to be retrieved.
 	 *                              If null, the method may handle it as retrieving attendings without a specific event context.
 	 *
 	 * @return AttendingsCollection A collection of attending records for the specified event.
 	 * @since 1.5.3
 	 */
-	public function getAttendingsToEvent(int $eventId):AttendingsCollection
+	public function getAttendingsToEvent(int $eventId): AttendingsCollection
 	{
 		// Create a new query object.
-		$db = $this->getDatabase();
+		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.

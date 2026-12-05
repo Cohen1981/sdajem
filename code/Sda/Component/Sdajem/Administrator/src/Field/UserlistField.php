@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field;
@@ -44,7 +44,7 @@ class UserlistField extends ListField
 	{
 		$options = [];
 
-		$key = 'id';
+		$key   = 'id';
 		$value = 'username';
 
 		$currentUser = Factory::getApplication()->getIdentity();
@@ -83,7 +83,7 @@ class UserlistField extends ListField
 
 		if ($this->element instanceof SimpleXMLElement)
 		{
-			$attr = $this->element->attributes();
+			$attr   = $this->element->attributes();
 			$params = ComponentHelper::getParams('com_sdajem');
 
 			if (!$params->get('sda_show_all_users'))
@@ -114,7 +114,7 @@ class UserlistField extends ListField
 		}
 		else
 		{
-			$header_title=$this->element['header'];
+			$header_title = $this->element['header'];
 		}
 
 		$options[] = HTMLHelper::_('select.option', '', $header_title);
@@ -124,7 +124,7 @@ class UserlistField extends ListField
 		{
 			foreach ($items as $item)
 			{
-					$options[] = HTMLHelper::_('select.option', $item->$key, $item->$value);
+				$options[] = HTMLHelper::_('select.option', $item->$key, $item->$value);
 			}
 		}
 

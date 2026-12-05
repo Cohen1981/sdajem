@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -38,8 +38,8 @@ class AttendingModel extends AdminModel
 	public $typeAlias = 'com_sdajem.attending';
 
 	/**
-	 * @param   array  $data     The data to populate the form with.
-	 * @param   bool   $loadData If true, the form is loaded with data from the database. Default is true.
+	 * @param   array  $data      The data to populate the form with.
+	 * @param   bool   $loadData  If true, the form is loaded with data from the database. Default is true.
 	 *
 	 * @return Form|false
 	 * @throws Exception
@@ -71,9 +71,9 @@ class AttendingModel extends AdminModel
 	/**
 	 * Method to get the data that should be injected in the form.
 	 *
-	 * @since   1.0.0
 	 * @return  mixed  The data for the form.
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function loadFormData(): AttendingTableItem
 	{
@@ -108,7 +108,7 @@ class AttendingModel extends AdminModel
 	}
 
 	/**
-	 * @param   int|null  $pk The primary key.
+	 * @param   int|null  $pk  The primary key.
 	 *
 	 * @return AttendingTableItem
 	 *

@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
@@ -124,7 +124,7 @@ class FittingTableItem extends ItemClass
 	 * @return QueryInterface The query object with the base query applied.
 	 * @since 1.5.3
 	 */
-	public static function getBaseQuery(QueryInterface $query,DatabaseInterface $db): QueryInterface
+	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db): QueryInterface
 	{
 		return $query->select(
 			$db->quoteName(

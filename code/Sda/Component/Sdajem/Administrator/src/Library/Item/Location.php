@@ -1,11 +1,12 @@
 <?php
 /**
- * @package     Sdajem.Administrator
- * @subpackage  com_sdajem
+ * @package         Sdajem.Administrator
+ * @subpackage      com_sdajem
  *
  * @copyright   (C) 2025 Survivants d'Arce <https://www.survivants-d-acre.de>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ * @license         GNU General Public License version 2 or later; see LICENSE.txt
  */
+
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
 /**

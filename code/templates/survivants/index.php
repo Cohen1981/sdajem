@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package     Joomla.Site
- * @subpackage  Templates.survivants
+ * @package         Joomla.Site
+ * @subpackage      Templates.survivants
  *
  * @copyright   (C) 2017 Open Source Matters, Inc. <https://www.joomla.org>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ * @license         GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 defined('_JEXEC') or die;
@@ -26,13 +26,13 @@ $wa  = $this->getWebAssetManager();
 //$this->addHeadLink(HTMLHelper::_('image', 'joomla-favicon-pinned.svg', '', [], true, 1), 'mask-icon', 'rel', ['color' => '#000']);
 
 // Detecting Active Variables
-$option   = $app->input->getCmd('option', '');
-$view     = $app->input->getCmd('view', '');
-$layout   = $app->input->getCmd('layout', '');
-$task     = $app->input->getCmd('task', '');
-$itemid   = $app->input->getCmd('Itemid', '');
-$sitename = htmlspecialchars($app->get('sitename'), ENT_QUOTES, 'UTF-8');
-$menu     = $app->getMenu()->getActive();
+$option    = $app->input->getCmd('option', '');
+$view      = $app->input->getCmd('view', '');
+$layout    = $app->input->getCmd('layout', '');
+$task      = $app->input->getCmd('task', '');
+$itemid    = $app->input->getCmd('Itemid', '');
+$sitename  = htmlspecialchars($app->get('sitename'), ENT_QUOTES, 'UTF-8');
+$menu      = $app->getMenu()->getActive();
 $pageclass = $menu !== null ? $menu->getParams()->get('pageclass_sfx', '') : '';
 
 // Color Theme
@@ -44,20 +44,25 @@ $wa->registerAndUseStyle($assetColorName, 'media/templates/site/survivants/css/g
 $paramsFontScheme = $this->params->get('useFontScheme', false);
 $fontStyles       = '';
 
-if ($paramsFontScheme) {
-    if (stripos($paramsFontScheme, 'https://') === 0) {
+if ($paramsFontScheme)
+{
+    if (stripos($paramsFontScheme, 'https://') === 0)
+    {
         $this->getPreloadManager()->preconnect('https://fonts.googleapis.com/', ['crossorigin' => 'anonymous']);
         $this->getPreloadManager()->preconnect('https://fonts.gstatic.com/', ['crossorigin' => 'anonymous']);
         $this->getPreloadManager()->preload($paramsFontScheme, ['as' => 'style', 'crossorigin' => 'anonymous']);
         $wa->registerAndUseStyle('fontscheme.current', $paramsFontScheme, [], ['media' => 'print', 'rel' => 'lazy-stylesheet', 'onload' => 'this.media=\'all\'', 'crossorigin' => 'anonymous']);
 
-        if (preg_match_all('/family=([^?:]*):/i', $paramsFontScheme, $matches) > 0) {
+        if (preg_match_all('/family=([^?:]*):/i', $paramsFontScheme, $matches) > 0)
+        {
             $fontStyles = '--survivants-font-family-body: "' . str_replace('+', ' ', $matches[1][0]) . '", sans-serif;
 			--survivants-font-family-headings: "' . str_replace('+', ' ', $matches[1][1] ?? $matches[1][0]) . '", sans-serif;
 			--survivants-font-weight-normal: 400;
 			--survivants-font-weight-headings: 700;';
         }
-    } else {
+    }
+    else
+    {
         $wa->registerAndUseStyle('fontscheme.current', $paramsFontScheme, ['version' => 'auto'], ['media' => 'print', 'rel' => 'lazy-stylesheet', 'onload' => 'this.media=\'all\'']);
         $this->getPreloadManager()->preload($wa->getAsset('style', 'fontscheme.current')->getUri() . '?' . $this->getMediaVersion(), ['as' => 'style']);
     }
@@ -65,10 +70,10 @@ if ($paramsFontScheme) {
 
 // Enable assets
 $wa->usePreset('template.survivants.' . ($this->direction === 'rtl' ? 'rtl' : 'ltr'))
-    ->useStyle('template.active.language')
-    ->useStyle('template.user')
-    ->useScript('template.user')
-    ->addInlineStyle(":root {
+        ->useStyle('template.active.language')
+        ->useStyle('template.user')
+        ->useScript('template.user')
+        ->addInlineStyle(":root {
 		--hue: 214;
 		--template-bg-light: #f0f4fb;
 		--template-text-dark: #495057;
@@ -85,21 +90,28 @@ $wa->useScript('bootstrap.dropdown');
 $wa->useScript('bootstrap.collapse');
 
 // Logo file or site title param
-if ($this->params->get('logoFile')) {
+if ($this->params->get('logoFile'))
+{
     $logo = HTMLHelper::_('image', Uri::root(false) . htmlspecialchars($this->params->get('logoFile'), ENT_QUOTES), $sitename, ['loading' => 'eager', 'decoding' => 'async'], false, 0);
-} elseif ($this->params->get('siteTitle')) {
+}
+elseif ($this->params->get('siteTitle'))
+{
     $logo = '<span title="' . $sitename . '">' . htmlspecialchars($this->params->get('siteTitle'), ENT_COMPAT, 'UTF-8') . '</span>';
-} else {
+}
+else
+{
     $logo = HTMLHelper::_('image', 'logo.svg', $sitename, ['class' => 'logo d-inline-block', 'loading' => 'eager', 'decoding' => 'async'], true, 0);
 }
 
 $hasClass = '';
 
-if ($this->countModules('sidebar-left', true)) {
+if ($this->countModules('sidebar-left', true))
+{
     $hasClass .= ' has-sidebar-left';
 }
 
-if ($this->countModules('sidebar-right', true)) {
+if ($this->countModules('sidebar-right', true))
+{
     $hasClass .= ' has-sidebar-right';
 }
 
@@ -119,9 +131,9 @@ $templatePath = 'templates/' . $this->template;
 <!DOCTYPE html>
 <html lang="<?php echo $this->language; ?>" dir="<?php echo $this->direction; ?>">
 <head>
-    <jdoc:include type="metas" />
-    <jdoc:include type="styles" />
-    <jdoc:include type="scripts" />
+    <jdoc:include type="metas"/>
+    <jdoc:include type="styles"/>
+    <jdoc:include type="scripts"/>
 
     <link rel="apple-touch-icon" sizes="180x180"
           href="<?php echo $templatePath . '/favicon_package'; ?>/apple-touch-icon.png">
@@ -135,139 +147,140 @@ $templatePath = 'templates/' . $this->template;
 </head>
 
 <body class="site <?php echo $option
-    . ' ' . $wrapper
-    . ' view-' . $view
-    . ($layout ? ' layout-' . $layout : ' no-layout')
-    . ($task ? ' task-' . $task : ' no-task')
-    . ($itemid ? ' itemid-' . $itemid : '')
-    . ($pageclass ? ' ' . $pageclass : '')
-    . $hasClass
-    . ($this->direction == 'rtl' ? ' rtl' : '');
+        . ' ' . $wrapper
+        . ' view-' . $view
+        . ($layout ? ' layout-' . $layout : ' no-layout')
+        . ($task ? ' task-' . $task : ' no-task')
+        . ($itemid ? ' itemid-' . $itemid : '')
+        . ($pageclass ? ' ' . $pageclass : '')
+        . $hasClass
+        . ($this->direction == 'rtl' ? ' rtl' : '');
 ?>">
 <div class="sda_header container-header full-width">
-	<?php if ($this->countModules('topbar')) : ?>
+    <?php if ($this->countModules('topbar')) : ?>
         <div class="container-topbar">
-            <jdoc:include type="modules" name="topbar" style="none" />
+            <jdoc:include type="modules" name="topbar" style="none"/>
         </div>
-	<?php endif; ?>
+    <?php endif; ?>
 
-	<?php if ($this->countModules('below-top')) : ?>
+    <?php if ($this->countModules('below-top')) : ?>
         <div class="grid-child container-below-top">
-            <jdoc:include type="modules" name="below-top" style="none" />
+            <jdoc:include type="modules" name="below-top" style="none"/>
         </div>
-	<?php endif; ?>
+    <?php endif; ?>
 
-	<?php if ($this->params->get('brand', 1)) : ?>
+    <?php if ($this->params->get('brand', 1)) : ?>
         <div class="grid-child">
             <div class="navbar-brand">
                 <a class="brand-logo" href="<?php echo $this->baseurl; ?>/">
-					<?php echo $logo; ?>
+                    <?php echo $logo; ?>
                 </a>
-				<?php if ($this->params->get('siteDescription')) : ?>
+                <?php if ($this->params->get('siteDescription')) : ?>
                     <div class="site-description"><?php echo htmlspecialchars($this->params->get('siteDescription')); ?></div>
-				<?php endif; ?>
-            </div>
-        </div>
-	<?php endif; ?>
-</div>
-    <header class="header container-header full-width<?php echo $stickyHeader ? ' ' . $stickyHeader : ''; ?>">
-
-
-
-        <?php if ($this->countModules('menu', true) || $this->countModules('login', true)) : ?>
-            <div class="grid-child container-nav">
-                <?php if ($this->countModules('menu', true)) : ?>
-                    <jdoc:include type="modules" name="menu" style="none" />
                 <?php endif; ?>
-	            <?php if ($this->countModules('login', true)) : ?>
-
-                    <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSearch" aria-expanded="false" aria-controls="collapseSearch">
-	                    <?php if(Factory::getApplication()->getIdentity()->guest) : ?>
-                            <i class="far fa-user"></i>
-	                    <?php endif; ?>
-	                    <?php if(!Factory::getApplication()->getIdentity()->guest) : ?>
-                            <i class="fas fa-user"></i>
-	                    <?php endif; ?>
-                    </button>
-
-	            <?php endif; ?>
             </div>
-            <div class="container-search collapse grid-child-search" id="collapseSearch">
-                <jdoc:include type="modules" name="login" style="none" />
-            </div>
-        <?php endif; ?>
-    </header>
+        </div>
+    <?php endif; ?>
+</div>
+<header class="header container-header full-width<?php echo $stickyHeader ? ' ' . $stickyHeader : ''; ?>">
 
-    <div class="site-grid">
-        <?php if ($this->countModules('banner', true)) : ?>
-            <div class="container-banner full-width">
-                <jdoc:include type="modules" name="banner" style="none" />
-            </div>
-        <?php endif; ?>
 
-        <?php if ($this->countModules('top-a', true)) : ?>
+    <?php if ($this->countModules('menu', true) || $this->countModules('login', true)) : ?>
+        <div class="grid-child container-nav">
+            <?php if ($this->countModules('menu', true)) : ?>
+                <jdoc:include type="modules" name="menu" style="none"/>
+            <?php endif; ?>
+            <?php if ($this->countModules('login', true)) : ?>
+
+                <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSearch"
+                        aria-expanded="false" aria-controls="collapseSearch">
+                    <?php if (Factory::getApplication()->getIdentity()->guest) : ?>
+                        <i class="far fa-user"></i>
+                    <?php endif; ?>
+                    <?php if (!Factory::getApplication()->getIdentity()->guest) : ?>
+                        <i class="fas fa-user"></i>
+                    <?php endif; ?>
+                </button>
+
+            <?php endif; ?>
+        </div>
+        <div class="container-search collapse grid-child-search" id="collapseSearch">
+            <jdoc:include type="modules" name="login" style="none"/>
+        </div>
+    <?php endif; ?>
+</header>
+
+<div class="site-grid">
+    <?php if ($this->countModules('banner', true)) : ?>
+        <div class="container-banner full-width">
+            <jdoc:include type="modules" name="banner" style="none"/>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($this->countModules('top-a', true)) : ?>
         <div class="grid-child container-top-a">
-            <jdoc:include type="modules" name="top-a" style="card" />
+            <jdoc:include type="modules" name="top-a" style="card"/>
         </div>
-        <?php endif; ?>
+    <?php endif; ?>
 
-        <?php if ($this->countModules('top-b', true)) : ?>
+    <?php if ($this->countModules('top-b', true)) : ?>
         <div class="grid-child container-top-b">
-            <jdoc:include type="modules" name="top-b" style="card" />
+            <jdoc:include type="modules" name="top-b" style="card"/>
         </div>
-        <?php endif; ?>
+    <?php endif; ?>
 
-        <?php if ($this->countModules('sidebar-left', true)) : ?>
+    <?php if ($this->countModules('sidebar-left', true)) : ?>
         <div class="grid-child container-sidebar-left">
-            <jdoc:include type="modules" name="sidebar-left" style="card" />
+            <jdoc:include type="modules" name="sidebar-left" style="card"/>
         </div>
-        <?php endif; ?>
+    <?php endif; ?>
 
-        <div class="grid-child container-component">
-            <jdoc:include type="modules" name="breadcrumbs" style="none" />
-            <jdoc:include type="modules" name="main-top" style="card" />
-            <jdoc:include type="message" />
-            <main>
-                <div class="sda_content_container">
-                    <jdoc:include type="component" />
-                </div>
-            </main>
-            <jdoc:include type="modules" name="main-bottom" style="card" />
-        </div>
-
-        <?php if ($this->countModules('sidebar-right', true)) : ?>
-        <div class="grid-child container-sidebar-right">
-            <jdoc:include type="modules" name="sidebar-right" style="card" />
-        </div>
-        <?php endif; ?>
-
-        <?php if ($this->countModules('bottom-a', true)) : ?>
-        <div class="grid-child container-bottom-a">
-            <jdoc:include type="modules" name="bottom-a" style="card" />
-        </div>
-        <?php endif; ?>
-
-        <?php if ($this->countModules('bottom-b', true)) : ?>
-        <div class="grid-child container-bottom-b">
-            <jdoc:include type="modules" name="bottom-b" style="card" />
-        </div>
-        <?php endif; ?>
+    <div class="grid-child container-component">
+        <jdoc:include type="modules" name="breadcrumbs" style="none"/>
+        <jdoc:include type="modules" name="main-top" style="card"/>
+        <jdoc:include type="message"/>
+        <main>
+            <div class="sda_content_container">
+                <jdoc:include type="component"/>
+            </div>
+        </main>
+        <jdoc:include type="modules" name="main-bottom" style="card"/>
     </div>
 
-    <?php if ($this->countModules('footer', true)) : ?>
+    <?php if ($this->countModules('sidebar-right', true)) : ?>
+        <div class="grid-child container-sidebar-right">
+            <jdoc:include type="modules" name="sidebar-right" style="card"/>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($this->countModules('bottom-a', true)) : ?>
+        <div class="grid-child container-bottom-a">
+            <jdoc:include type="modules" name="bottom-a" style="card"/>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($this->countModules('bottom-b', true)) : ?>
+        <div class="grid-child container-bottom-b">
+            <jdoc:include type="modules" name="bottom-b" style="card"/>
+        </div>
+    <?php endif; ?>
+</div>
+
+<?php if ($this->countModules('footer', true)) : ?>
     <footer class="container-footer footer full-width">
         <div class="grid-child">
-            <jdoc:include type="modules" name="footer" style="none" />
+            <jdoc:include type="modules" name="footer" style="none"/>
         </div>
     </footer>
-    <?php endif; ?>
+<?php endif; ?>
 
-    <?php if ($this->params->get('backTop') == 1) : ?>
-        <a href="#top" id="back-top" class="back-to-top-link" aria-label="<?php echo Text::_('TPL_SURVIVANTS_BACKTOTOP'); ?>">
-            <span class="icon-arrow-up icon-fw" aria-hidden="true"></span>
-        </a>
-    <?php endif; ?>
+<?php if ($this->params->get('backTop') == 1) : ?>
+    <a href="#top" id="back-top" class="back-to-top-link"
+       aria-label="<?php echo Text::_('TPL_SURVIVANTS_BACKTOTOP'); ?>">
+        <span class="icon-arrow-up icon-fw" aria-hidden="true"></span>
+    </a>
+<?php endif; ?>
 
-    <jdoc:include type="modules" name="debug" style="none" />
+<jdoc:include type="modules" name="debug" style="none"/>
 </body>
 </html>

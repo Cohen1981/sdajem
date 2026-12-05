@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -40,8 +40,8 @@ class AttendingformModel extends \Sda\Component\Sdajem\Administrator\Model\Atten
 	/**
 	 * Get the return URL.
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string  The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	public function getReturnPage()
 	{
@@ -52,14 +52,14 @@ class AttendingformModel extends \Sda\Component\Sdajem\Administrator\Model\Atten
 	/**
 	 * Method to get a table object, load it if necessary.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $prefix   The class prefix. Optional.
 	 * @param   array   $options  Configuration array for model. Optional.
 	 * @param   string  $name     The table name. Optional.
 	 *
 	 * @return  Table  A Table object
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function getTable($name = 'Attending', $prefix = 'Administrator', $options = [])
 	{

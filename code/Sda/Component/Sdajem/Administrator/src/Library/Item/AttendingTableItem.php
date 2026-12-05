@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
@@ -88,7 +88,7 @@ class AttendingTableItem extends ItemClass
 	 */
 	public ?int $is_interest;
 
-	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db):QueryInterface
+	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db): QueryInterface
 	{
 		$query->select(
 			$db->quoteName(

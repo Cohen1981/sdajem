@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\View
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\View
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Location;
@@ -59,12 +59,12 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Execute and display a template script.
 	 *
-	 * @since 1.0.0
-	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
 	 * @return  void
 	 * @throws Exception
+	 * @since 1.0.0
+	 *
 	 */
 	public function display($tpl = null): void
 	{

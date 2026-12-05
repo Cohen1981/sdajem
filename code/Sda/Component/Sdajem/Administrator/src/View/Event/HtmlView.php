@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\View\Event;
@@ -47,11 +47,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Display the view.
 	 *
-	 * @since   1.0.0
-	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
 	 * @throws Exception
+	 * @since   1.0.0
+	 *
 	 */
 	public function display($tpl = null): void
 	{
@@ -67,9 +67,9 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Add the page title and toolbar.
 	 *
-	 * @since   1.0.0
 	 * @return  void
 	 * @throws Exception
+	 * @since   1.0.0
 	 */
 	protected function addToolbar(): void
 	{

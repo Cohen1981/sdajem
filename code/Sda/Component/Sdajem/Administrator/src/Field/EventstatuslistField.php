@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field;
@@ -26,6 +26,7 @@ class EventstatuslistField extends ListField
 	 * @since 1.0.0
 	 */
 	protected $type = 'Eventstatuslist';
+
 	/**
 	 * Method to get the field options.
 	 *
@@ -36,8 +37,8 @@ class EventstatuslistField extends ListField
 	protected function getOptions(): array
 	{
 		$options = [];
-		$key = 'id';
-		$value = 'title';
+		$key     = 'id';
+		$value   = 'title';
 
 		// Add header.
 		if (!$this->element['header'])
@@ -56,7 +57,7 @@ class EventstatuslistField extends ListField
 		$options[] = HTMLHelper::_('select.option', EventStatusEnum::OPEN->value, Text::_(EventStatusEnum::OPEN->getStatusLabel()));
 
 		// Merge any additional options in the XML definition.
-		$options = array_merge(parent::getOptions(), $options);
+		$options     = array_merge(parent::getOptions(), $options);
 		$this->value = EventStatusEnum::OPEN->value;
 
 		return $options;

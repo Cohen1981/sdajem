@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field\Modal;
@@ -53,7 +53,7 @@ class LocationField extends ModalSelectField
 		// Check if the value consist with id:alias, extract the id only
 		if ($value && str_contains($value, ':'))
 		{
-			[$id]  = explode(':', $value, 2);
+			[$id] = explode(':', $value, 2);
 			$value = (int) $id;
 		}
 
@@ -79,17 +79,17 @@ class LocationField extends ModalSelectField
 		$language  = (string) $this->element['language'];
 
 		// Prepare enabled actions
-		$this->canDo['propagate']  = ((string) $this->element['propagate'] == 'true') && \count($languages) > 2;
+		$this->canDo['propagate'] = ((string) $this->element['propagate'] == 'true') && \count($languages) > 2;
 
 		// Prepare Urls
 		$linkItems = (new Uri)->setPath(Uri::base(true) . '/index.php');
 		$linkItems->setQuery([
-			'option'                => 'com_sdajem',
-			'view'                  => 'locations',
-			'layout'                => 'modal',
-			'tmpl'                  => 'component',
-			'extension'             => $extension,
-			Session::getFormToken() => 1,
+				'option'                => 'com_sdajem',
+				'view'                  => 'locations',
+				'layout'                => 'modal',
+				'tmpl'                  => 'component',
+				'extension'             => $extension,
+				Session::getFormToken() => 1,
 			]
 		);
 		$linkItem = clone $linkItems;
@@ -112,17 +112,17 @@ class LocationField extends ModalSelectField
 		$urlSelect = $linkItems;
 		$urlEdit   = clone $linkItem;
 		$urlEdit->setVar('task', 'location.edit');
-		$urlNew    = clone $linkItem;
+		$urlNew = clone $linkItem;
 		$urlNew->setVar('task', 'location.add');
 
-		$this->urls['select']  = (string) $urlSelect;
-		$this->urls['new']     = (string) $urlNew;
-		$this->urls['edit']    = (string) $urlEdit;
+		$this->urls['select'] = (string) $urlSelect;
+		$this->urls['new']    = (string) $urlNew;
+		$this->urls['edit']   = (string) $urlEdit;
 
 		// Prepare titles
-		$this->modalTitles['select']  = $modalTitle;
-		$this->modalTitles['new']     = Text::_('JNEW');
-		$this->modalTitles['edit']    = Text::_('JEDIT');
+		$this->modalTitles['select'] = $modalTitle;
+		$this->modalTitles['new']    = Text::_('JNEW');
+		$this->modalTitles['edit']   = Text::_('JEDIT');
 
 		$this->hint = $this->hint ?: Text::_('COM_SDAJEM_CHANGE_LOCATION');
 
@@ -136,7 +136,7 @@ class LocationField extends ModalSelectField
 	 *
 	 * @since   5.1.0
 	 */
-	protected function getValueTitle():string
+	protected function getValueTitle(): string
 	{
 		$value = (int) $this->value ?: '';
 		$title = '';
@@ -145,7 +145,7 @@ class LocationField extends ModalSelectField
 		{
 			try
 			{
-				$app = Factory::getApplication();
+				$app   = Factory::getApplication();
 				$db    = $this->getDatabase();
 				$query = $db->getQuery(true)
 					->select($db->quoteName('title'))

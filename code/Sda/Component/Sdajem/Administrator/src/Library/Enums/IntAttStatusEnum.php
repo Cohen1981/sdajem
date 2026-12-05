@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Library\Enums;
@@ -32,7 +32,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getButtonLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_INTEREST_NA',
 			self::POSITIVE => 'COM_SDAJEM_POSITIVE',
@@ -48,7 +48,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getStatusBadge(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => '<span class="badge color-neutral">' . Text::_('COM_SDAJEM_INTEREST_NA') . '</span>',
 			self::POSITIVE => '<span class="badge color-ok">' . Text::_('COM_SDAJEM_POSITIVE') . '</span>',
@@ -67,7 +67,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getStatusLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_INTEREST_NA',
 			self::POSITIVE => 'COM_SDAJEM_POSITIVE',
@@ -83,7 +83,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getAttendingButtonLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_ATTENDING_NA',
 			self::POSITIVE => 'COM_SDAJEM_ATTENDING_ATTEND',
@@ -99,7 +99,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getAttendingStatusBadge(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => '<span class="badge color-neutral">' . Text::_('COM_SDAJEM_ATTENDING_NA') . '</span>',
 			self::POSITIVE => '<span class="badge color-ok">' . Text::_('COM_SDAJEM_ATTENDING_ATTEND') . '</span>',
@@ -118,7 +118,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getAttendingStatusLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_ATTENDING_STATUS_NA',
 			self::POSITIVE => 'COM_SDAJEM_ATTENDING_STATUS_ATTENDING',
@@ -134,7 +134,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getInterestButtonLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_INTEREST_NA',
 			self::POSITIVE => 'COM_SDAJEM_INTERESTED',
@@ -150,7 +150,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getInterestStatusBadge(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => '<span class="badge color-neutral">' . Text::_('COM_SDAJEM_INTEREST_NA') . '</span>',
 			self::POSITIVE => '<span class="badge color-ok">' . Text::_('COM_SDAJEM_INTERESTED') . '</span>',
@@ -169,7 +169,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getInterestStatusLabel(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_INTEREST_NA',
 			self::POSITIVE => 'COM_SDAJEM_INTERESTED',
@@ -188,7 +188,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getAction(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'COM_SDAJEM_POSITIVE_NA',
 			self::POSITIVE => 'attending.attend',
@@ -207,7 +207,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getIcon(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'fas fa-question',
 			self::POSITIVE => 'fas fa-thumbs-up',
@@ -224,7 +224,7 @@ enum IntAttStatusEnum: int
 	 */
 	public function getButtonClass(): string
 	{
-		return match($this)
+		return match ($this)
 		{
 			self::NA => 'fas fa-question',
 			self::POSITIVE => 'btn-success',

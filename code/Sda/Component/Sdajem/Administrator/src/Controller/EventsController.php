@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Controller;
@@ -26,13 +26,13 @@ class EventsController extends AdminController
 	/**
 	 * Proxy for getModel.
 	 *
-	 * @since   1.0
-	 *
 	 * @param   string  $name    The name of the model.
 	 * @param   string  $prefix  The prefix for the PHP class name.
 	 * @param   array   $config  Array of configuration parameters.
 	 *
 	 * @return  BaseDatabaseModel
+	 * @since   1.0
+	 *
 	 */
 	public function getModel($name = 'Event', $prefix = 'Administrator', $config = ['ignore_request' => true]): BaseDatabaseModel
 	{

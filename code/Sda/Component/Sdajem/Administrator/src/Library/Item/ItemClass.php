@@ -50,7 +50,7 @@ class ItemClass extends stdClass implements ItemInterface
 			foreach ($selfReflection->getProperties() as $property)
 			{
 				$defaultValue = $property->getDefaultValue();
-				$name        = $property->getName();
+				$name         = $property->getName();
 				$this->$name  = $defaultValue;
 			}
 		}
@@ -83,7 +83,7 @@ class ItemClass extends stdClass implements ItemInterface
 			{
 				// Get the default value
 				$defaultValue = $selfReflection->getProperty($key)->getDefaultValue();
-				$types = [];
+				$types        = [];
 
 				// Get the type of the property
 				if ($selfReflection->getProperty($key)->hasType())
@@ -124,7 +124,7 @@ class ItemClass extends stdClass implements ItemInterface
 				}
 
 				// Set the value of the property
-				$item->$key   = (!isset($value)) ? $defaultValue : $value;
+				$item->$key = (!isset($value)) ? $defaultValue : $value;
 			}
 		}
 
@@ -150,8 +150,8 @@ class ItemClass extends stdClass implements ItemInterface
 	}
 
 	/**
-	 * @since 1.5.3
 	 * @return array
+	 * @since 1.5.3
 	 */
 	public function toArray(): array
 	{

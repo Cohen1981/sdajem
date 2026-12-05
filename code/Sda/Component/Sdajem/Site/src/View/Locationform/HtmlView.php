@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\View
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\View
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\View\Locationform;
@@ -69,12 +69,12 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Execute and display a template script.
 	 *
-	 * @since  __DEPLOY_VERSION__
-	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
 	 *
 	 * @return  mixed|void  A string if successful, otherwise an Error object.
 	 * @throws Exception
+	 * @since  __DEPLOY_VERSION__
+	 *
 	 */
 	public function display($tpl = null)
 	{
@@ -131,11 +131,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Prepares the document
 	 *
-	 * @since  __DEPLOY_VERSION__
 	 * @return  void
 	 * @throws Exception
+	 * @since  __DEPLOY_VERSION__
 	 */
-	protected function prepareDocument():void
+	protected function prepareDocument(): void
 	{
 		$app   = Factory::getApplication();
 		$menus = $app->getMenu();
@@ -177,7 +177,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 * @return LocationTableItem The item associated with this instance.
 	 * @since  1.5.3
 	 */
-	public function getItem():LocationTableItem
+	public function getItem(): LocationTableItem
 	{
 		return $this->item;
 	}

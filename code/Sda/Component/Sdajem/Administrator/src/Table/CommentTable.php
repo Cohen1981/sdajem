@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Table;
@@ -27,9 +27,10 @@ class CommentTable extends Table
 	/**
 	 * Constructor
 	 *
+	 * @param   DatabaseDriver  $db  Database connector object
+	 *
 	 * @since   1.0.0
 	 *
-	 * @param   DatabaseDriver  $db  Database connector object
 	 */
 	public function __construct(DatabaseDriver $db)
 	{
@@ -72,11 +73,11 @@ class CommentTable extends Table
 	}
 
 	/**
-	 * @since 1.0.0
-	 *
 	 * @param   bool  $updateNulls
 	 *
 	 * @return bool
+	 * @since 1.0.0
+	 *
 	 */
 	public function store($updateNulls = true): bool
 	{

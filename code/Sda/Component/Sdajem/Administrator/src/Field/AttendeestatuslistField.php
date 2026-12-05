@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Field;
@@ -27,7 +27,7 @@ class AttendeestatuslistField extends ListField
 	 * @var string
 	 * @since 1.0.1
 	 */
-	protected $type='Attendeestatuslist';
+	protected $type = 'Attendeestatuslist';
 
 	/**
 	 * Method to get the field options.
@@ -40,7 +40,7 @@ class AttendeestatuslistField extends ListField
 	{
 		$options = [];
 
-		$key = 'id';
+		$key   = 'id';
 		$value = 'title';
 
 		// Add header.
@@ -50,7 +50,7 @@ class AttendeestatuslistField extends ListField
 		}
 		else
 		{
-			$header_title=$this->element['header'];
+			$header_title = $this->element['header'];
 		}
 
 		$options[] = HTMLHelper::_('select.option', '', $header_title);

@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -36,19 +36,19 @@ class LocationformModel extends \Sda\Component\Sdajem\Administrator\Model\Locati
 	 * @var string
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected   $formName = 'form';
+	protected $formName = 'form';
 
 	/**
 	 * Method to get location data.
-	 *
-	 * @since   __DEPLOY_VERSION__
 	 *
 	 * @param   integer  $pk  The id of the location.
 	 *
 	 * @return  mixed  Location item data object on success, false on failure.
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
-	public function getItem($pk = null):LocationTableItem
+	public function getItem($pk = null): LocationTableItem
 	{
 		$pk = (int) (!empty($pk)) ? $pk : $this->getState('locationform.id');
 
@@ -58,14 +58,14 @@ class LocationformModel extends \Sda\Component\Sdajem\Administrator\Model\Locati
 	/**
 	 * Allows preprocessing of the JForm object.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   array   $data   The data to be merged into the form object
 	 * @param   string  $group  The plugin group to be executed
 	 * @param   Form    $form   The form object
 	 *
 	 * @return void
 	 * @throws Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	protected function preprocessForm(Form $form, $data, $group = 'location')
 	{
@@ -81,14 +81,14 @@ class LocationformModel extends \Sda\Component\Sdajem\Administrator\Model\Locati
 	/**
 	 * Method to get a table object, load it if necessary.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   string  $prefix   The class prefix. Optional.
 	 * @param   array   $options  Configuration array for model. Optional.
 	 * @param   string  $name     The table name. Optional.
 	 *
 	 * @return  Table  A Table object
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function getTable($name = 'Location', $prefix = 'Administrator', $options = [])
 	{

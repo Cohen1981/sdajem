@@ -7,14 +7,11 @@
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
 use Joomla\CMS\Component\ComponentHelper;
-use Joomla\Database\DatabaseInterface;
-use Joomla\Database\QueryInterface;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Collection\AttendingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\CommentsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Administrator\Model\CommentsModel;
 use Sda\Component\Sdajem\Administrator\Model\FittingsModel;
@@ -102,7 +99,7 @@ class Event extends EventTableItem
 		$params = ComponentHelper::getParams('com_sdajem');
 
 		$item->eventStatusEnum = (isset($data['eventStatus'])) ? EventStatusEnum::from($data['eventStatus']) : EventStatusEnum::from($item->eventStatus);
-		$item->paramsRegistry = (isset($data['params'])) ? new Registry($data['params']) : new Registry($item->params);
+		$item->paramsRegistry  = (isset($data['params'])) ? new Registry($data['params']) : new Registry($item->params);
 
 		if (isset($data['location']))
 		{
@@ -144,7 +141,7 @@ class Event extends EventTableItem
 
 			if ($params->get('sda_events_use_fittings'))
 			{
-				$fittingsModel = new FittingsModel();
+				$fittingsModel       = new FittingsModel();
 				$item->eventFittings = $fittingsModel->getFittingsForEvent($item->id);
 			}
 		}

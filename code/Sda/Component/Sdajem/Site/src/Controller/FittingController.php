@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Controller
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Controller
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Controller;
@@ -53,14 +53,16 @@ class FittingController extends FormController
 	 *
 	 * @since   __DEPLOY_VERSION__
 	 */
-	public function getModel($name = 'fittingform', $prefix = 'site', $config = ['ignore_request' => true]):ModelInterface
+	public function getModel($name = 'fittingform', $prefix = 'site', $config = ['ignore_request' => true]): ModelInterface
 	{
 		return parent::getModel($name, $prefix, ['ignore_request' => false]);
 	}
 
 	/**
 	 * Method to cancel an edit.
+	 *
 	 * @param   integer|null  $key  The name of the primary key of the URL variable.
+	 *
 	 * @return  boolean  True if access level checks pass, false otherwise.
 	 * @since   1.5.3
 	 */
@@ -108,7 +110,7 @@ class FittingController extends FormController
 	protected function allowEdit($data = [], $key = 'id')
 	{
 		$recordId = (int) isset($data[$key]) ? $data[$key] : 0;
-		$user = $this->app->getIdentity();
+		$user     = $this->app->getIdentity();
 
 		if (!$recordId)
 		{
@@ -137,7 +139,7 @@ class FittingController extends FormController
 	 *
 	 * @param   string  $key     The name of the primary key of the URL variable.
 	 * @param   string  $urlVar  The name of the URL variable if different from the primary key
-	 * (sometimes required to avoid router collisions).
+	 *                           (sometimes required to avoid router collisions).
 	 *
 	 * @return  boolean  True if access level check and checkout passes, false otherwise.
 	 *
@@ -147,7 +149,8 @@ class FittingController extends FormController
 	{
 		$result = parent::edit($key, $urlVar);
 
-		if (!$result) {
+		if (!$result)
+		{
 			$this->setRedirect(Route::_($this->getReturnPage(), false));
 		}
 
@@ -165,7 +168,7 @@ class FittingController extends FormController
 	{
 		parent::postSaveHook($model, $validData);
 		$newItem = $model->getState('fittingform.new', false);
-		$itemId = $model->getState('fittingform.id', 0);
+		$itemId  = $model->getState('fittingform.id', 0);
 
 		if ($newItem)
 		{
@@ -174,19 +177,23 @@ class FittingController extends FormController
 				$userId = ($validData['user_id']) ? ($validData['user_id']) : Factory::getApplication()->getIdentity()->id;
 
 				$attendingsModel = new AttendingsModel();
-				$attendings = $attendingsModel->getAttendingsForUser($userId);
+				$attendings      = $attendingsModel->getAttendingsForUser($userId);
 
-				foreach ($attendings as $attending) {
+				foreach ($attendings as $attending)
+				{
 					$attendingForm = new AttendingModel();
-					$attArray = get_object_vars($attending);
+					$attArray      = get_object_vars($attending);
 
-					if($attending->fittings) {
-						$fittingArray = json_decode($attArray['fittings'],true);
-					} else {
+					if ($attending->fittings)
+					{
+						$fittingArray = json_decode($attArray['fittings'], true);
+					}
+					else
+					{
 						$fittingArray = array();
 					}
 
-					$fittingArray[] = $itemId;
+					$fittingArray[]       = $itemId;
 					$attArray['fittings'] = json_encode($fittingArray);
 					$attendingForm->save($attArray);
 				}
@@ -202,14 +209,14 @@ class FittingController extends FormController
 	 *
 	 * @since  1.1.5
 	 */
-	public function delete():void
+	public function delete(): void
 	{
 		$pks = $this->input->get('cid');
 
 		if ($pks)
 		{
-			$ffM = new FittingformModel;
-			$afM = new AttendingModel;
+			$ffM       = new FittingformModel;
+			$afM       = new AttendingModel;
 			$attsModel = new AttendingsModel;
 
 			foreach ($pks as &$pk)
@@ -219,12 +226,12 @@ class FittingController extends FormController
 
 				foreach ($atts as $att)
 				{
-					if($att->fittings)
+					if ($att->fittings)
 					{
-						$attArray = get_object_vars($att);
-						$fittingArray = json_decode($attArray['fittings'],true);
-						$index = array_search($pk, $fittingArray);
-						array_splice($fittingArray,$index,1);
+						$attArray     = get_object_vars($att);
+						$fittingArray = json_decode($attArray['fittings'], true);
+						$index        = array_search($pk, $fittingArray);
+						array_splice($fittingArray, $index, 1);
 						$attArray['fittings'] = json_encode($fittingArray);
 
 						try

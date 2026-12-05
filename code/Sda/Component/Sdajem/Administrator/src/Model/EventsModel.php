@@ -147,7 +147,7 @@ class EventsModel extends ListModel
 	 * @return EventsCollection the collection of items.
 	 * @throws Exception
 	 * A collection of items on success, or false on failure.
-	 *@since 1.0.1
+	 * @since 1.0.1
 	 */
 	public function getItems(): EventsCollection
 	{

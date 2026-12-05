@@ -10,10 +10,10 @@
                 hint="JSEARCH_FILTER"
         />
         <field addfieldprefix="Sda\Component\Sdajem\Administrator\Field"
-                name="users_user_id"
-                type="Userlist"
-                label="COM_SDAJEM_ATTENDEE"
-                onchange="this.form.submit();"
+               name="users_user_id"
+               type="Userlist"
+               label="COM_SDAJEM_ATTENDEE"
+               onchange="this.form.submit();"
                filter="true"
         />
         <field addfieldprefix="Sda\Component\Sdajem\Administrator\Field"

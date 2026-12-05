@@ -22,12 +22,12 @@
     let dragging = false;
     let rotating = false;
 
-    dragBoxes.each(function (){
+    dragBoxes.each(function () {
         this.addEventListener('mousedown', startDrag);
         this.addEventListener('touchstart', startDrag);
     });
 
-    rotators.each(function (){
+    rotators.each(function () {
         this.addEventListener('mousedown', startRotate);
         this.addEventListener('touchstart', startRotate);
     });
@@ -47,7 +47,9 @@
 
     function getMousePosition(evt) {
         let CTM = svg.getScreenCTM();
-        if (evt.touches) { evt = evt.touches[0]; }
+        if (evt.touches) {
+            evt = evt.touches[0];
+        }
 
         return {
             x: (evt.clientX - CTM.e) / CTM.a,
@@ -65,10 +67,10 @@
         offset.y -= el.y.baseVal.value;
 
         bbox = {
-            x:el.x.baseVal.value,
-            y:el.y.baseVal.value,
-            height:el.height.baseVal.value,
-            width:el.width.baseVal.value
+            x: el.x.baseVal.value,
+            y: el.y.baseVal.value,
+            height: el.height.baseVal.value,
+            width: el.width.baseVal.value
         }
 
         confined = el.classList.contains('confine');
@@ -108,13 +110,15 @@
             if (confined) {
                 if (dx < minX) {
                     dx = minX;
-                }
-                else if (dx > maxX) {
+                } else if (dx > maxX) {
                     dx = maxX;
                 }
 
-                if (dy < minY) { dy = minY; }
-                else if (dy > maxY) { dy = maxY; }
+                if (dy < minY) {
+                    dy = minY;
+                } else if (dy > maxY) {
+                    dy = maxY;
+                }
             }
 
             el.setAttributeNS(null, 'x', dx);
@@ -124,14 +128,14 @@
 
             let elForM = el.parentElement;
             let bboxFM = {
-                x:elForM.x.baseVal.value,
-                y:elForM.y.baseVal.value,
-                height:elForM.height.baseVal.value,
-                width:elForM.width.baseVal.value
+                x: elForM.x.baseVal.value,
+                y: elForM.y.baseVal.value,
+                height: elForM.height.baseVal.value,
+                width: elForM.width.baseVal.value
             }
 
-            const rotateCenterX = bboxFM.x + bbox.width/2;
-            const rotateCenterY = bboxFM.y + bbox.height/2;
+            const rotateCenterX = bboxFM.x + bbox.width / 2;
+            const rotateCenterY = bboxFM.y + bbox.height / 2;
 
             offset = getMousePosition(evt);
 
@@ -139,7 +143,7 @@
             let deltaY = offset.y - rotateCenterY;
 
             let angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) - 90;
-            transform.setRotate(angle, bbox.width/2, bbox.height/2);
+            transform.setRotate(angle, bbox.width / 2, bbox.height / 2);
         }
     }
 
@@ -210,8 +214,7 @@
         let svgString;
         if (window.ActiveXObject) {
             svgString = newSvg.xml;
-        }
-        else {
+        } else {
             let oSerializer = new XMLSerializer();
             svgString = oSerializer.serializeToString(newSvg);
         }
@@ -229,13 +232,11 @@
             let elementArray = {};
 
             let serializer = new XMLSerializer();
-            for (let i = 0; i < elements.length; i++)
-            {
+            for (let i = 0; i < elements.length; i++) {
                 if (window.ActiveXObject) {
                     svgString = newSvg.xml;
                     elementArray[elements[i].id] = elements[i].xml;
-                }
-                else {
+                } else {
                     elementArray[elements[i].id] = serializer.serializeToString(elements[i]);
                 }
 
@@ -253,8 +254,7 @@
                         message = document.createElement('p');
                         message.innerHTML = 'An error occured';
                         document.getElementById('messages').classList.add('failed');
-                    }
-                    else {
+                    } else {
                         message = document.createElement('p');
                         message.innerHTML = 'Erfolgreich gespeichert';
                         document.getElementById('messages').classList.add('ok');
@@ -282,15 +282,14 @@
                 let rules = sheets[i].cssRules;
                 for (let j = 0; j < rules.length; j++) {
                     let rule = rules[j];
-                    if (typeof(rule.style) != "undefined") {
+                    if (typeof (rule.style) != "undefined") {
                         let elems = dom.querySelectorAll(rule.selectorText);
                         if (elems.length > 0) {
                             used += rule.selectorText + " { " + rule.style.cssText + " }\n";
                         }
                     }
                 }
-            }
-            catch (e) {
+            } catch (e) {
             }
         }
 

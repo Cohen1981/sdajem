@@ -2,7 +2,7 @@
 
 /**
  * @copyright (c) 2025 Alexander Bahlo <abahlo@hotmail.de>
- * @license   GNU General Public License version 2 or later; see LICENSE.txt
+ * @license       GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace Sda\Component\Sdajem\Administrator\Model;
@@ -25,9 +25,11 @@ class LocationsModel extends ListModel
 {
 	/**
 	 * Constructor.
+	 *
 	 * @param   array  $config  An optional associative array of configuration settings.
-	 * @since   1.0.0
+	 *
 	 * @throws \Exception
+	 * @since   1.0.0
 	 */
 	public function __construct($config = array())
 	{
@@ -58,7 +60,7 @@ class LocationsModel extends ListModel
 	protected function getListQuery()
 	{
 		// Create a new query object.
-		$db = $this->getDatabase();
+		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.
@@ -136,7 +138,7 @@ class LocationsModel extends ListModel
 		}
 
 		// Add the list ordering clause.
-		$orderCol = $this->state->get('list.ordering', 'a.title');
+		$orderCol  = $this->state->get('list.ordering', 'a.title');
 		$orderDirn = $this->state->get('list.direction', 'asc');
 
 		if ($orderCol == 'a.ordering')
@@ -156,12 +158,12 @@ class LocationsModel extends ListModel
 	 * @param   string  $direction  The direction to order by (asc or desc).
 	 *
 	 * @return  void
-	 * @since   1.0.0
 	 * @throws \Exception
+	 * @since   1.0.0
 	 */
 	protected function populateState($ordering = 'a.title', $direction = 'asc')
 	{
-		$app = Factory::getApplication();
+		$app            = Factory::getApplication();
 		$forcedLanguage = $app->input->get('forcedLanguage', '', 'cmd');
 
 		// Adjust the context to support modal layouts.
@@ -192,7 +194,7 @@ class LocationsModel extends ListModel
 	 * @return LocationsCollection A collection of location table items.
 	 * @since 1.0.0
 	 */
-	public function getItems():LocationsCollection
+	public function getItems(): LocationsCollection
 	{
 		return new LocationsCollection(parent::getItems());
 	}

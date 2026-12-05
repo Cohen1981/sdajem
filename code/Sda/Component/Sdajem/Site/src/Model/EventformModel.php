@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -48,12 +48,12 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	/**
 	 * Method to get event data.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   int  $pk  The id of the event.
 	 *
 	 * @return  mixed  Event item data object on success, false on failure.
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function getItem($pk = null): EventTableItem
 	{
@@ -65,8 +65,8 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	/**
 	 * Get the return URL.
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  string  The return URL.
+	 * @since   __DEPLOY_VERSION__
 	 */
 	public function getReturnPage(): string
 	{
@@ -76,12 +76,12 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	/**
 	 * Method to save the form data.
 	 *
-	 * @since   __DEPLOY_VERSION__
-	 *
 	 * @param   array  $data  The form data.
 	 *
 	 * @return  boolean  True on success.
 	 * @throws Exception
+	 * @since   __DEPLOY_VERSION__
+	 *
 	 */
 	public function save($data): bool
 	{
@@ -97,9 +97,9 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	 * Method to autopopulate the model state.
 	 * Note. Calling getState in this method will result in recursion.
 	 *
-	 * @since   __DEPLOY_VERSION__
 	 * @return  void
 	 * @throws  Exception
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function populateState(): void
 	{

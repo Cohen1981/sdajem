@@ -1,10 +1,10 @@
 <?php
 /**
- * @package     Sda\Component\Sdajem\Site\Model
- * @subpackage  com_sdajem
+ * @package        Sda\Component\Sdajem\Site\Model
+ * @subpackage     com_sdajem
  * @copyright   (C)) 2025 Survivants-d-Acre <https://www.survivants-d-acre.com>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- * @since       1.5.3
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @since          1.5.3
  */
 
 namespace Sda\Component\Sdajem\Site\Model;
@@ -62,7 +62,7 @@ class UserModel
 				$this->profile = UserHelper::getProfile($userId)->profile;
 			}
 
-			$userdata = FieldsHelper::getFields('com_users.user', $this->user, true);
+			$userdata     = FieldsHelper::getFields('com_users.user', $this->user, true);
 			$tmp          = $userdata ?? array();
 			$customFields = array();
 

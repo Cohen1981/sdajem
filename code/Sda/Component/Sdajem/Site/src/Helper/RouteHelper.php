@@ -25,7 +25,8 @@ abstract class RouteHelper
 			$link .= '&catid=' . $catid;
 		}
 
-		if ($language && $language !== '*' && Multilanguage::isEnabled()) {
+		if ($language && $language !== '*' && Multilanguage::isEnabled())
+		{
 			$link .= '&lang=' . $language;
 		}
 
