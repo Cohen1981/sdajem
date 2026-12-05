@@ -89,7 +89,6 @@ return new class () implements ServiceProviderInterface {
 						}
 
 					}
-					// ToDo need to delete the lagerplanung folder in images
 
 					return true;
 				}
@@ -116,14 +115,12 @@ return new class () implements ServiceProviderInterface {
 							return false;
 						}
 					}
-					echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_PREFLIGHT');
 
 					return true;
 				}
 
 				public function postflight(string $type, InstallerAdapter $adapter): bool
 				{
-					echo Text::_('COM_SDAJEM_INSTALLERSCRIPT_POSTFLIGHT');
 					if ($type === 'install' || $type === 'discover_install')
 					{
 						$destinationFolder = JPATH_SITE . '/' . "images/lagerplanung";
@@ -190,12 +187,16 @@ return new class () implements ServiceProviderInterface {
 					];
 
 					$files = [
+						// FROM 2.1.2 to 2.2.0
+						'/components/sdajem/src/Dispatcher/Dispatcher.php'
 						// From 6.2.0-beta2 to 6.2.0-beta3
 						//'/media/vendor/tinymce/langs/cy.min.js',
 						//'/media/vendor/tinymce/langs/cy.min.js.gz',
 					];
 
 					$folders = [
+						// FROM 2.1.2 to 2.2.0
+						'/components/sdajem/src/Dispatcher'
 						// From 5.x to 6.0
 						//'/libraries/vendor/voku/portable-utf8/src/voku/helper/data',
 					];

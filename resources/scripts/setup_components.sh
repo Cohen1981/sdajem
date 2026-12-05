@@ -4,7 +4,7 @@ upper_first ()
     printf "$1" | cut -c1 -z | tr -d '\0' | tr [:lower:] [:upper:]
     printf "$1" | cut -c2-
 }
-
+echo "setup links";
 #source ~${PWD}/.env;
 
 target="${PWD}"/"${JOOMLA_FOLDER}";
