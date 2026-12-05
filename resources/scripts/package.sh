@@ -35,7 +35,7 @@ if [ "${components}" != "__UNDEFINED__" ]; then
 
     # make the zip
     cd "${tmpDir}" || exit;
-    zip -r "${packageDir}"/"${component}".zip *;
+    zip -r "${packageDir}"/com_"${component}".zip *;
 
     cd "${rootFolder}" || exit;
 

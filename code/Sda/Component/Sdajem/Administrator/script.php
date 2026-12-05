@@ -59,6 +59,7 @@ return new class () implements ServiceProviderInterface {
 				public function update(InstallerAdapter $adapter): bool
 				{
 					$this->app->enqueueMessage(Text::_('COM_SDAJEM_INSTALLERSCRIPT_UPDATE'));
+					$this->deleteUnexistingFiles(false, false);
 
 					return true;
 				}
