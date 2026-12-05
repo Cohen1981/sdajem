@@ -1,5 +1,4 @@
 #!/bin/bash
-
 upper_first ()
 {
     printf "$1" | cut -c1 -z | tr -d '\0' | tr [:lower:] [:upper:]
@@ -10,7 +9,7 @@ rootFolder="${PWD}";
 sources="${PWD}"/code;
 packageDir="${PWD}"/resources/packages;
 
-rm -rf "${packageDir}";
+rm -rf "${packageDir}"/*.zip;
 mkdir -p "${PWD}"/tmp "${packageDir}";
 
 namespaceRoot="${NAMESPACE_ROOT}";

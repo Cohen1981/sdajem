@@ -83,10 +83,10 @@ class Icon
 	}
 
 	/**
-	 * @param   Event                        $event     The event information
-	 * @param   FittingTableItemsCollection  $fittings  The fittings
-	 * @param   Registry|null                $params    The item parameters
-	 * @param   array                        $attribs   The attributes for the link
+	 * @param   Event                               $event     The event information
+	 * @param   FittingTableItemsCollection|null    $fittings  The fittings
+	 * @param   Registry|null                       $params    The item parameters
+	 * @param   array                               $attribs   The attributes for the link
 	 *
 	 * @return string
 	 * @throws Exception
@@ -94,7 +94,7 @@ class Icon
 	 */
 	public static function register(
 		Event                       $event,
-		FittingTableItemsCollection $fittings,
+		FittingTableItemsCollection|null $fittings,
 		Registry|null               $params = null,
 		array                       $attribs = [],
 	): string

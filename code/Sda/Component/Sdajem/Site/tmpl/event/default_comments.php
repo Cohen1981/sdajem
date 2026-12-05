@@ -31,7 +31,7 @@ $event = $this->getItem();
 ?>
 <div id="comments" class="row">
 
-    <button class="button btn-primary col-auto" type="button"
+    <button class="btn btn-primary col-auto" type="button"
             data-close-on-message
             data-reload-on-close
             data-joomla-dialog='{"popupType": "iframe","width":"90vw", "height": "90vh", "src":"?option=com_sdajem&tmpl=component&task=comment.addCommentToEvent&view=modal&eventId=<?php echo $event->id; ?>&callContext=event.comment"}'>

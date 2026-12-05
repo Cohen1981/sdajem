@@ -2,8 +2,8 @@
 -include .env
 
 build: build_env start
-#	-./resources/scripts/setup_components.sh
-	@clear
+	-./resources/scripts/setup_components.sh
+#	@clear
 	@printf "\033[1;33m%s\033[0m\n\n" "To start your site, please jump to http://127.0.0.1:${WEB_PORT}"
 	@printf "\033[1;33m%s\033[0m\n\n" "Go to http://127.0.0.1:${WEB_PORT}/administrator to open your backend."
 
