@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
     <update>
-        <name>COM_SDAJEM</name>
-        <description>Example component</description>
+        <name>Survivant d'Acre Veranstaltungs Manager</name>
+        <description>Veranstaltungs Manager der Mittelaltergruppe Survivants d'Acre</description>
         <element>com_sdajem</element>
         <type>component</type>
         <version>2.2.0</version>
         <downloads>
             <downloadurl type="full" format="zip">https://downloads.survivants-d-acre.de/com_sdajem_2.2.0.zip</downloadurl>
-            <sha512>d4a07affd82c142da5418a8a42a2fab7f841ee66766fab33f4b6d5d2676281a2baf3aa83f614f332e3ddf78b75f7199ae0cfd40cf0cba77b1b06866350300e64</sha512>
+            <sha512>990add8dd9e56763567674e8a1dbb7c100c5f8af41ea4c461a7a9bfb6dd69393514a1d052682ef02733f752d8b4eba5a6be670761d036cd264f4ca8ec36c6f41</sha512>
             <tags>
                 <tag>stable</tag>
             </tags>
         </downloads>
         <targetplatform name="joomla" version="6.[012345]" />
         <php_minimum>8.3</php_minimum>
+        <changelogurl>https://downloads.survivants-d-acre.de/changelog.xml</changelogurl>
     </update>
 </updates>

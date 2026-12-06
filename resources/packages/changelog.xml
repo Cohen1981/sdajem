@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changelogs>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.2.0</version>
+        <addition>
+            <item>Set up the Update Server</item>
+        </addition>
+    </changelog>
+</changelogs>
