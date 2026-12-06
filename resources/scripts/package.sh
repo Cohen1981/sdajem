@@ -30,15 +30,26 @@ if [ "${components}" != "__UNDEFINED__" ]; then
     cp -rf "${sources}"/media/com_"${component}" "${tmpDir}"/media;
     # copy the component.xml
     cp -f "${tmpDir}"/administrator/components/com_"${component}"/"${component}".xml "${tmpDir}"/;
+    # get the version for later use
+    version=$(grep -Po '(?<=(<version>)).*(?=</version>)' "${tmpDir}"/"${component}".xml)
     # copy script.php
     cp -f "${tmpDir}"/administrator/components/com_"${component}"/script.php "${tmpDir}"/
 
     # make the zip
     cd "${tmpDir}" || exit;
-    zip -r "${packageDir}"/com_"${component}".zip *;
+    zip -r "${packageDir}"/com_"${component}"_"${version}".zip *;
+
+    #make a checksum
+    checksum=$(sha512sum "${packageDir}"/com_"${component}"_"${version}".zip | awk '{print $1;}')
+    echo "${checksum}"
+
+    # set the new version and checksum in the update.xml
+    sed -i -e "s/<version>\(.*\)<\/version>/<version>${version}<\/version>/" "${packageDir}"/com_"${component}"_update.xml
+    sed -i -e "s/<sha512>\(.*\)<\/sha512>/<sha512>${checksum}<\/sha512>/" "${packageDir}"/com_"${component}"_update.xml
+    downloadUrl="${DOWNLOAD_SERVER}"/com_"${component}"_"${version}".zip
+    sed -i -e "s|\(<downloadurl type=\"full\" format=\"zip\">\)\(.*\)\(<\/downloadurl>\)|\1${downloadUrl}\3|" "${packageDir}"/com_"${component}"_update.xml
 
     cd "${rootFolder}" || exit;
-
     rm -rf "${tmpDir}"/administrator/components/com_"${component}";
     rm -rf "${tmpDir}"/components/com_"${component}";
     rm -f "${tmpDir}"/"${component}".xml;
@@ -64,7 +75,7 @@ if [ "${templates}" != "__UNDEFINED__" ]; then
 
     cd "${rootFolder}" || exit;
 
-    rm -rf "${tmpDir}"/"${template}";
+    rm -rf "${tmpDir:?}"/"${template}";
   done
 fi
 

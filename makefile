@@ -2,7 +2,7 @@
 -include .env
 
 build: build_env start
-	-./resources/scripts/setup_components.sh
+#	-./resources/scripts/setup_components.sh
 #	@clear
 	@printf "\033[1;33m%s\033[0m\n\n" "To start your site, please jump to http://127.0.0.1:${WEB_PORT}"
 	@printf "\033[1;33m%s\033[0m\n\n" "Go to http://127.0.0.1:${WEB_PORT}/administrator to open your backend."
@@ -45,3 +45,6 @@ build_env:
 
 package:
 	-./resources/scripts/package.sh
+
+release: package
+	-scp resources/packages/* stu516844252@57600111.ssh.w1.strato.hosting:~
