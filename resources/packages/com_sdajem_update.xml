@@ -5,10 +5,10 @@
         <description>Veranstaltungs Manager der Mittelaltergruppe Survivants d'Acre</description>
         <element>com_sdajem</element>
         <type>component</type>
-        <version>2.2.0</version>
+        <version>2.2.2</version>
         <downloads>
-            <downloadurl type="full" format="zip">https://downloads.survivants-d-acre.de/com_sdajem_2.2.0.zip</downloadurl>
-            <sha512>990add8dd9e56763567674e8a1dbb7c100c5f8af41ea4c461a7a9bfb6dd69393514a1d052682ef02733f752d8b4eba5a6be670761d036cd264f4ca8ec36c6f41</sha512>
+            <downloadurl type="full" format="zip">https://downloads.survivants-d-acre.de/com_sdajem_2.2.2.zip</downloadurl>
+            <sha512>38a47068107c03bdbf537dc5c4cb6fee53b0f6c80ba7b3fd632c92e24ef00e72dc647d437c737e5035c6b2c3ae79a18650aa4ce4e2303f25a02d8fd3aff4147b</sha512>
             <tags>
                 <tag>stable</tag>
             </tags>

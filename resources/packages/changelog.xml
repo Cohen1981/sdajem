@@ -17,4 +17,14 @@
             <item>Added intitial configuration setup on install</item>
         </addition>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.2.2</version>
+        <addition>
+            <item>[FIXED] Default value for use of the planing tool now set depending on administrated component level setting</item>
+            <item>[FIXED] Setting of acces Level for events had been ignored</item>
+            <item>[FEATURE] New feature to allow private events</item>
+        </addition>
+    </changelog>
 </changelogs>

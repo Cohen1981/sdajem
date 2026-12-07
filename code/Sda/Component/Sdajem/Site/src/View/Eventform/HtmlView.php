@@ -88,6 +88,15 @@ class HtmlView extends BaseHtmlView
 		$this->form       = $model->getForm();
 		$this->returnPage = $model->getReturnPage();
 
+		$itemParams           = new Registry($this->item->params);
+		$params               = $this->params = $this->state->get('params');
+
+		$this->state->set('params', $params->merge($itemParams));
+
+		$useFittings = $this->state->get('params')->get('sda_events_use_fittings');
+
+		$this->form->setFieldAttribute('sda_events_use_fittings', 'default', $useFittings, 'params');
+
 		if (empty($this->item->id))
 		{
 			$authorised = $user->authorise('core.create', 'com_sdajem');

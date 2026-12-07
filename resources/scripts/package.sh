@@ -38,6 +38,7 @@ if [ "${components}" != "__UNDEFINED__" ]; then
     # make the zip
     cd "${tmpDir}" || exit;
     zip -r "${packageDir}"/com_"${component}"_"${version}".zip *;
+    cp -f "${packageDir}"/com_"${component}"_"${version}".zip "${packageDir}"/com_"${component}".zip;
 
     #make a checksum
     checksum=$(sha512sum "${packageDir}"/com_"${component}"_"${version}".zip | awk '{print $1;}')

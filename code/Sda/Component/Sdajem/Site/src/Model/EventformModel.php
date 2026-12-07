@@ -85,9 +85,12 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	 */
 	public function save($data): bool
 	{
-		if (is_array($data['svg']))
+		if (isset($data['svg']))
 		{
-			$data['svg'] = json_encode($data['svg']);
+			if (is_array($data['svg']))
+			{
+				$data['svg'] = json_encode($data['svg']);
+			}
 		}
 
 		return parent::save($data);

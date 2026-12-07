@@ -53,8 +53,10 @@ class EventstatuslistField extends ListField
 		$options[] = HTMLHelper::_('select.option', '', $headerTitle);
 
 		// Build the field options.
-		$options[] = HTMLHelper::_('select.option', EventStatusEnum::PLANING->value, Text::_(EventStatusEnum::PLANING->getStatusLabel()));
-		$options[] = HTMLHelper::_('select.option', EventStatusEnum::OPEN->value, Text::_(EventStatusEnum::OPEN->getStatusLabel()));
+		foreach (EventStatusEnum::cases() as $status)
+		{
+			$options[] = HTMLHelper::_('select.option', $status->value, Text::_($status->getStatusLabel()));
+		}
 
 		// Merge any additional options in the XML definition.
 		$options     = array_merge(parent::getOptions(), $options);

@@ -8,6 +8,7 @@ namespace Sda\Component\Sdajem\Administrator\Table;
 
 use Exception;
 use Joomla\CMS\Application\ApplicationHelper;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -72,6 +73,15 @@ class EventTable extends Table
 	public function check(): bool
 	{
 		$app = Factory::getApplication();
+		$params = ComponentHelper::getParams('com_sdajem');
+
+		$isPrivate = false;
+
+		// an event can be private and should not be shown to the public
+		if (isset($this->params))
+		{
+			$isPrivate = (bool)$this->params['private_event'];
+		}
 
 		try
 		{
@@ -93,11 +103,13 @@ class EventTable extends Table
 			return false;
 		}
 
+		// set the created by to the logged in user
 		if (!$this->created_by)
 		{
 			$this->created_by = Factory::getApplication()->getIdentity()->id;
 		}
 
+		// set the created date to the current date
 		if (!$this->created)
 		{
 			$this->created = Date::getInstance()->toSql();
@@ -119,42 +131,38 @@ class EventTable extends Table
 			$this->published = 1;
 		}
 
+		// set the hostId to null if not set
 		if (!$this->hostId)
 		{
 			$this->hostId = null;
 		}
 
+		// set the organizerId to null if not set
 		if (!$this->organizerId)
 		{
 			$this->organizerId = null;
 		}
 
-		if (!$this->eventStatus)
+		// set the eventStatus to OPEN if not set and the access level to the administrated value
+		if (!isset($this->eventStatus))
 		{
 			$this->eventStatus = EventStatusEnum::OPEN->value;
-			$this->access      = 1;
+			$this->access      = $params->get('sda_public_planing');
 		}
 
-		if ($this->eventStatus == EventStatusEnum::PLANING->value)
+		// set the access level to the administrated value if the eventStatus is not CONFIRMED or the event is private
+		if (!$this->eventStatus == EventStatusEnum::CONFIRMED->value || $isPrivate)
 		{
-			$this->access = 2;
+			$this->access = $params->get('sda_public_planing');
+		}
+		else
+		{
+			$this->access = 1;
 		}
 
 		if (!$this->registerUntil)
 		{
 			$this->registerUntil = null;
-		}
-
-		if (!$this->access)
-		{
-			if ($this->eventStatus == EventStatusEnum::PLANING->value)
-			{
-				$this->access = 2;
-			}
-			else
-			{
-				$this->access = 1;
-			}
 		}
 
 		if (!$this->state)

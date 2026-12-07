@@ -3,6 +3,7 @@
 A extension for Managing Event participation as a group.
 
 As of now, the extension is not published on the Joomla Extension Directory.
+You may download the latest version from [Here](https://downloads.survivants-d-acre.de/com_sdajem.zip).
 
 ## Prerequisites
 
