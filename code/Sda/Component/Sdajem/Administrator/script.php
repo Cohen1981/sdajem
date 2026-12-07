@@ -53,6 +53,7 @@ return new class () implements ServiceProviderInterface {
 				public function install(InstallerAdapter $adapter): bool
 				{
 					$this->app->enqueueMessage(Text::_('COM_SDAJEM_INSTALLERSCRIPT_INSTALL'));
+					$this->setDefaultConfig($this->db);
 
 					return true;
 				}
@@ -175,6 +176,66 @@ return new class () implements ServiceProviderInterface {
 					}
 
 					return true;
+				}
+
+				/**
+				 * @param   DatabaseInterface  $db
+				 *
+				 *
+				 * @since 2.2.1
+				 */
+				private function setDefaultConfig(DatabaseInterface $db)
+				{
+					// Get the existing params from the com_sdajem record in the #__extensions table
+					$element = "com_sdajem";
+					$query   = $db->createQuery();
+					$query->select($db->quoteName('params'))
+						->from($db->quoteName('#__extensions'))
+						->where($db->quoteName('element') . ' = :element')
+						->bind(':element', $element);
+					$db->setQuery($query);
+					$params        = $db->loadResult();
+					$currentParams = json_decode($params);
+
+					// Set up the params to be written to the db, carrying forward any existing values
+					$newParams       = new \stdClass();
+					$newParams->sda_use_avatar = $currentParams->sda_use_avatar ?? 0;
+					$newParams->sda_avatar_field_name = $currentParams->sda_avatar_field_name ?? '';
+					$newParams->sda_events_new_location = $currentParams->sda_events_new_location ?? 1;
+					$newParams->sda_events_use_fittings = $currentParams->sda_events_use_fittings ?? 0;
+					$newParams->sda_planing_x = $currentParams->sda_planing_x ?? 40;
+					$newParams->sda_planing_y = $currentParams->sda_planing_y ?? 30;
+					$newParams->sda_public_planing = $currentParams->sda_public_planing ?? 2;
+					$newParams->sda_use_attending = $currentParams->sda_use_attending ?? 1;
+					$newParams->sda_use_organizer = $currentParams->sda_use_organizer ?? 0;
+					$newParams->sda_use_host = $currentParams->sda_use_host ?? 0;
+					$newParams->sda_use_location = $currentParams->sda_use_location ?? 1;
+					$newParams->sda_show_old_events = $currentParams->sda_show_old_events ?? 0;
+					$newParams->sda_events_use_comments = $currentParams->sda_events_use_comments ?? 0;
+					$newParams->sda_mail_on_new_event = $currentParams->sda_mail_on_new_event ?? 0;
+					$newParams->sda_ics_open_download = $currentParams->sda_ics_open_download ?? 0;
+					$newParams->sda_show_all_users = $currentParams->sda_show_all_users ?? 0;
+
+					if ($newParams != $currentParams)
+					{
+						$params = json_encode($newParams);
+						$query  = $db->createQuery()
+							->update($db->quoteName('#__extensions'))
+							->set($db->quoteName('params') . ' = :params')
+							->where($db->quoteName('element') . ' = :element')
+							->bind(':params', $params)
+							->bind(':element', $element);
+						$db->setQuery($query);
+						$result = $db->execute();
+						if ($result)
+						{
+							$this->app->enqueueMessage(Text::_('COM_SDAJEM_CONFIGURATION_UPDATED'));
+						}
+						else
+						{
+							throw new \Exception(Text::_('COM_SDAJEM_ERROR_CONFIGURATION_UPDATE'));
+						}
+					}
 				}
 
 				/**

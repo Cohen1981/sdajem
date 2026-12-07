@@ -344,38 +344,6 @@ class EventController extends FormController
 	}
 
 	/**
-	 * @return void
-	 * @throws Exception
-	 * @since 1.5.0
-	 */
-	public function changeTpl(): void
-	{
-		$app      = Factory::getApplication();
-		$currTmpl = $this->input->get('currTmpl', 'default');
-
-		if ($currTmpl == 'cards')
-		{
-			$template = 'default';
-		}
-		else
-		{
-			$template = 'cards';
-		}
-
-		$app->setUserState('com_sdajem.events.event_tpl', $template);
-
-		$user = $app->getIdentity();
-
-		if (!$user->guest)
-		{
-			$user->setParam('events_tpl', $template);
-			$user->save();
-		}
-
-		$this->setRedirect(Route::_($this->getReturnPage(), false));
-	}
-
-	/**
 	 * Saves the box configuration for a specific event form, updating event parameters.
 	 *
 	 * @return void

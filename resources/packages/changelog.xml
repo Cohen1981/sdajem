@@ -8,4 +8,13 @@
             <item>Set up the Update Server</item>
         </addition>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.2.1</version>
+        <addition>
+            <item>Deleted old default view for events</item>
+            <item>Added intitial configuration setup on install</item>
+        </addition>
+    </changelog>
 </changelogs>

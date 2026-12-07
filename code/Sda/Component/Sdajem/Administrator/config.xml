@@ -97,7 +97,7 @@
                 name="sda_use_organizer"
                 type="list"
                 label="COM_SDAJEM_FIELD_USE_ORGANIZER_LABEL"
-                default="1"
+                default="0"
                 description="COM_SDAJEM_FIELD_USE_ORGANIZER_DESC"
         >
             <option value="0">JNO</option>

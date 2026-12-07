@@ -71,17 +71,6 @@ class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 		$app  = Factory::getApplication();
 		$user = $app->getIdentity();
 
-		if ($user->guest)
-		{
-			$template = Factory::getApplication()->getUserState('com_sdajem.events.event_tpl', 'default');
-		}
-		else
-		{
-			$template = $user->getParam('events_tpl', 'default');
-		}
-
-		$this->setLayout($template);
-
 		$model               = $this->getModel();
 		$this->items         = $model->getItems();
 		$this->pagination    = $model->getPagination();
