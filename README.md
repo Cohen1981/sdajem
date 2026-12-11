@@ -1,6 +1,8 @@
 # Survivants d'Acres Event Extension for Joomla!
 
-A extension for Managing Event participation as a group.
+An extension for Managing Event participation as a group.
+
+More information and documentation at [sdajem.survivants-d-acre.de](https://sdajem.survivants-d-acre.de).
 
 As of now, the extension is not published on the Joomla Extension Directory.
 You may download the latest version from [Here](https://downloads.survivants-d-acre.de/com_sdajem.zip).
