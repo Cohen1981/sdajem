@@ -142,10 +142,12 @@
                 </field>
 
                 <field
-                        name="sda_events_use_fittings"
+                        name="sda_events_use_planer"
                         type="list"
-                        label="COM_SDAJEM_FIELD_USE_FITTINGS_LABEL"
+                        label="COM_SDAJEM_FIELD_USE_PLANER_LABEL"
                         default="0"
+                        description="COM_SDAJEM_FIELD_USE_PLANER_DESC"
+                        showon="sda_events_use_fittings:1"
                 >
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>

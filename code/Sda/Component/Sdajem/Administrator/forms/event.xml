@@ -94,6 +94,17 @@
                label="COM_SDAJEM_FIELD_ORGANIZER_LABEL"
                desc=""
         />
+        <field
+                name="registerUntil"
+                type="calendar"
+                label="COM_SDAJEM_FIELD_REGISTERUNTIL_LABEL"
+                showtime="false"
+                translateformat="true"
+                todaybutton="true"
+                required="false"
+                size="22"
+                description="COM_SDAJEM_FIELD_REGISTERUNTIL_DESC"
+        />
         <field name="hostId"
                type="Contactlist"
                label="COM_SDAJEM_FIELD_HOST_LABEL"
@@ -165,6 +176,26 @@
                         type="list"
                         label="COM_SDAJEM_FIELD_USE_ATTENDING_LABEL"
                         default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                        name="sda_events_use_planer"
+                        type="list"
+                        label="COM_SDAJEM_FIELD_USE_PLANER_LABEL"
+                        default="0"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                        name="private_event"
+                        type="list"
+                        label="COM_SDAJEM_FIELD_PRIVATE_EVENT_LABEL"
+                        description="COM_SDAJEM_FIELD_PRIVATE_EVENT_DESC"
+                        default="0"
                 >
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>

@@ -12,6 +12,8 @@ namespace Sda\Component\Sdajem\Site\Helper;
 defined('_JEXEC') or die();
 
 use Joomla\CMS\HTML\HTMLHelper;
+use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
+use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
 use Sda\Component\Sdajem\Site\Model\EventAttendeeModel;
 
 /**
@@ -55,18 +57,24 @@ abstract class EventHtmlHelper
 	/**
 	 * Renders a fitting object as a styled card with an image, title, and description.
 	 *
-	 * @param   object  $fitting  The fitting object containing image, title, and description properties.
+	 * @param   Fitting  $attending  The fitting object containing image, title, and description properties.
 	 *
 	 * @return void Outputs the HTML content directly to the page.
 	 * @since 1.5.3
 	 */
-	public static function renderFitting($fitting)
+	public static function renderFittings(Attending $attending)
 	{
-		echo '<div class="card" style="width: 120px;">';
-		echo HTMLHelper::image($fitting->image, '');
-		echo '<div class="card-body">';
-		echo '<h5 class="card-title">' . $fitting->title . '</h5>';
-		echo '<p class="card-text">' . $fitting->description . '</p>';
-		echo '</div></div>';
+		if(isset($attending->fittingItems))
+		{
+			foreach ($attending->fittingItems as $fittingItem)
+			{
+				echo '<div class="card" style="width: 120px;">';
+				echo HTMLHelper::image($fittingItem->image, '');
+				echo '<div class="card-body">';
+				echo '<p class="card-title">' . $fittingItem->title . '</p>';
+				echo '<p class="card-text">' . $attending->attendeeName . '</p>';
+				echo '</div></div>';
+			}
+		}
 	}
 }

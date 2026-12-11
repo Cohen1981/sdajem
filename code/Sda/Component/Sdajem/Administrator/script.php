@@ -62,6 +62,7 @@ return new class () implements ServiceProviderInterface {
 				{
 					$this->app->enqueueMessage(Text::_('COM_SDAJEM_INSTALLERSCRIPT_UPDATE'));
 					$this->deleteUnexistingFiles(false, false);
+					$this->setDefaultConfig($this->db);
 
 					return true;
 				}
@@ -202,7 +203,13 @@ return new class () implements ServiceProviderInterface {
 					$newParams->sda_use_avatar = $currentParams->sda_use_avatar ?? 0;
 					$newParams->sda_avatar_field_name = $currentParams->sda_avatar_field_name ?? '';
 					$newParams->sda_events_new_location = $currentParams->sda_events_new_location ?? 1;
-					$newParams->sda_events_use_fittings = $currentParams->sda_events_use_fittings ?? 0;
+					if (!isset($currentParams->sda_events_use_planer))
+					{
+						$newParams->sda_events_use_planer = $currentParams->sda_events_use_fittings ?? 0;
+					}
+					else{
+						$newParams->sda_events_use_planer = $currentParams->sda_events_use_planer;
+					}
 					$newParams->sda_planing_x = $currentParams->sda_planing_x ?? 40;
 					$newParams->sda_planing_y = $currentParams->sda_planing_y ?? 30;
 					$newParams->sda_public_planing = $currentParams->sda_public_planing ?? 2;
@@ -215,6 +222,7 @@ return new class () implements ServiceProviderInterface {
 					$newParams->sda_mail_on_new_event = $currentParams->sda_mail_on_new_event ?? 0;
 					$newParams->sda_ics_open_download = $currentParams->sda_ics_open_download ?? 0;
 					$newParams->sda_show_all_users = $currentParams->sda_show_all_users ?? 0;
+					$newParams->cancel_mail_text = $currentParams->cancel_mail_text ?? 'Canceled';
 
 					if ($newParams != $currentParams)
 					{
@@ -259,15 +267,17 @@ return new class () implements ServiceProviderInterface {
 					];
 
 					$files = [
-						// FROM 2.1.2 to 2.2.0
-						'/components/com_sdajem/Dispatcher/Dispatcher.php'
+						// From 2.1.2 to 2.2.0
+						'/components/com_sdajem/Dispatcher/Dispatcher.php',
+						// From 2.2.2 to 2.2.3
+						'components/com_sdajem/tmpl/event/default_planing.php'
 						// From 6.2.0-beta2 to 6.2.0-beta3
 						//'/media/vendor/tinymce/langs/cy.min.js',
 						//'/media/vendor/tinymce/langs/cy.min.js.gz',
 					];
 
 					$folders = [
-						// FROM 2.1.2 to 2.2.0
+						// From 2.1.2 to 2.2.0
 						'/components/com_sdajem/Dispatcher'
 						// From 5.x to 6.0
 						//'/libraries/vendor/voku/portable-utf8/src/voku/helper/data',

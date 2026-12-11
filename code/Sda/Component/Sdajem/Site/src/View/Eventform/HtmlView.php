@@ -93,9 +93,9 @@ class HtmlView extends BaseHtmlView
 
 		$this->state->set('params', $params->merge($itemParams));
 
-		$useFittings = $this->state->get('params')->get('sda_events_use_fittings');
+		$usePlaner = $this->state->get('params')->get('sda_events_use_planer');
 
-		$this->form->setFieldAttribute('sda_events_use_fittings', 'default', $useFittings, 'params');
+		$this->form->setFieldAttribute('sda_events_use_planer', 'default', $usePlaner, 'params');
 
 		if (empty($this->item->id))
 		{

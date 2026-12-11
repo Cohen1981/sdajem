@@ -231,7 +231,7 @@ else
             </div>
         <?php endif; ?>
 
-        <?php if ($tparams->get('sda_events_use_fittings') && !$user->guest && $this->getEventFittings()->count() > 0): ?>
+        <?php if ($tparams->get('sda_events_use_planer') && !$user->guest && $this->getEventFittings()->count() > 0): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.planing') ? 'show' : '';
             $collapsed = ($this->activeAccordion === 'event.planing') ? '' : 'collapsed';
@@ -250,7 +250,7 @@ else
                     <div class="accordion-body">
                         <section id='event.planing'></section>
 
-                        <?php echo $this->loadTemplate('planing'); ?>
+                        <?php echo $this->loadTemplate('plan'); ?>
 
                     </div>
                 </div>

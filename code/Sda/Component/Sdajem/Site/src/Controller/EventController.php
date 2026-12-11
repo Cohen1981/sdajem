@@ -375,7 +375,7 @@ class EventController extends FormController
 			$compParams = ComponentHelper::getParams('com_sdajem');
 
 			// Parse the event parameters into a registry object
-			$params = new Registry($eventData->params);
+			$params = $eventData->getEventParams();
 
 			// Update the box dimensions
 			$params->set('sda_planing_x', $input->get('boxX', $compParams->get('sda_planing_x')));

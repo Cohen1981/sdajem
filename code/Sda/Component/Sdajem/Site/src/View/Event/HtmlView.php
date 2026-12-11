@@ -117,15 +117,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$this->activeAccordion = $activeAccordion;
 		$app->setUserState('com_sdajem.callContext', '');
 
-		/**
-		 * $item->params are the sdajem params, $itemParams are the event params
-		 * Merge so that the event params take priority
-		 */
-		$itemParams           = new Registry(json_decode($item->params));
-		$params               = $this->params = $state->get('params');
-		$item->paramsRegistry = $itemParams;
+		$params               = $state->get('params');
 
-		$this->params = $params->merge($itemParams);
+		// merge the event params into the component params, so the event params take priority
+		$this->params = $params->merge($item->getEventParams());
 
 		if (isset($item->hostId))
 		{

@@ -17,6 +17,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Trait\EventTableTrait;
 use function defined;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -80,7 +81,10 @@ class EventTable extends Table
 		// an event can be private and should not be shown to the public
 		if (isset($this->params))
 		{
-			$isPrivate = (bool)$this->params['private_event'];
+			if (isset($this->params['private_event']))
+			{
+				$isPrivate = (bool)$this->params['private_event'];
+			}
 		}
 
 		try
@@ -174,6 +178,8 @@ class EventTable extends Table
 		{
 			$this->ordering = 0;
 		}
+
+		$this->sdajem_location_id = ($this->sdajem_location_id !=='' ? $this->sdajem_location_id : null);
 
 		return true;
 	}

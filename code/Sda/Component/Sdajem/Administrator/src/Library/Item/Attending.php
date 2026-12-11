@@ -11,7 +11,9 @@ namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
+use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Model\FittingsModel;
 
 /**
  * @package     Sda\Component\Sdajem\Administrator\Library\Item
@@ -59,7 +61,7 @@ class Attending extends AttendingTableItem
 	 * @var array|null
 	 * @since version  1.5.3
 	 */
-	public ?array $fittingItems;
+	public ?FittingsCollection $fittingItems;
 
 	/**
 	 * @var IntAttStatusEnum|null
@@ -88,7 +90,13 @@ class Attending extends AttendingTableItem
 
 		if (isset($item->fittings))
 		{
-			$item->fittingItems = json_decode($item->fittings, true);
+			$fittings = json_decode($item->fittings, true);
+			$fittingsModel = new FittingsModel();
+			$item->fittingItems = $fittingsModel->getItems();
+		}
+		else
+		{
+			$item->fittingItems = null;
 		}
 
 		$item->statusEnum = ($item->status) ? IntAttStatusEnum::from($item->status) : IntAttStatusEnum::NA;

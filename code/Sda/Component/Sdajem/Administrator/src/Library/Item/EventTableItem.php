@@ -9,7 +9,9 @@ namespace Sda\Component\Sdajem\Administrator\Library\Item;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
+use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Trait\EventTableTrait;
 
 /**
  * @package     Sda\Component\Sdajem\Administrator\Model\Item
@@ -231,6 +233,31 @@ class EventTableItem extends ItemClass
 		else
 		{
 			return HTMLHelper::date($this->startDateTime, 'd.m.Y H:i');
+		}
+	}
+
+	/**
+	 *
+	 * @return Registry|null    the parameters of the event or null
+	 *
+	 * @since 2.2.3
+	 */
+	public function getEventParams(): ?Registry
+	{
+		if (isset($this->params))
+		{
+			if (is_array($this->params))
+			{
+				return new Registry($this->params);
+			}
+			else
+			{
+				return new Registry(json_decode($this->params));
+			}
+		}
+		else
+		{
+			return null;
 		}
 	}
 
