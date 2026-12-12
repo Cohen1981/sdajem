@@ -31,6 +31,7 @@
                 editor="TinyMCE"
                 required="true"
                 filter="raw"
+                height="400"
         />
         <field
                 name="timestamp"

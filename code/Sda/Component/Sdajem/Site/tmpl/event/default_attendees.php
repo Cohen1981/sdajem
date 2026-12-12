@@ -40,11 +40,7 @@ $event = $this->getItem();
                 <div class="sda_attendee_container">
                     <?php foreach ($interests as $i => $attending) : ?>
                         <?php if ($attending->users_user_id) : ?>
-                            <?php if ($tparams->get('sda_avatar_field_name') && $tparams->get('sda_use_avatar')): ?>
-                                <?php EventHtmlHelper::renderAttendee(new EventAttendeeModel($attending), $tparams->get('sda_avatar_field_name')); ?>
-                            <?php else: ?>
-                                <?php EventHtmlHelper::renderAttendee(new EventAttendeeModel($attending)); ?>
-                            <?php endif; ?>
+                            <?php EventHtmlHelper::renderAttendee(new EventAttendeeModel($attending), $tparams); ?>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
@@ -56,5 +52,13 @@ $event = $this->getItem();
         <?= HTMLHelper::_('form.token'); ?>
         <?php echo HTMLHelper::_('sdajemIcon.register', $event, $this->getUserFittings(), $tparams); ?>
     </div>
+
+    <?php if ($tparams->get('use_fittings')) : ?>
+    <div class="sda_row">
+        <div class="sda_attendee_container">
+        <?php EventHtmlHelper::renderFittings($this->getEventFittings(), $tparams); ?>
+        </div>
+    </div>
+    <?php endif; ?>
 
 </div>

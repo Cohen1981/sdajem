@@ -12,6 +12,7 @@ namespace Sda\Component\Sdajem\Site\View\Fittings;
 defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
@@ -74,6 +75,8 @@ class HtmlView extends \Joomla\CMS\MVC\View\HtmlView implements HtmlListViewInte
 		$this->activeFilters = $model->getActiveFilters();
 		$this->state         = $model->getState();
 		$this->return_page   = base64_encode(Uri::getInstance());
+
+		$this->params = ComponentHelper::getParams('com_sdajem');
 
 		$app = Factory::getApplication();
 

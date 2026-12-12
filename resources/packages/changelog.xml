@@ -41,7 +41,8 @@
         <type>component</type>
         <version>2.3.0</version>
         <addition>
-            <item></item>
+            <item>Show additional equipment in the event view.</item>
+            <item>Select if username or name is shown in the event view</item>
         </addition>
     </changelog>
 </changelogs>

@@ -69,13 +69,6 @@ class FittingsModel extends ListModel
 		// Select the required fields from the table.
 		$query = FittingTableItem::getBaseQuery($query, $db);
 
-		// Join over User
-		$query->select($db->quoteName('u.username', 'userName'))
-			->join(
-				'LEFT',
-				$db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('a.user_id')
-			);
-
 		// Filter by search in name.
 		$search = $this->getState('filter.search');
 
@@ -183,13 +176,7 @@ class FittingsModel extends ListModel
 			$query = $db->getQuery(true);
 
 			$query = FittingTableItem::getBaseQuery($query, $db);
-			$query->select($db->quoteName('u.username', 'userName'))
-				->join(
-					'LEFT',
-					$db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName(
-						'a.user_id'
-					)
-				);
+
 			$query->where($db->quoteName('a.id') . ' IN (' . implode(',', ArrayHelper::toInteger($pks)) . ')');
 			$db->setQuery($query);
 			$data = $db->loadObjectList();

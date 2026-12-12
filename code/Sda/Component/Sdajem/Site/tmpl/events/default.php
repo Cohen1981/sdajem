@@ -300,7 +300,16 @@ else
                                 <?php if (isset($event->organizer->user->name)) : ?>
                                     <div class="col-1">&nbsp;</div>
                                     <div class="col-11">
-                                        <?php echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . $event->organizer->user->username ?>
+                                        <?php
+                                        if ($params->get('display_name') === 'username')
+                                        {
+                                            echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . $event->organizer->user->username;
+                                        }
+                                        else
+                                        {
+                                            echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . $event->organizer->user->name;
+                                        }
+                                        ?>
                                     </div>
                                 <?php endif ?>
 

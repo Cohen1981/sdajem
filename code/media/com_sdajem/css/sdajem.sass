@@ -24,10 +24,17 @@
     .card
       margin-right: 10px
 
-      img
-        max-height: 120px
-        object-fit: cover
-        max-width: 100%
+      .img-cont
+        width: 120px
+        height: 120px
+        display: flex
+        align-items: center
+        justify-content: center
+
+        img
+          max-height: 120px
+          object-fit: scale-down
+          max-width: 100%
 
   .sda_attendee
     display: block

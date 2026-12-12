@@ -139,7 +139,7 @@ class Event extends EventTableItem
 			$attendingsModel = new AttendingsModel();
 			$item->interests = $attendingsModel->getAttendingsToEvent($item->id);
 
-			if ($params->get('sda_events_use_fittings'))
+			if ($params->get('use_fittings') || $params->get('sda_events_use_planer'))
 			{
 				$fittingsModel       = new FittingsModel();
 				$item->eventFittings = $fittingsModel->getFittingsForEvent($item->id);

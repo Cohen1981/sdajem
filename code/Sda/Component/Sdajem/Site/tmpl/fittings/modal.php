@@ -51,7 +51,7 @@ $app = Factory::getApplication();
                             echo HTMLHelper::_('grid.id', $i, $item->id); ?>
                         </td>
                         <td class='col-sm-4'>
-                            <?php echo $this->escape($item->userName); ?>
+                            <?php echo $this->escape($item->user->username); ?>
                         </td>
                         <td class='col-sm-4'>
                             <?php echo $this->escape($item->title); ?>

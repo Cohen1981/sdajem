@@ -136,7 +136,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 
 		if ($this->params->get('sda_use_attending'))
 		{
-			if ($this->params->get('sda_events_use_fittings'))
+			if ($this->params->get('use_fittings') || $this->params->get('sda_events_use_planer'))
 			{
 				$this->userFittings = $this->getModel('fittings')->getFittingsForUser();
 			}

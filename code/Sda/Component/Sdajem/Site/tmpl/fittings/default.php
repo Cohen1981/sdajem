@@ -106,7 +106,16 @@ $items = $this->getItems();
                                     </th>
                                     <td class="d-md-table-cell">
                                         <div>
-                                            <?php echo $this->escape($item->userName); ?>
+                                            <?php
+                                            if ($params->get('display_name') === 'username')
+                                            {
+                                                echo $this->escape($item->user->username);
+                                            }
+                                            else
+                                            {
+                                                echo $this->escape($item->user->name);
+                                            }
+                                            ?>
                                         </div>
                                     </td>
                                     <td class="d-md-table-cell">

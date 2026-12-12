@@ -202,6 +202,8 @@ return new class () implements ServiceProviderInterface {
 					$newParams       = new \stdClass();
 					$newParams->sda_use_avatar = $currentParams->sda_use_avatar ?? 0;
 					$newParams->sda_avatar_field_name = $currentParams->sda_avatar_field_name ?? '';
+
+					// splitting one parameter into two
 					if (!isset($currentParams->sda_events_use_planer))
 					{
 						$newParams->sda_events_use_planer = $currentParams->sda_events_use_fittings ?? 0;
@@ -210,6 +212,15 @@ return new class () implements ServiceProviderInterface {
 					{
 						$newParams->sda_events_use_planer = $currentParams->sda_events_use_planer;
 					}
+					if (!isset($currentParams->use_fittings))
+					{
+						$newParams->use_fittings = $currentParams->sda_events_use_fittings ?? 0;
+					}
+					else
+					{
+						$newParams->use_fittings = $currentParams->use_fittings;
+					}
+
 					$newParams->sda_planing_x = $currentParams->sda_planing_x ?? 40;
 					$newParams->sda_planing_y = $currentParams->sda_planing_y ?? 30;
 					$newParams->sda_public_planing = $currentParams->sda_public_planing ?? 2;
@@ -224,6 +235,7 @@ return new class () implements ServiceProviderInterface {
 					$newParams->sda_show_all_users = $currentParams->sda_show_all_users ?? 0;
 					$newParams->send_mail_attending_cancel = $currentParams->send_mail_attending_cancel ?? 0;
 					$newParams->cancel_mail_text = $currentParams->cancel_mail_text ?? 'Canceled';
+					$newParams->display_name = $currentParams->display_name ?? 'username';
 
 					if ($newParams != $currentParams)
 					{

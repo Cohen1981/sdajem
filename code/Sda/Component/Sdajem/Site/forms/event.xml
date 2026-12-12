@@ -142,6 +142,17 @@
                 </field>
 
                 <field
+                        name="use_fittings"
+                        type="list"
+                        label="COM_SDAJEM_FIELD_USE_FITTINGS_LABEL"
+                        default="0"
+                        description="COM_SDAJEM_FIELD_USE_FITTINGS_DESC"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
                         name="sda_events_use_planer"
                         type="list"
                         label="COM_SDAJEM_FIELD_USE_PLANER_LABEL"

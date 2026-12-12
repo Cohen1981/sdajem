@@ -59,7 +59,17 @@ $event = $this->getItem();
                 <div class="col row">
                     <div class="col">
                         <div class="row sda_comment_user">
-                            <?php echo HTMLHelper::date($comment->timestamp, 'd.m.Y H:i:s') . ' - ' . $comment->commentUser->user->username; ?>
+                            <?php
+                            echo HTMLHelper::date($comment->timestamp, 'd.m.Y H:i:s') . ' - ';
+                            if ($tparams->get('display_name') === 'username')
+                            {
+                                echo $comment->commentUser->user->username;
+                            }
+                            else
+                            {
+                                echo $comment->commentUser->user->name;
+                            }
+                            ?>
                         </div>
                         <div class="row">
                             <?php echo $comment->comment; ?>

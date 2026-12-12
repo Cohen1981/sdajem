@@ -16,6 +16,9 @@ use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 
 /** @var \Sda\Component\Sdajem\Site\View\Fittingform\HtmlView $this */
 
+$wa = $this->getDocument()->getWebAssetManager();
+$wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
+
 HTMLHelper::_('behavior.keepalive');
 HTMLHelper::_('behavior.formvalidator');
 $this->tab_name         = 'com-fitting-form';
@@ -37,7 +40,11 @@ $form = $this->getForm();
             <?php
             echo $form->renderField('title');
             echo $form->renderField('image');
-            echo $form->renderField('description');
+            ?>
+            <div class="sda_row">
+            <?php echo $form->renderField('description'); ?>
+            </div>
+            <?php
             echo $form->renderField('needSpace');
             echo $form->renderField('length');
             echo $form->renderField('width');

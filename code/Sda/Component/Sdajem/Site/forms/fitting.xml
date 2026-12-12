@@ -75,6 +75,7 @@
                 name="description"
                 type="editor"
                 label="COM_SDAJEM_FIELD_FITTING_DESC_LABEL"
+                height="300"
         />
     </fieldset>
     <fieldset name="admin" addfieldprefix="Sda\Component\Sdajem\Administrator\Field">

@@ -9,6 +9,10 @@
 
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\User\User;
+use Joomla\CMS\User\UserFactoryInterface;
+
 /**
  * @package     Sda\Component\Sdajem\Administrator\Library\Item
  *
@@ -17,9 +21,24 @@ namespace Sda\Component\Sdajem\Administrator\Library\Item;
 class Fitting extends FittingTableItem
 {
 	/**
-	 * Stores the username of a user.
-	 * @var string|null
-	 * @since 1.5.3
+	 * @var User|null      the Joomla user or null
+	 * @since version 2.3.0
 	 */
-	public ?string $userName;
+	public ?User $user;
+
+	/**
+	 * @param   array  $data
+	 *
+	 * @return static
+	 *
+	 * @since version 2.3.0
+	 */
+	public static function createFromArray(array $data = []): static
+	{
+		$item = parent::createFromArray($data);
+
+		$item->user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($item->user_id);
+
+		return $item;
+	}
 }

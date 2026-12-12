@@ -108,7 +108,16 @@ else
                 <?php endif; ?>
                 <?php if ($tparams->get('sda_use_organizer') && isset($organizer) && !$user->guest) : ?>
                     <h6><?php echo Text::_('COM_SDAJEM_FIELD_ORGANIZER_LABEL'); ?>
-                        : <?php echo $organizer->user->name; ?></h6>
+                        : <?php
+                        if ($tparams->get('display_name') === 'username')
+                        {
+                            echo $organizer->user->username;
+                        }
+                        else
+                        {
+                            echo $organizer->user->name;
+                        }
+                        ?></h6>
                 <?php endif; ?>
             </div>
             <div>

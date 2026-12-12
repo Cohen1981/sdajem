@@ -208,7 +208,10 @@ class Icon
 		}
 
 		$params = ComponentHelper::getParams('com_sdajem');
-		$uf     = $params->get('sda_events_use_fittings');
+		$params = $params->merge($event->getEventParams());
+
+		$uf     = (bool) $params->get('use_fittings');
+		$uf     = ($uf) ? $uf : (bool) $params->get('sda_events_use_planer');
 
 		/*
 		 * sda_use_fittings have to be true and event status has to be everything but planing.
