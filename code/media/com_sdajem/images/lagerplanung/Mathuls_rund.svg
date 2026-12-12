@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<svg width="660" height="662" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xml:space="preserve">
+ <defs>
+  <clipPath id="clip0">
+   <rect height="662" id="svg_1" width="660" x="1867" y="3887"/>
+  </clipPath>
+  <clipPath id="clip1">
+   <rect height="76" id="svg_2" width="254" x="204" y="402"/>
+  </clipPath>
+ </defs>
+ <g class="layer">
+  <title>Layer 1</title>
+  <g clip-path="url(#clip0)" id="svg_3" transform="translate(-1867 -3887)">
+   <path d="m1966.75,4083.34l97.39,-98.75l132.62,-36.55l132.35,35.47l96.59,97.96l34.96,134.21l-36.04,134.51l-97.38,98.75l-132.63,36.54l-132.35,-35.46l-96.59,-97.96l-34.96,-134.21l36.04,-134.51z" fill="#DDD7CB" fill-rule="evenodd" id="svg_4" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m2064,3985l263.1,464.35" fill="none" fill-rule="evenodd" id="svg_5" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m0,0l266.85,466.51" fill="none" fill-rule="evenodd" id="svg_6" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(-1 0 0 1 2328.85 3984)"/>
+   <path d="m1967,4083l457.87,266.85" fill="none" fill-rule="evenodd" id="svg_7" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m0,0l2.15,537.44" fill="none" fill-rule="evenodd" id="svg_8" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(-1 0 0 1 2197.15 3948)"/>
+   <path d="m0,0l530.01,2.17" fill="none" fill-rule="evenodd" id="svg_9" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(1 0 0 -1 1931 4218.17)"/>
+   <path d="m0,0l459.86,270.61" fill="none" fill-rule="evenodd" id="svg_10" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(1 0 0 -1 1966 4351.61)"/>
+   <path d="m0,0l57.46,28.83" fill="none" fill-rule="evenodd" id="svg_11" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(1 0 0 -1 2426 4081.83)"/>
+   <path d="m0,0l33.1,51.49" fill="none" fill-rule="evenodd" id="svg_12" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(1 0 0 -1 2329 3983.49)"/>
+   <path d="m2425,4350l58.5,32.03" fill="none" fill-rule="evenodd" id="svg_13" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m2327,4449l34.89,53.93" fill="none" fill-rule="evenodd" id="svg_14" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m0,0l29.17,52.89" fill="none" fill-rule="evenodd" id="svg_15" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(-1 0 0 1 2062.17 4450)"/>
+   <path d="m0,0l53.14,30.24" fill="none" fill-rule="evenodd" id="svg_16" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(-1 0 0 1 1966.14 4352)"/>
+   <path d="m1930.29,4218.33l-62.29,-0.33" fill="none" fill-rule="evenodd" id="svg_17" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m1966.78,4083.63l-53.78,-30.63" fill="none" fill-rule="evenodd" id="svg_18" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m2063.96,3984.53l-30.96,-52.53" fill="none" fill-rule="evenodd" id="svg_19" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <path d="m0,0l1.13,59.78" fill="none" fill-rule="evenodd" id="svg_20" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(1 0 0 -1 2197 3947.78)"/>
+   <path d="m0,0l1.1,62.63" fill="none" fill-rule="evenodd" id="svg_21" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29" transform="matrix(-1 0 0 1 2195.1 4485)"/>
+   <path d="m2461,4216l64.56,0.72" fill="none" fill-rule="evenodd" id="svg_22" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+   <g clip-path="url(#clip1)" id="svg_23">
+    <text font-family="Calibri,Calibri_MSFontService,sans-serif" font-size="50" font-weight="400" id="svg_24" transform="matrix(1 0 0 1 2142.09 4344)">AlexE</text>
+   </g>
+   <path d="m2025.12,4117.73l73.02,-74.54l99.3,-27.73l98.98,26.52l72.13,73.67l25.97,101.06l-27.17,101.4l-73.02,74.54l-99.3,27.73l-98.98,-26.53l-72.13,-73.66l-25.97,-101.06l27.17,-101.4z" fill="none" fill-rule="evenodd" id="svg_25" stroke="#B8823A" stroke-miterlimit="8" stroke-width="2.29"/>
+  </g>
+ </g>
+</svg>

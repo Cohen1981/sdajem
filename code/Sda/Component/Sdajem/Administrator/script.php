@@ -202,12 +202,12 @@ return new class () implements ServiceProviderInterface {
 					$newParams       = new \stdClass();
 					$newParams->sda_use_avatar = $currentParams->sda_use_avatar ?? 0;
 					$newParams->sda_avatar_field_name = $currentParams->sda_avatar_field_name ?? '';
-					$newParams->sda_events_new_location = $currentParams->sda_events_new_location ?? 1;
 					if (!isset($currentParams->sda_events_use_planer))
 					{
 						$newParams->sda_events_use_planer = $currentParams->sda_events_use_fittings ?? 0;
 					}
-					else{
+					else
+					{
 						$newParams->sda_events_use_planer = $currentParams->sda_events_use_planer;
 					}
 					$newParams->sda_planing_x = $currentParams->sda_planing_x ?? 40;
@@ -222,6 +222,7 @@ return new class () implements ServiceProviderInterface {
 					$newParams->sda_mail_on_new_event = $currentParams->sda_mail_on_new_event ?? 0;
 					$newParams->sda_ics_open_download = $currentParams->sda_ics_open_download ?? 0;
 					$newParams->sda_show_all_users = $currentParams->sda_show_all_users ?? 0;
+					$newParams->send_mail_attending_cancel = $currentParams->send_mail_attending_cancel ?? 0;
 					$newParams->cancel_mail_text = $currentParams->cancel_mail_text ?? 'Canceled';
 
 					if ($newParams != $currentParams)

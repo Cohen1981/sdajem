@@ -27,4 +27,21 @@
             <item>[FEATURE] New feature to allow private events</item>
         </addition>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.2.3</version>
+        <addition>
+            <item>[FIXED] Empty event params could not be parsed</item>
+            <item>[FIXED] Empty event location id could not be parsed in backend</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.3.0</version>
+        <addition>
+            <item></item>
+        </addition>
+    </changelog>
 </changelogs>

@@ -28,61 +28,12 @@
                 description="COM_SDAJEM_FIELD_AVATAR_FIELD_DESC"
                 default=""
         />
-        <field
-                name="sda_events_new_location"
-                type="list"
-                label="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_LABEL"
-                default="1"
-                description="COM_SDAJEM_FIELD_EVENTS_NEW_LOCATION_DESC"
-        >
-            <option value="0">JNO</option>
-            <option value="1">JYES</option>
-        </field>
-        <field
-                name="sda_events_use_planer"
-                type="list"
-                label="COM_SDAJEM_FIELD_USE_PLANER_LABEL"
-                default="0"
-                description="COM_SDAJEM_FIELD_USE_PLANER_DESC"
-        >
-            <option value="0">JNO</option>
-            <option value="1">JYES</option>
-        </field>
-        <field
-                name="sda_planing_x"
-                type="number"
-                default="40"
-                label="COM_SDAJEM_CONFIG_PLANING_X"
-                showon="sda_events_use_planer:1"
-                description="COM_SDAJEM_CONFIG_PLANING_X_DESC"
-        >
-        </field>
-        <field
-                name="sda_planing_y"
-                type="number"
-                default="30"
-                label="COM_SDAJEM_CONFIG_PLANING_Y"
-                showon="sda_events_use_planer:1"
-                description="COM_SDAJEM_CONFIG_PLANING_Y_DESC"
-        >
-        </field>
     </fieldset>
     <fieldset
             name="event"
             label="COM_SDAJEM_FIELDS_EVENT_CONFIG"
             description="COM_SDAJEM_FIELDS_EVENT_CONFIG_DESC"
     >
-        <field
-                name="sda_public_planing"
-                type="sql"
-                label="COM_SDAJEM_VIEWLEVEL_NAME"
-                sql_select="vl.*"
-                sql_from="#__viewlevels AS vl"
-                key_field="id"
-                value_field="title"
-                description="COM_SDAJEM_VIEWLEVEL_DESC"
-                default="2"
-        />
         <field
                 name="sda_use_attending"
                 type="list"
@@ -157,6 +108,34 @@
             <option value="1">JYES</option>
         </field>
         <field
+                name="sda_events_use_planer"
+                type="list"
+                label="COM_SDAJEM_FIELD_USE_PLANER_LABEL"
+                default="0"
+                description="COM_SDAJEM_FIELD_USE_PLANER_DESC"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field
+                name="sda_planing_x"
+                type="number"
+                default="40"
+                label="COM_SDAJEM_CONFIG_PLANING_X"
+                showon="sda_events_use_planer:1"
+                description="COM_SDAJEM_CONFIG_PLANING_X_DESC"
+        >
+        </field>
+        <field
+                name="sda_planing_y"
+                type="number"
+                default="30"
+                label="COM_SDAJEM_CONFIG_PLANING_Y"
+                showon="sda_events_use_planer:1"
+                description="COM_SDAJEM_CONFIG_PLANING_Y_DESC"
+        >
+        </field>
+        <field
                 name="sda_events_use_comments"
                 type="list"
                 label="COM_SDAJEM_FIELD_EVENTS_USE_COMMENTS_LABEL"
@@ -165,6 +144,37 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
+        <field
+                name="sda_ics_open_download"
+                type="list"
+                label="COM_SDAJEM_FIELD_ICS_OPEN_DOWNLOAD_LABEL"
+                default="0"
+                description="COM_SDAJEM_FIELD_ICS_OPEN_DOWNLOAD_DESC"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+    <fieldset
+            name="attendings"
+            label="COM_SDAJEM_FIELDS_ATTENDING_CONFIG"
+            description="COM_SDAJEM_FIELDS_ATTENDING_CONFIG_DESC">
+        <field
+                name="sda_show_all_users"
+                type="list"
+                label="COM_SDAJEM_FIELD_SHOW_ALL_USERS_LABEL"
+                default="0"
+                description="COM_SDAJEM_FIELD_SHOW_ALL_USERS_DESC"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+    <fieldset
+            name="mailing"
+            label="COM_SDAJEM_FIELDS_MAILS_CONFIG"
+            description="COM_SDAJEM_FIELDS_MAILS_CONFIG_DESC"
+    >
         <field
                 name="sda_mail_on_new_event"
                 type="list"
@@ -193,7 +203,6 @@
                 label="COM_SDAJEM_FIELD_MAIL_UNATTEND_LABEL"
                 default="0"
                 description="COM_SDAJEM_FIELD_MAIL_UNATTEND_DESC"
-                showon="sda_mail_on_new_event:1"
         >
             <option value="0">JNO</option>
             <option value="1">JYES</option>
@@ -206,31 +215,23 @@
                 description="COM_SDAJEM_FIELD_CANCEL_MAIL_TEXT_DESC"
                 showon="send_mail_attending_cancel:1"
         />
-        <field
-                name="sda_ics_open_download"
-                type="list"
-                label="COM_SDAJEM_FIELD_ICS_OPEN_DOWNLOAD_LABEL"
-                default="0"
-                description="COM_SDAJEM_FIELD_ICS_OPEN_DOWNLOAD_DESC"
-        >
-            <option value="0">JNO</option>
-            <option value="1">JYES</option>
-        </field>
     </fieldset>
     <fieldset
-            name="attendings"
-            label="COM_SDAJEM_FIELDS_ATTENDING_CONFIG"
-            description="COM_SDAJEM_FIELDS_ATTENDING_CONFIG_DESC">
+            name="view_permissions"
+            label="COM_SDAJEM_FIELDS_VIEWS_CONFIG"
+            description="COM_SDAJEM_FIELDS_VIEWS_CONFIG_DESC"
+    >
         <field
-                name="sda_show_all_users"
-                type="list"
-                label="COM_SDAJEM_FIELD_SHOW_ALL_USERS_LABEL"
-                default="0"
-                description="COM_SDAJEM_FIELD_SHOW_ALL_USERS_DESC"
-        >
-            <option value="0">JNO</option>
-            <option value="1">JYES</option>
-        </field>
+                name="sda_public_planing"
+                type="sql"
+                label="COM_SDAJEM_VIEWLEVEL_NAME"
+                sql_select="vl.*"
+                sql_from="#__viewlevels AS vl"
+                key_field="id"
+                value_field="title"
+                description="COM_SDAJEM_VIEWLEVEL_DESC"
+                default="2"
+        />
     </fieldset>
     <fieldset
             name="permissions"
