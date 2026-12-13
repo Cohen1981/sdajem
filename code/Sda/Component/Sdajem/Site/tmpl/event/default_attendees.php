@@ -56,7 +56,7 @@ $event = $this->getItem();
     <?php if ($tparams->get('use_fittings')) : ?>
     <div class="sda_row">
         <div class="sda_attendee_container">
-        <?php EventHtmlHelper::renderFittings($this->getEventFittings(), $tparams); ?>
+        <?php EventHtmlHelper::renderFittings($this->getEventFittings()); ?>
         </div>
     </div>
     <?php endif; ?>

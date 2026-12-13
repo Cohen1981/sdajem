@@ -5,6 +5,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 
 /** @var Sda\Component\Sdajem\Site\View\Fittings\HtmlView $this */
 
@@ -51,7 +52,7 @@ $app = Factory::getApplication();
                             echo HTMLHelper::_('grid.id', $i, $item->id); ?>
                         </td>
                         <td class='col-sm-4'>
-                            <?php echo $this->escape($item->user->username); ?>
+                            <?php echo SdaUserHelper::getDisplayName($this->escape($item->user)); ?>
                         </td>
                         <td class='col-sm-4'>
                             <?php echo $this->escape($item->title); ?>

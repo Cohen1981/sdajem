@@ -46,14 +46,7 @@ abstract class EventHtmlHelper
 
 		echo '<div class="card-body">';
 
-		if ($params->get('display_name') === 'username')
-		{
-			echo '<p class="card-title"><b>' . $attendeeModel->user->username . '</b></p>';
-		}
-		else
-		{
-			echo '<p class="card-title"><b>' . $attendeeModel->user->name . '</b></p>';
-		}
+		echo '<p class="card-title"><b>' . SdaUserHelper::getDisplayName($attendeeModel->user) . '</b></p>';
 
 		if (!$attendeeModel->is_interest)
 		{
@@ -71,34 +64,60 @@ abstract class EventHtmlHelper
 	 * Renders a fitting object as a styled card with an image, title, and description.
 	 *
 	 * @param   FittingsCollection  $fittings  The fitting object containing image, title, and description properties.
-	 * @param   Registry            $params    The component/ event parameters.
+	 * @param   Registry|null       $params    The component/ event parameters.
 	 *
 	 * @return void Outputs the HTML content directly to the page.
 	 * @since 1.5.3
 	 */
-	public static function renderFittings(FittingsCollection $fittings, Registry $params)
+	public static function renderFittings(FittingsCollection $fittings)
 	{
+		$currUser = '';
+		$count = 0;
 		foreach ($fittings as $fittingItem)
 		{
 			if (!(bool) $fittingItem->needSpace)
 			{
-				echo '<div class="card" style="width: 120px;">';
-
-				echo '<div class="card-body">';
-
-				if ($params->get('display_name') === 'username')
+				if ($currUser != $fittingItem->user->username)
 				{
-					echo '<p class="card-title"><b>' . $fittingItem->user->username . '</b></p>';
+					if ($count != 0)
+					{
+						echo '</div></div>';
+					}
+					echo '<div class="card" style="width: 120px;">';
+
+					echo '<div class="card-body">';
+
+					echo '<p class="card-title"><b>' . SdaUserHelper::getDisplayName($fittingItem->user) . '</b></p>';
+
+					echo '<div class="card-text">' . $fittingItem->title;
+
+					if ($fittingItem->description != '')
+					{
+						echo '<p class="card-tooltip">' . $fittingItem->description . '</p>';
+					}
+
+					echo '</div>';
+
+					$currUser = $fittingItem->user->username;
+					$count++;
 				}
 				else
 				{
-					echo '<p class="card-title"><b>' . $fittingItem->user->name . '</b></p>';
-				}
+					echo '<div class="line"></div>';
+					echo '<div class="card-text">' . $fittingItem->title;
 
-				echo '<p class="card-text">' . $fittingItem->title . '</p>';
-				echo '<p class="card-text">' . $fittingItem->description . '</p>';
-				echo '</div></div>';
+					if ($fittingItem->description != '')
+					{
+						echo '<p class="card-tooltip">' . $fittingItem->description . '</p>';
+					}
+
+					echo '</div>';
+				}
 			}
+		}
+		if ($count != 0)
+		{
+			echo '</div></div>';
 		}
 	}
 }

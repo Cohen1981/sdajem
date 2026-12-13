@@ -13,6 +13,7 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\View\Event\HtmlView;
 
 /** @var HtmlView $this */
@@ -61,14 +62,7 @@ $event = $this->getItem();
                         <div class="row sda_comment_user">
                             <?php
                             echo HTMLHelper::date($comment->timestamp, 'd.m.Y H:i:s') . ' - ';
-                            if ($tparams->get('display_name') === 'username')
-                            {
-                                echo $comment->commentUser->user->username;
-                            }
-                            else
-                            {
-                                echo $comment->commentUser->user->name;
-                            }
+                            echo SdaUserHelper::getDisplayName($comment->commentUser->user);
                             ?>
                         </div>
                         <div class="row">

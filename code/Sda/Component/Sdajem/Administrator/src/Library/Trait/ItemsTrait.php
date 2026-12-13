@@ -39,4 +39,14 @@ trait ItemsTrait
 		return count($this->items);
 	}
 
+	/**
+	 * sorts the items for a given field
+	 * @param   string  $sortField
+	 *
+	 * @since   2.3.0
+	 */
+	public function sort(string $sortField = 'id')
+	{
+		usort($this->items, fn($x, $y) => $x->$sortField <=> $y->$sortField);
+	}
 }

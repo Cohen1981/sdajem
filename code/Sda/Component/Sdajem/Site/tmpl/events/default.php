@@ -19,6 +19,7 @@ use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\Model\AttendingModel;
 use Sda\Component\Sdajem\Site\View\Events\HtmlView;
 
@@ -301,14 +302,7 @@ else
                                     <div class="col-1">&nbsp;</div>
                                     <div class="col-11">
                                         <?php
-                                        if ($params->get('display_name') === 'username')
-                                        {
-                                            echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . $event->organizer->user->username;
-                                        }
-                                        else
-                                        {
-                                            echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . $event->organizer->user->name;
-                                        }
+                                        echo Text::_('COM_SDAJEM_ORGANIZIG') . ': ' . SdaUserHelper::getDisplayName($event->organizer->user);
                                         ?>
                                     </div>
                                 <?php endif ?>

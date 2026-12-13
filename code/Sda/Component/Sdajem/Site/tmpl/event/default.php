@@ -15,6 +15,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\View\Event\HtmlView;
 
 /** @var HtmlView $this */
@@ -108,16 +109,8 @@ else
                 <?php endif; ?>
                 <?php if ($tparams->get('sda_use_organizer') && isset($organizer) && !$user->guest) : ?>
                     <h6><?php echo Text::_('COM_SDAJEM_FIELD_ORGANIZER_LABEL'); ?>
-                        : <?php
-                        if ($tparams->get('display_name') === 'username')
-                        {
-                            echo $organizer->user->username;
-                        }
-                        else
-                        {
-                            echo $organizer->user->name;
-                        }
-                        ?></h6>
+                        : <?php echo SdaUserHelper::getDisplayName($organizer->user) ?>
+                    </h6>
                 <?php endif; ?>
             </div>
             <div>

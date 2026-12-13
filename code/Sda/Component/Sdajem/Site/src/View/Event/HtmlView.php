@@ -224,6 +224,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 */
 	public function getInterests(): ?AttendingsCollection
 	{
+		$this->item->interests->sort('attendeeName');
 		return $this->item->interests;
 	}
 
@@ -257,6 +258,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 */
 	public function getEventFittings(): ?FittingsCollection
 	{
+		$this->item->eventFittings->sortByUser();
 		return $this->item->eventFittings;
 	}
 

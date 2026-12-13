@@ -31,9 +31,24 @@ class FittingsCollection extends \ArrayObject implements CollectionInterface
 	{
 		parent::__construct($items);
 
-		foreach ($items as $item)
+		if (!empty($items))
 		{
-			$this->items[] = Fitting::createFromObject($item);
+			foreach ($items as $item)
+			{
+				$this->items[] = Fitting::createFromObject($item);
+			}
 		}
+	}
+
+	/**
+	 * Sorts the items for a given user field
+	 * @param   string  $sortField
+	 *
+	 *
+	 * @since   2.3.0
+	 */
+	public function sortByUser(string $sortField = 'username')
+	{
+		usort($this->items, fn($x, $y) => $x->user->$sortField <=> $y->user->$sortField);
 	}
 }

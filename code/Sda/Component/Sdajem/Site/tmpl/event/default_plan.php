@@ -10,6 +10,7 @@
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 
 /** @var \Sda\Component\Sdajem\Site\View\Event\HtmlView $this */
 
@@ -163,14 +164,7 @@ $eventFittings = $this->getEventFittings();
                                 "' height='" . $fitting->width . "' fill='green' fill-opacity='0.5' />";
                     }
                     echo "<text x='" . ($fitting->length / 2) - 1 . "' y='" . $fitting->width / 2 . "' style='font-size:0.5pt;' opacity='1.0'>";
-                    if ($tparams->get('display_name') === 'username')
-                    {
-                        echo $fitting->user->username;
-                    }
-                    else
-                    {
-                        echo $fitting->user->name;
-                    }
+                    echo SdaUserHelper::getDisplayName($fitting->user);
                     echo'</text>';
                     echo "<text class='rotator' x='" .
                             ($fitting->length / 2) .

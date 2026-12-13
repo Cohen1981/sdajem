@@ -14,6 +14,7 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\View\Fittings\HtmlView;
 
 defined('_JEXEC') or die();
@@ -107,14 +108,7 @@ $items = $this->getItems();
                                     <td class="d-md-table-cell">
                                         <div>
                                             <?php
-                                            if ($params->get('display_name') === 'username')
-                                            {
-                                                echo $this->escape($item->user->username);
-                                            }
-                                            else
-                                            {
-                                                echo $this->escape($item->user->name);
-                                            }
+                                            echo $this->escape(SdaUserHelper::getDisplayName($item->user));
                                             ?>
                                         </div>
                                     </td>
