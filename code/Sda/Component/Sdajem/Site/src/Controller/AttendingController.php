@@ -86,7 +86,7 @@ class AttendingController extends FormController
 	public function save($key = null, $urlVar = null)
 	{
 		// get the input data
-		$input = $this->input->get('jform');
+		$input = $this->input->get('jform', [], 'array');
 
 		// if the user id is not set, we set it to the current logged-in user id
 		if (!$input['users_user_id'])
@@ -142,6 +142,7 @@ class AttendingController extends FormController
 		if ($this->input->get('event_id'))
 		{
 			$pks[0] = $this->input->get('event_id');
+			$fittings = $this->input->get('fittings', [], 'array');
 		}
 		// if called from another function we assume $eventId is set
 		elseif ($eventId !== null)
@@ -158,6 +159,7 @@ class AttendingController extends FormController
 
 		if (count($pks) >= 0)
 		{
+			// get the by id if set or the logged-in user if not
 			if ($userId !== null)
 			{
 				$currUser = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($userId);
@@ -181,6 +183,7 @@ class AttendingController extends FormController
 				$data->users_user_id = (int) $currUser->id;
 				$data->status        = (int) $attStatus->value;
 				$data->is_interest   = (int) ($event->eventStatusEnum == EventStatusEnum::PLANING) ? 1 : 0;
+				$data->fittings      = json_encode($fittings);
 
 				$this->input->set('jform', $data->toArray());
 
@@ -341,7 +344,9 @@ class AttendingController extends FormController
 		{
 			if ($attending->users_user_id != $user->id
 				&& $attending->statusEnum === IntAttStatusEnum::POSITIVE
-				&& $attending->users_user_id !== $event->organizerId)
+				&& $attending->users_user_id !== $event->organizerId
+				&& isset($attending->users_user_id)
+			)
 			{
 				$recipientEmail = $userFactory->loadUserById($attending->users_user_id)->email;
 				$recipients[]   = $recipientEmail;

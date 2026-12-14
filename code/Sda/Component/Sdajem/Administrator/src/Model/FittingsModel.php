@@ -211,6 +211,10 @@ class FittingsModel extends ListModel
 			'AND',
 			'(' . $db->quoteName('att.status') . ' = ' . IntAttStatusEnum::POSITIVE->value . ')'
 		);
+		$query->extendWhere(
+			'AND',
+			'(' . $db->quoteName('att.is_interest') . '= 0)'
+		);
 		$query->bind(':eventId', $eventId);
 
 		$db->setQuery($query);

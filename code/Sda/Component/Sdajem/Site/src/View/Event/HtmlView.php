@@ -25,6 +25,7 @@ use Sda\Component\Sdajem\Administrator\Library\Collection\AttendingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\CommentsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingTableItemsCollection;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Item\ContactItem;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
@@ -102,26 +103,29 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 */
 	public function display($tpl = null): void
 	{
+		// get the event item from the model
 		$model = $this->getModel();
-
-		$app = Factory::getApplication();
-
 		$item = $this->item = $model->getItem();
+
+		// get the app
+		$app = Factory::getApplication();
 
 		$pathway = $app->getPathway();
 		$pathway->addItem($item->title);
 
 		$state = $this->state = $model->getState();
 
+		// set up the callContext to show the last active accordion again to active after changes
 		$activeAccordion       = $app->getUserState('com_sdajem.callContext', $this->activeAccordion);
 		$this->activeAccordion = $activeAccordion;
 		$app->setUserState('com_sdajem.callContext', '');
 
+		// get the component params
 		$params               = $state->get('params');
-
 		// merge the event params into the component params, so the event params take priority
 		$this->params = $params->merge($item->getEventParams());
 
+		// get the host
 		if (isset($item->hostId))
 		{
 			/** @var ContactComponent $contactComponent */
@@ -282,5 +286,40 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	public function getUserFittings(): ?FittingTableItemsCollection
 	{
 		return $this->userFittings;
+	}
+
+	/**
+	 *
+	 * @return  bool
+	 *
+	 * @since   2.3.0
+	 */
+	public function showFittings(): bool
+	{
+		$showFittings = (
+			(bool) $this->params->get('use_fittings', 0)
+			&& $this->getEventFittings() !== null
+			&& $this->item->eventStatusEnum !== EventStatusEnum::PLANING
+			&& (!$this->getIdentity()->guest)
+		);
+		return $showFittings;
+	}
+
+	/**
+	 *
+	 * @return bool
+	 *
+	 * @since  2.3.0
+	 */
+	public function showPlaner(): bool
+	{
+		$showPlaner = (
+			(bool) $this->params->get('sda_events_use_planer', 0)
+			&& (!$this->getIdentity()->guest)
+			&& $this->getEventFittings()->count() > 0
+			&& $this->item->eventStatusEnum !== EventStatusEnum::PLANING
+		);
+
+		return $showPlaner;
 	}
 }

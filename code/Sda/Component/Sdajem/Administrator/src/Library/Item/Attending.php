@@ -90,7 +90,6 @@ class Attending extends AttendingTableItem
 
 		if (isset($item->fittings))
 		{
-			$fittings = json_decode($item->fittings, true);
 			$fittingsModel = new FittingsModel();
 			$item->fittingItems = $fittingsModel->getItems();
 		}

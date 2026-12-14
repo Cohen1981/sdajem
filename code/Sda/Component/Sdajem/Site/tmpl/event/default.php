@@ -45,7 +45,7 @@ catch (Exception $e)
     $canEdit = false;
 }
 
-$tparams = $this->getParams();
+$params = $this->getParams();
 
 $organizer = (($this->getOrganizer()) ?? null);
 
@@ -55,7 +55,7 @@ $uAdressString = null;
 
 if ($user->guest)
 {
-    $icsDownloadable = $tparams->get('sda_ics_open_download', false);
+    $icsDownloadable = $params->get('sda_ics_open_download', false);
 }
 else
 {
@@ -107,7 +107,7 @@ else
                         <?php endif; ?>
                     </h5>
                 <?php endif; ?>
-                <?php if ($tparams->get('sda_use_organizer') && isset($organizer) && !$user->guest) : ?>
+                <?php if ($params->get('sda_use_organizer') && isset($organizer) && !$user->guest) : ?>
                     <h6><?php echo Text::_('COM_SDAJEM_FIELD_ORGANIZER_LABEL'); ?>
                         : <?php echo SdaUserHelper::getDisplayName($organizer->user) ?>
                     </h6>
@@ -185,7 +185,7 @@ else
         <?php endif; ?>
         <!-- Location end -->
 
-        <?php if (isset($event->hostId) && $tparams->get('sda_use_host')) : ?>
+        <?php if (isset($event->hostId) && $params->get('sda_use_host')) : ?>
             <?php
             $status    = ($this->activeAccordion === 'event.host') ? 'show' : '';
             $collapsed = ($this->activeAccordion === 'event.host') ? '' : 'collapsed';
@@ -204,7 +204,7 @@ else
             </div>
         <?php endif; ?>
 
-        <?php if ($tparams->get('sda_use_attending') && !$user->guest): ?>
+        <?php if ($params->get('sda_use_attending') && !$user->guest): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.attending') ? 'show' : '';
             $collapsed = ($this->activeAccordion === 'event.attending') ? '' : 'collapsed';
@@ -233,7 +233,7 @@ else
             </div>
         <?php endif; ?>
 
-        <?php if ($tparams->get('sda_events_use_planer') && !$user->guest && $this->getEventFittings()->count() > 0): ?>
+        <?php if ($this->showPlaner()): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.planing') ? 'show' : '';
             $collapsed = ($this->activeAccordion === 'event.planing') ? '' : 'collapsed';
@@ -266,7 +266,7 @@ else
 
         <?php endif; ?>
 
-        <?php if ($tparams->get('sda_events_use_comments') && !$user->guest): ?>
+        <?php if ($params->get('sda_events_use_comments') && !$user->guest): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.comment') ? 'show' : '';
             $collapsed = ($this->activeAccordion === 'event.comment') ? '' : 'collapsed';

@@ -13,6 +13,7 @@ defined('_JEXEC') or die();
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\Registry\Registry;
+use Sda\Component\Sdajem\Administrator\Library\Collection\AttendingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
@@ -93,6 +94,7 @@ abstract class EventHtmlHelper
 
 					if ($fittingItem->description != '')
 					{
+						echo '&nbsp;<i class="fa fa-info-circle" aria-hidden="true">&nbsp;</i>';
 						echo '<p class="card-tooltip">' . $fittingItem->description . '</p>';
 					}
 
@@ -108,6 +110,7 @@ abstract class EventHtmlHelper
 
 					if ($fittingItem->description != '')
 					{
+						echo '&nbsp;<i class="fa fa-info-circle" aria-hidden="true">&nbsp;</i>';
 						echo '<p class="card-tooltip">' . $fittingItem->description . '</p>';
 					}
 

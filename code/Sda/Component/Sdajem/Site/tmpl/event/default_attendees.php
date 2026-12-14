@@ -26,8 +26,8 @@ $wa->registerAndUseScript('com_sdajem.checkbox', 'com_sdajem/checkbox.js');
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'attendings');
 $user    = $this->getIdentity();
-$tparams = $this->getParams();
-$tparams->set('callContext', 'event.attending');
+$params = $this->getParams();
+$params->set('callContext', 'event.attending');
 
 $event = $this->getItem();
 
@@ -40,7 +40,7 @@ $event = $this->getItem();
                 <div class="sda_attendee_container">
                     <?php foreach ($interests as $i => $attending) : ?>
                         <?php if ($attending->users_user_id) : ?>
-                            <?php EventHtmlHelper::renderAttendee(new EventAttendeeModel($attending), $tparams); ?>
+                            <?php EventHtmlHelper::renderAttendee(new EventAttendeeModel($attending), $params); ?>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
@@ -50,13 +50,13 @@ $event = $this->getItem();
 
     <div class="sda_row">
         <?= HTMLHelper::_('form.token'); ?>
-        <?php echo HTMLHelper::_('sdajemIcon.register', $event, $this->getUserFittings(), $tparams); ?>
+        <?php echo HTMLHelper::_('sdajemIcon.register', $event, $this->getUserFittings(), $params); ?>
     </div>
 
-    <?php if ($tparams->get('use_fittings')) : ?>
+    <?php if ($this->showFittings()) : ?>
     <div class="sda_row">
         <div class="sda_attendee_container">
-        <?php EventHtmlHelper::renderFittings($this->getEventFittings()); ?>
+        <?php EventHtmlHelper::renderFittings($event->eventFittings); ?>
         </div>
     </div>
     <?php endif; ?>
