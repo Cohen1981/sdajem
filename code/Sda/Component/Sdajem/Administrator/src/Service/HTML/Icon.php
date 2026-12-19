@@ -228,7 +228,7 @@ class Icon
 
 			foreach ($fittings as $i => $fitting)
 			{
-				$text .= '<div class="card" style="width: 120px;">';
+				$text .= '<div class="card">';
 				$text .= HTMLHelper::image($fitting->image, '');
 				$text .= '<div class="card-body">';
 				$text .= '<h5 class="card-title">' . $fitting->title . '</h5>';

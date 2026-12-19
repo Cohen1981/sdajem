@@ -1,52 +1,65 @@
-;(function () {
-    'use strict'
+document.addEventListener('DOMContentLoaded', () => {
+    const startInput = document.getElementById('jform_startDateTime');
+    const endInput = document.getElementById('jform_endDateTime');
 
-    var calenderDivs = $('.field-calendar');
-//    var allDay = $('#jform_allDayEvent');
+    if (!startInput || !endInput) return;
 
-    calenderDivs.on('change', function () {
+    const endCalendarWrapper = endInput.closest('.field-calendar');
 
-            var calendar0 = calenderDivs[0]._joomlaCalendar;
-            var calendar1 = calenderDivs[1]._joomlaCalendar;
+    // Helper: Parse "dd.mm.YYYY hh:mm:ss" into a valid JS Date object
+    const parseEuroDateTime = (str) => {
+        const [datePart, timePart = '00:00:00'] = str.trim().split(' ');
+        const [dd, mm, yyyy] = datePart.split('.').map(Number);
+        const [hh = 0, min = 0, ss = 0] = timePart.split(':').map(Number);
 
-            if (calendar0.inputField.value !== '') {
-                if (calendar1.inputField.value === '' || calendar1.inputField.value < calendar0.inputField.value) {
-                    var inputAltValueDate0 = Date.parseFieldDate(calendar0.inputField.getAttribute('data-alt-value'), calendar0.params.dateFormat, 'gregorian', calendar0.strings);
-                    calendar1.date = inputAltValueDate0;
-                    //calendar1.inputField.value = inputAltValueDate.print(calendar1.params.dateFormat, calendar1.params.dateType, true, calendar1.strings);
-                    calendar1.inputField.setAttribute('value', inputAltValueDate0.print(calendar1.params.dateFormat, calendar1.params.dateType, true, calendar1.strings));
-                    calendar1.inputField.setAttribute('data-alt-value', inputAltValueDate0.print(calendar1.params.dateFormat, calendar1.params.dateType, true, calendar1.strings));
-                }
-            }
+        if (!yyyy || !mm || !dd) return null;
+        return new Date(yyyy, mm - 1, dd, hh, min, ss);
+    };
 
-            if (calendar1.inputField.value !== '') {
-                if (calendar0.inputField.value === '' || calendar0.inputField.value > calendar1.inputField.value) {
-                    var inputAltValueDate1 = Date.parseFieldDate(calendar1.inputField.getAttribute('data-alt-value'), calendar1.params.dateFormat, 'gregorian', calendar1.strings);
-                    calendar0.date = inputAltValueDate1;
-                    calendar0.inputField.setAttribute('value', inputAltValueDate1.print(calendar0.params.dateFormat, calendar0.params.dateType, true, calendar0.strings));
-                    calendar0.inputField.setAttribute('data-alt-value', inputAltValueDate1.print(calendar0.params.dateFormat, calendar0.params.dateType, true, calendar0.strings));
-                }
+    // Helper: Format JS Date back to "dd.mm.YYYY hh:mm:ss"
+    const formatEuroDateTime = (date) => {
+        const pad = (n) => String(n).padStart(2, '0');
+        const dd = pad(date.getDate());
+        const mm = pad(date.getMonth() + 1);
+        const yyyy = date.getFullYear();
+        const hh = pad(date.getHours());
+        const min = pad(date.getMinutes());
+        const ss = pad(date.getSeconds());
+
+        return `${dd}.${mm}.${yyyy} ${hh}:${min}:${ss}`;
+    };
+
+    const updateEndDate = () => {
+        const rawDateTime = startInput.getAttribute('data-alt-value') || startInput.value;
+        if (!rawDateTime) return;
+
+        const targetDate = parseEuroDateTime(rawDateTime);
+        if (!targetDate || isNaN(targetDate.getTime())) return;
+
+        // Example offset: Add 2 hours (or use setDate() to add days)
+        targetDate.setDate(targetDate.getDate() + 2);
+
+        const formattedDateTime = formatEuroDateTime(targetDate);
+
+        // 1. Update visible input and alt-value
+        endInput.value = formattedDateTime;
+        endInput.setAttribute('data-alt-value', formattedDateTime);
+
+        // 2. Sync Joomla's internal calendar picker instance
+        if (endCalendarWrapper && endCalendarWrapper._joomlaCalendar) {
+            endCalendarWrapper._joomlaCalendar.setDate(targetDate);
+        }
+    };
+
+    const observer = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+            if (mutation.attributeName === 'data-alt-value') {
+                updateEndDate();
             }
         }
-    )
-    /*
-        allDay.on('change', function () {
-            var calendar0 = calenderDivs[0]._joomlaCalendar;
-            var calendar1 = calenderDivs[1]._joomlaCalendar;
+    });
 
-            if (!!parseInt(allDay.val())) {
-                calendar0.params.showsTime = true;
-                calendar0.params.dateFormat = "%Y-%m-%d %H:%M:%S";
-                calendar0.recreate();
-            } else {
-                calendar0.params.showsTime = false;
-                calendar0.params.dateFormat = "%Y-%m-%d";
-                calendar0.recreate();
-            }
-
-            calendar1.params.showsTime = !!parseInt(allDay.val());
-            calendar1.recreate();
-            }
-        )
-    */
-})()
+    observer.observe(startInput, { attributes: true });
+    // Also listen for manual typing into the input
+    startInput.addEventListener('change', updateEndDate);
+});

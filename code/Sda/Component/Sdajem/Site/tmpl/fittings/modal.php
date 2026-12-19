@@ -52,7 +52,7 @@ $app = Factory::getApplication();
                             echo HTMLHelper::_('grid.id', $i, $item->id); ?>
                         </td>
                         <td class='col-sm-4'>
-                            <?php echo SdaUserHelper::getDisplayName($this->escape($item->user)); ?>
+                            <?php echo $this->escape(SdaUserHelper::getDisplayName($item->user)); ?>
                         </td>
                         <td class='col-sm-4'>
                             <?php echo $this->escape($item->title); ?>

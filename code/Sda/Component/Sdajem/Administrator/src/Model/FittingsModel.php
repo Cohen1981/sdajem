@@ -237,4 +237,34 @@ class FittingsModel extends ListModel
 
 		return $pks;
 	}
+
+	/**
+	 * @param $pks array of fitting ids
+	 *
+	 * @return FittingsCollection|null
+	 *
+	 * @since 2.3.0
+	 */
+	public function getFittingsForIds(array $pks): ?FittingsCollection
+	{
+		$pks = $pks ?? [];
+		$db = $this->getDatabase();
+
+		if (count($pks) > 0)
+		{
+			$query = $db->getQuery(true);
+
+			$query = FittingTableItem::getBaseQuery($query, $db);
+
+			$query->where($db->quoteName('a.id') . ' IN (' . implode(',', ArrayHelper::toInteger($pks)) . ')');
+			$db->setQuery($query);
+			$data = $db->loadObjectList();
+		}
+		else
+		{
+			$data = [];
+		}
+
+		return new FittingsCollection($data);
+	}
 }

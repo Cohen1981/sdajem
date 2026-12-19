@@ -12,29 +12,31 @@
         <element>com_sdajem</element>
         <type>component</type>
         <version>2.2.1</version>
-        <addition>
+        <change>
             <item>Deleted old default view for events</item>
             <item>Added intitial configuration setup on install</item>
-        </addition>
+        </change>
     </changelog>
     <changelog>
         <element>com_sdajem</element>
         <type>component</type>
         <version>2.2.2</version>
         <addition>
-            <item>[FIXED] Default value for use of the planing tool now set depending on administrated component level setting</item>
-            <item>[FIXED] Setting of acces Level for events had been ignored</item>
-            <item>[FEATURE] New feature to allow private events</item>
+            <item>New feature to allow private events</item>
         </addition>
+        <fix>
+            <item>Default value for use of the planing tool now set depending on administrated component level setting</item>
+            <item>Setting of acces Level for events had been ignored</item>
+        </fix>
     </changelog>
     <changelog>
         <element>com_sdajem</element>
         <type>component</type>
         <version>2.2.3</version>
-        <addition>
-            <item>[FIXED] Empty event params could not be parsed</item>
-            <item>[FIXED] Empty event location id could not be parsed in backend</item>
-        </addition>
+        <fix>
+            <item>Empty event params could not be parsed</item>
+            <item>Empty event location id could not be parsed in backend</item>
+        </fix>
     </changelog>
     <changelog>
         <element>com_sdajem</element>
@@ -44,5 +46,8 @@
             <item>Show additional equipment in the event view.</item>
             <item>Select if username or name is shown in the event view</item>
         </addition>
+        <fix>
+            <item>End of event is now set to start of event plus 2 days in event creation</item>
+        </fix>
     </changelog>
 </changelogs>

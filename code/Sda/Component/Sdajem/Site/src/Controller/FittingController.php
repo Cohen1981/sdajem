@@ -18,7 +18,6 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
 use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
 use Sda\Component\Sdajem\Administrator\Model\AttendingModel;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Administrator\Model\FittingsModel;
@@ -277,7 +276,7 @@ class FittingController extends FormController
 		}
 
 		// Prepare the attending model and create or update the necessary data.
-		$attending = new AttendingModel();
+		$attendingModel = new AttendingModel();
 
 		// Get all fittings associated with the event ID.
 		$regFittings = (new FittingsModel())->getFittingIdsForEvent($eventId);
@@ -287,22 +286,30 @@ class FittingController extends FormController
 			return !in_array($fittingId, $regFittings);
 		});
 
-		// Create an attending object with the necessary data. Usage of the AttendingTableItem class ensures type safety.
-		$data                = new AttendingTableItem;
-		$data->id            = 0;
-		$data->event_id      = $eventId;
-		$data->users_user_id = null;
-		$data->status        = IntAttStatusEnum::POSITIVE->value;
-		$data->event_status  = EventStatusEnum::OPEN->value;
-		$data->fittings      = json_encode($fIds);
+		// check if the user is already attending the event
+		$attending = AttendingModel::getAttendingToEvent($this->app->getIdentity()->id, $eventId);
 
-		// Set up the redirect URL to the modal return layout.
+		// if the user is already attending the event, just add the fittings
+		$attending->event_id = $attending->event_id ?? $eventId;
+		if (empty($attending->fittings))
+		{
+			$fittings = [];
+		}
+		else
+		{
+			$fittings = json_decode($attending->fittings);
+		}
+		$attending->fittings = json_encode(array_merge($fittings, $fIds));
+		$attending->users_user_id = $attending->users_user_id ?? null;
+		$attending->status = $attending->status ?? IntAttStatusEnum::POSITIVE->value;
+		$attending->eventStatus = $attending->eventStatus ?? EventStatusEnum::OPEN->value;
+
 		$this->input->set('layout', 'modalreturn');
 		$return = '?option=com_sdajem&view=fittings&tmpl=component&layout=modalreturn&id=' . $attending->id . '&callContext=' . $this->input->get('callContext', '');
 
 		$this->setRedirect(Route::_($return));
 
 		// Save the attending object to the database.
-		$attending->save($data->toArray());
+		$attendingModel->save($attending->toArray());
 	}
 }

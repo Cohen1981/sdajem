@@ -9,6 +9,9 @@
 
 namespace Sda\Component\Sdajem\Administrator\Library\Item;
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\User\User;
+use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
@@ -51,11 +54,13 @@ class Attending extends AttendingTableItem
 	 * @since version 1.5.3
 	 */
 	public ?string $endDateTime;
+
 	/**
-	 * @var string|null
-	 * @since version 1.5.3
+	 * The User Object
+	 * @var User|null
+	 * @since version 2.3.0
 	 */
-	public ?string $attendeeName;
+	public ?User $attendee;
 
 	/**
 	 * @var array|null
@@ -88,14 +93,19 @@ class Attending extends AttendingTableItem
 			$item = parent::createFromArray($data);
 		}
 
-		if (isset($item->fittings))
+		if (!empty($item->fittings))
 		{
 			$fittingsModel = new FittingsModel();
-			$item->fittingItems = $fittingsModel->getItems();
+			$item->fittingItems = $fittingsModel->getFittingsForIds(json_decode($item->fittings));
 		}
 		else
 		{
 			$item->fittingItems = null;
+		}
+
+		if (isset($item->users_user_id))
+		{
+			$item->attendee = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($item->users_user_id);
 		}
 
 		$item->statusEnum = ($item->status) ? IntAttStatusEnum::from($item->status) : IntAttStatusEnum::NA;
