@@ -8,7 +8,7 @@
         <version>2.3.0</version>
         <downloads>
             <downloadurl type="full" format="zip">https://downloads.survivants-d-acre.de/com_sdajem_2.3.0.zip</downloadurl>
-            <sha512>8ed11f6e359876c8882fc04f5e513c066cc763fff860ac991f43cbd27fb6f095b7f53a758cc39e117f3a47edfdea1d31d4d8de388cc3ea9a5e1481d29b444576</sha512>
+            <sha512>2d6f3709168ba8343202dc1f5f3f33cd18a8f4e5501b7bdaf2ce175096718bfb765330cbf6934571cd7303d1d6dfc9d4b5b3450f5bb76d9ba1315c5e95123b74</sha512>
             <tags>
                 <tag>stable</tag>
             </tags>

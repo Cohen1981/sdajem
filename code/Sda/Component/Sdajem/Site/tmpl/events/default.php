@@ -280,7 +280,7 @@ else
 
                                 <!-- register until-->
                                 <?php
-                                if ($event->registerUntil) :
+                                if ($event->registerUntil && !$this->getIdentity()->guest) :
                                     ?>
                                     <div class="col-1">
                                         <span class="fa fa-calendar-times-o" aria-hidden="true">&nbsp;</span>
@@ -298,7 +298,7 @@ else
                                 <?php endif ?>
 
                                 <!-- organizer -->
-                                <?php if (isset($event->organizer->user->name)) : ?>
+                                <?php if (isset($event->organizer->user->name) && !$this->getIdentity()->guest) : ?>
                                     <div class="col-1">&nbsp;</div>
                                     <div class="col-11">
                                         <?php
