@@ -50,4 +50,12 @@
             <item>End of event is now set to start of event plus 2 days in event creation</item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.3.1</version>
+        <fix>
+            <item></item>
+        </fix>
+    </changelog>
 </changelogs>

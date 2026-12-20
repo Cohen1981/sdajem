@@ -63,7 +63,8 @@ class Attending extends AttendingTableItem
 	public ?User $attendee;
 
 	/**
-	 * @var array|null
+	 * All equipment the Attendee is taking to the event
+	 * @var null|FittingsCollection
 	 * @since version  1.5.3
 	 */
 	public ?FittingsCollection $fittingItems;
@@ -113,6 +114,14 @@ class Attending extends AttendingTableItem
 		return $item;
 	}
 
+	/**
+	 * @param   QueryInterface     $query
+	 * @param   DatabaseInterface  $db
+	 *
+	 * @return  QueryInterface
+	 *
+	 * @since   2.0.0
+	 */
 	public static function getBaseQuery(QueryInterface $query, DatabaseInterface $db): QueryInterface
 	{
 		$query = parent::getBaseQuery($query, $db);

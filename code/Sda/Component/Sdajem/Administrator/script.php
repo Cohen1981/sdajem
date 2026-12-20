@@ -283,7 +283,8 @@ return new class () implements ServiceProviderInterface {
 						// From 2.1.2 to 2.2.0
 						'/components/com_sdajem/Dispatcher/Dispatcher.php',
 						// From 2.2.2 to 2.2.3
-						'components/com_sdajem/tmpl/event/default_planing.php'
+						'components/com_sdajem/tmpl/event/default_planing.php',
+						'components/com_sdajem/tmpl/events/cards.php'
 						// From 6.2.0-beta2 to 6.2.0-beta3
 						//'/media/vendor/tinymce/langs/cy.min.js',
 						//'/media/vendor/tinymce/langs/cy.min.js.gz',

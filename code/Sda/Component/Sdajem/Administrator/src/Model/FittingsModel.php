@@ -131,32 +131,6 @@ class FittingsModel extends ListModel
 	}
 
 	/**
-	 * @param   int|null  $userId  The unique identifier of the user whose standard fittings are to be retrieved.
-	 *
-	 * @return array
-	 * @throws Exception
-	 * @since 1.6.0
-	 */
-	public function getStandardFittingIdsForUser(int|null $userId = null): array
-	{
-		$userId = !$userId ? Factory::getApplication()->getIdentity()->id : $userId;
-
-		$db    = $this->getDatabase();
-		$query = $db->getQuery(true);
-
-		$query->select($db->quoteName('a.id', 'id'));
-		$query->from($db->quoteName('#__sdajem_fittings', 'a'));
-
-		$query->where($db->quoteName('a.user_id') . '= :userId')
-			->extendWhere('AND', $db->quoteName('a.standard') . ' = 1');
-		$query->bind(':userId', $userId);
-
-		$db->setQuery($query);
-
-		return $db->loadColumn();
-	}
-
-	/**
 	 * Get all fittings for a given event
 	 *
 	 * @param   int  $eventId  The event id
@@ -169,24 +143,7 @@ class FittingsModel extends ListModel
 	{
 		$pks = $this->getFittingIdsForEvent($eventId);
 
-		$db = $this->getDatabase();
-
-		if (count($pks) > 0)
-		{
-			$query = $db->getQuery(true);
-
-			$query = FittingTableItem::getBaseQuery($query, $db);
-
-			$query->where($db->quoteName('a.id') . ' IN (' . implode(',', ArrayHelper::toInteger($pks)) . ')');
-			$db->setQuery($query);
-			$data = $db->loadObjectList();
-		}
-		else
-		{
-			$data = [];
-		}
-
-		return new FittingsCollection($data);
+		return $this->getFittingsForIds($pks);
 	}
 
 	/**

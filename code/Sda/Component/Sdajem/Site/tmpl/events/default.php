@@ -117,7 +117,7 @@ else
         </div>
     </div>
 
-    <!--New Buttons and Template switch-->
+    <!--New Buttons-->
     <div class="row justify-content-between sda-padding-top-bottom">
         <!-- New button -->
         <?php
@@ -169,7 +169,7 @@ else
                 foreach ($items as $event) :
                     ?>
                     <!-- event cards -->
-                    <div class="card">
+                    <div class="card event_card">
                         <!-- card header -->
                         <div class="card-header row justify-content-between">
                             <!-- col1 title and date -->

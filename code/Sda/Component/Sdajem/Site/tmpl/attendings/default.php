@@ -13,6 +13,7 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
+use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 
 defined('_JEXEC') or die();
 
@@ -86,7 +87,7 @@ $items  = $this->getItems();
                                     </th>
                                     <td class="d-md-table-cell">
                                         <div>
-                                            <?php echo $this->escape($item->attendeeName); ?>
+                                            <?php echo $this->escape(SdaUserHelper::getDisplayName($item->attendee)); ?>
                                         </div>
                                         <div>
                                             <?php if ($item->is_interest): ?>

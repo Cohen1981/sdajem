@@ -11,7 +11,7 @@ namespace Sda\Component\Sdajem\Site\Helper;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\User\User;
 
-class SdaUserHelper
+abstract class SdaUserHelper
 {
 	/**
 	 * @param   User  $user The Joomla! user Object
