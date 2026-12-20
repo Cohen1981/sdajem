@@ -94,13 +94,6 @@ class Fitting extends ItemClass
 
 	/**
 	 * @var integer|null
-	 * Defines the type of fitting for an item.
-	 * @since 1.5.3
-	 */
-	public ?int $fittingType;
-
-	/**
-	 * @var integer|null
 	 * Represents the unique identifier for a user.
 	 * @since 1.5.3
 	 */
@@ -166,7 +159,6 @@ class Fitting extends ItemClass
 					'a.length',
 					'a.width',
 					'a.standard',
-					'a.fittingType',
 					'a.user_id',
 					'a.image',
 					'a.needSpace',

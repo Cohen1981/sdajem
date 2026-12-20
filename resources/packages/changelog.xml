@@ -66,6 +66,7 @@
             <item>Change status PLANING to INTEREST and OPEN to PLANNING</item>
             <item>Reworked ItemClasses for streamlining the development</item>
             <item>Reworked the event registration checks</item>
+            <item>Added new illustrations of camp equipment</item>
         </change>
     </changelog>
 </changelogs>

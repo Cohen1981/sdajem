@@ -294,6 +294,9 @@ return new class () implements ServiceProviderInterface {
 						'administrator/components/com_sdajem/src/Library/Item/FittingTableItem.php',
 						'administrator/components/com_sdajem/src/Library/Item/EventTableItem.php',
 						'administrator/components/com_sdajem/src/Library/Item/AttendingTableItem.php',
+						'administrator/components/com_sdajem/src/Controller/FittingtypeController.php',
+						'administrator/components/com_sdajem/src/Controller/FittingtypesController.php',
+						'administrator/components/com_sdajem/forms/filter_fittingtypes.xml',
 					];
 
 					$folders = [
