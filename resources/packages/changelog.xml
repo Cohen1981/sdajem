@@ -68,5 +68,8 @@
             <item>Reworked the event registration checks</item>
             <item>Added new illustrations of camp equipment</item>
         </change>
+        <fix>
+            <item>Support ISO and European date values when calculating event end dates, and synchronize the visible field with Joomla's calendar picker</item>
+        </fix>
     </changelog>
 </changelogs>

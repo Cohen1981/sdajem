@@ -283,20 +283,20 @@ return new class () implements ServiceProviderInterface {
 						// From 2.1.2 to 2.2.0
 						'/components/com_sdajem/Dispatcher/Dispatcher.php',
 						// From 2.2.2 to 2.2.3
-						'components/com_sdajem/tmpl/event/default_planing.php',
-						'components/com_sdajem/tmpl/events/cards.php',
+						'/components/com_sdajem/tmpl/event/default_planing.php',
+						'/components/com_sdajem/tmpl/events/cards.php',
 						// From 2.3.0 to 2.4.0
-						'administrator/components/com_sdajem/src/Library/Collection/ComentTableItemsCollection.php',
-						'administrator/components/com_sdajem/src/Library/Collection/FittingTableItemsCollection.php',
-						'administrator/components/com_sdajem/src/Library/Collection/AttendingTableItemsCollection.php',
-						'administrator/components/com_sdajem/src/Library/Item/CommentTableItem.php',
-						'administrator/components/com_sdajem/src/Library/Item/LocationTableItem.php',
-						'administrator/components/com_sdajem/src/Library/Item/FittingTableItem.php',
-						'administrator/components/com_sdajem/src/Library/Item/EventTableItem.php',
-						'administrator/components/com_sdajem/src/Library/Item/AttendingTableItem.php',
-						'administrator/components/com_sdajem/src/Controller/FittingtypeController.php',
-						'administrator/components/com_sdajem/src/Controller/FittingtypesController.php',
-						'administrator/components/com_sdajem/forms/filter_fittingtypes.xml',
+						'/administrator/components/com_sdajem/src/Library/Collection/ComentTableItemsCollection.php',
+						'/administrator/components/com_sdajem/src/Library/Collection/FittingTableItemsCollection.php',
+						'/administrator/components/com_sdajem/src/Library/Collection/AttendingTableItemsCollection.php',
+						'/administrator/components/com_sdajem/src/Library/Item/CommentTableItem.php',
+						'/administrator/components/com_sdajem/src/Library/Item/LocationTableItem.php',
+						'/administrator/components/com_sdajem/src/Library/Item/FittingTableItem.php',
+						'/administrator/components/com_sdajem/src/Library/Item/EventTableItem.php',
+						'/administrator/components/com_sdajem/src/Library/Item/AttendingTableItem.php',
+						'/administrator/components/com_sdajem/src/Controller/FittingtypeController.php',
+						'/administrator/components/com_sdajem/src/Controller/FittingtypesController.php',
+						'/administrator/components/com_sdajem/forms/filter_fittingtypes.xml',
 					];
 
 					$folders = [
