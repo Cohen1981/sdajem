@@ -101,7 +101,6 @@ CREATE TABLE IF NOT EXISTS `#__sdajem_fittings`
     `length`      DECIMAL(10, 2)   null,
     `width`       DECIMAL(10, 2)   null,
     `standard`    tinyint(1)       null     default 0,
-    `fittingType` int(10) unsigned,
     `user_id`     int(10),
     `image`       VARCHAR(1024)    null,
     `needSpace`   tinyint(1),
