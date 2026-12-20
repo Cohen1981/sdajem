@@ -13,7 +13,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
-use Sda\Component\Sdajem\Administrator\Library\Item\LocationTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Location;
 use Sda\Component\Sdajem\Administrator\Table\LocationTable;
 
 /**
@@ -68,7 +68,7 @@ class LocationModel extends AdminModel
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	protected function loadFormData(): LocationTableItem
+	protected function loadFormData(): Location
 	{
 		$app = Factory::getApplication();
 
@@ -82,7 +82,7 @@ class LocationModel extends AdminModel
 
 		$this->preprocessData($this->typeAlias, $data);
 
-		return LocationTableItem::createFromObject($data);
+		return Location::createFromObject($data);
 	}
 
 	/**
@@ -101,16 +101,16 @@ class LocationModel extends AdminModel
 	}
 
 	/**
-	 * Retrieves an item from the parent, converts it into a LocationTableItem instance, and returns it.
+	 * Retrieves an item from the parent, converts it into a Location instance, and returns it.
 	 *
 	 * @param   int|null  $pk  The primary key of the item to retrieve.
 	 *
-	 * @return LocationTableItem The converted LocationTableItem instance.
+	 * @return Location The converted Location instance.
 	 * @since 1.0.0
 	 *
 	 */
-	public function getItem($pk = null): LocationTableItem
+	public function getItem($pk = null): Location
 	{
-		return LocationTableItem::createFromObject(parent::getItem($pk));
+		return Location::createFromObject(parent::getItem($pk));
 	}
 }

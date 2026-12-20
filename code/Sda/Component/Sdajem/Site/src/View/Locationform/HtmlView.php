@@ -18,7 +18,7 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\LocationTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Location;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use Sda\Component\Sdajem\Site\Model\LocationformModel;
 use function defined;
@@ -43,10 +43,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	public Form $form;
 
 	/**
-	 * @var    LocationTableItem
+	 * @var    Location
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected LocationTableItem $item;
+	protected Location $item;
 
 	/**
 	 * @var    string
@@ -172,12 +172,12 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	}
 
 	/**
-	 * Retrieves the item of type LocationTableItem.
+	 * Retrieves the item of type Location.
 	 *
-	 * @return LocationTableItem The item associated with this instance.
+	 * @return Location The item associated with this instance.
 	 * @since  1.5.3
 	 */
-	public function getItem(): LocationTableItem
+	public function getItem(): Location
 	{
 		return $this->item;
 	}

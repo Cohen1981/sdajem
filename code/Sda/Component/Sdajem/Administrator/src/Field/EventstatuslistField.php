@@ -12,7 +12,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 
 /**
  * @package     Sda\Component\Sdajem\Administrator\Field
@@ -53,14 +53,14 @@ class EventstatuslistField extends ListField
 		$options[] = HTMLHelper::_('select.option', '', $headerTitle);
 
 		// Build the field options.
-		foreach (EventStatusEnum::cases() as $status)
+		foreach (EventStatus::cases() as $status)
 		{
 			$options[] = HTMLHelper::_('select.option', $status->value, Text::_($status->getStatusLabel()));
 		}
 
 		// Merge any additional options in the XML definition.
 		$options     = array_merge(parent::getOptions(), $options);
-		$this->value = EventStatusEnum::OPEN->value;
+		$this->value = EventStatus::PLANNING->value;
 
 		return $options;
 	}

@@ -13,9 +13,8 @@ use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 use Joomla\Utilities\ArrayHelper;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Collection\FittingTableItemsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Item\FittingTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
+use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
 use function defined;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -67,7 +66,7 @@ class FittingsModel extends ListModel
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.
-		$query = FittingTableItem::getBaseQuery($query, $db);
+		$query = Fitting::getBaseQuery($query, $db);
 
 		// Filter by search in name.
 		$search = $this->getState('filter.search');
@@ -109,25 +108,25 @@ class FittingsModel extends ListModel
 	/**
 	 * @param   int|null  $userId  The unique identifier of the user whose fittings are to be retrieved.
 	 *
-	 * @return FittingTableItemsCollection
+	 * @return FittingsCollection
 	 * @throws Exception
 	 * @since 1.5.3
 	 */
-	public function getFittingsForUser(int|null $userId = null): FittingTableItemsCollection
+	public function getFittingsForUser(int|null $userId = null): FittingsCollection
 	{
 		$userId = !$userId ? Factory::getApplication()->getIdentity()->id : $userId;
 
 		$db    = $this->getDatabase();
 		$query = $db->getQuery(true);
 
-		$query = FittingTableItem::getBaseQuery($query, $db);
+		$query = Fitting::getBaseQuery($query, $db);
 
 		$query->where($db->quoteName('a.user_id') . '= :userId');
 		$query->bind(':userId', $userId);
 
 		$db->setQuery($query);
 
-		return new FittingTableItemsCollection($db->loadObjectList());
+		return new FittingsCollection($db->loadObjectList());
 	}
 
 	/**
@@ -166,7 +165,7 @@ class FittingsModel extends ListModel
 		$query->where($db->quoteName('att.event_id') . '= :eventId');
 		$query->extendWhere(
 			'AND',
-			'(' . $db->quoteName('att.status') . ' = ' . IntAttStatusEnum::POSITIVE->value . ')'
+			'(' . $db->quoteName('att.status') . ' = ' . IntAttStatus::POSITIVE->value . ')'
 		);
 		$query->extendWhere(
 			'AND',
@@ -211,7 +210,7 @@ class FittingsModel extends ListModel
 		{
 			$query = $db->getQuery(true);
 
-			$query = FittingTableItem::getBaseQuery($query, $db);
+			$query = Fitting::getBaseQuery($query, $db);
 
 			$query->where($db->quoteName('a.id') . ' IN (' . implode(',', ArrayHelper::toInteger($pks)) . ')');
 			$db->setQuery($query);

@@ -15,7 +15,7 @@ use Exception;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Table\Table;
-use Sda\Component\Sdajem\Administrator\Library\Item\LocationTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Location;
 
 /**
  * @since  1.5.3
@@ -48,7 +48,7 @@ class LocationformModel extends \Sda\Component\Sdajem\Administrator\Model\Locati
 	 * @since   __DEPLOY_VERSION__
 	 *
 	 */
-	public function getItem($pk = null): LocationTableItem
+	public function getItem($pk = null): Location
 	{
 		$pk = (int) (!empty($pk)) ? $pk : $this->getState('locationform.id');
 

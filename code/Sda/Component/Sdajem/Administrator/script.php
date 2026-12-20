@@ -284,10 +284,16 @@ return new class () implements ServiceProviderInterface {
 						'/components/com_sdajem/Dispatcher/Dispatcher.php',
 						// From 2.2.2 to 2.2.3
 						'components/com_sdajem/tmpl/event/default_planing.php',
-						'components/com_sdajem/tmpl/events/cards.php'
-						// From 6.2.0-beta2 to 6.2.0-beta3
-						//'/media/vendor/tinymce/langs/cy.min.js',
-						//'/media/vendor/tinymce/langs/cy.min.js.gz',
+						'components/com_sdajem/tmpl/events/cards.php',
+						// From 2.3.0 to 2.4.0
+						'administrator/components/com_sdajem/src/Library/Collection/ComentTableItemsCollection.php',
+						'administrator/components/com_sdajem/src/Library/Collection/FittingTableItemsCollection.php',
+						'administrator/components/com_sdajem/src/Library/Collection/AttendingTableItemsCollection.php',
+						'administrator/components/com_sdajem/src/Library/Item/CommentTableItem.php',
+						'administrator/components/com_sdajem/src/Library/Item/LocationTableItem.php',
+						'administrator/components/com_sdajem/src/Library/Item/FittingTableItem.php',
+						'administrator/components/com_sdajem/src/Library/Item/EventTableItem.php',
+						'administrator/components/com_sdajem/src/Library/Item/AttendingTableItem.php',
 					];
 
 					$folders = [

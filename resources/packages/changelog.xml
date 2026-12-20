@@ -58,4 +58,13 @@
             <item></item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.4.0</version>
+        <change>
+            <item>Change status PLANING to INTEREST and OPEN to PLANNING</item>
+            <item>Reworked ItemClasses for streamlining the development</item>
+        </change>
+    </changelog>
 </changelogs>

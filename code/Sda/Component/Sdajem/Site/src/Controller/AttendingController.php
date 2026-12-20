@@ -21,8 +21,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
@@ -112,7 +112,7 @@ class AttendingController extends FormController
 		// if the event is planing, we set the event status to planing. Otherwise, we set it to open. We use this to determine if we have an interest or a real attending.
 		$event                = (new EventModel())->getItem($input['event_id']);
 		$input['is_interest'] = ($event->eventStatusEnum
-			== EventStatusEnum::PLANING) ? 1 : 0;
+			== EventStatus::INTEREST) ? 1 : 0;
 
 		$this->input->post->set('jform', $input);
 
@@ -122,9 +122,9 @@ class AttendingController extends FormController
 	}
 
 	/**
-	 * @param   null              $eventId
-	 * @param   null              $userId
-	 * @param   IntAttStatusEnum  $attStatus
+	 * @param   null          $eventId
+	 * @param   null          $userId
+	 * @param   IntAttStatus  $attStatus
 	 *
 	 * @throws Exception
 	 *
@@ -133,7 +133,7 @@ class AttendingController extends FormController
 	private function setAttending(
 		$eventId = null,
 		$userId = null,
-		IntAttStatusEnum $attStatus = IntAttStatusEnum::NA
+		IntAttStatus $attStatus = IntAttStatus::NA
 	): void
 	{
 		$pks = $this->getPks();
@@ -177,24 +177,22 @@ class AttendingController extends FormController
 
 				$this->input->set('id', $attending->id);
 
-				$data                = new AttendingTableItem();
-				$data->id            = (int) $attending->id;
-				$data->event_id      = (int) $id;
-				$data->users_user_id = (int) $currUser->id;
-				$data->status        = (int) $attStatus->value;
-				$data->is_interest   = (int) ($event->eventStatusEnum == EventStatusEnum::PLANING) ? 1 : 0;
-				$data->fittings      = json_encode($fittings);
+				$attending->event_id      = (int) $id;
+				$attending->users_user_id = (int) $currUser->id;
+				$attending->status        = (int) $attStatus->value;
+				$attending->is_interest   = (int) ($event->eventStatusEnum == EventStatus::INTEREST) ? 1 : 0;
+				$attending->fittings      = json_encode($fittings);
 
-				$this->input->set('jform', $data->toArray());
+				$this->input->set('jform', $attending->toArray());
 
 				$this->save();
 
 				$params = ComponentHelper::getParams('com_sdajem');
 
 				// if a user cancels their attending we at least inform the organizer
-				if ($attStatus === IntAttStatusEnum::NEGATIVE
-					&& $attending->status !== IntAttStatusEnum::NEGATIVE->value
-					&& $attending->status !== IntAttStatusEnum::NA->value
+				if ($attStatus === IntAttStatus::NEGATIVE
+					&& $attending->status !== IntAttStatus::NEGATIVE->value
+					&& $attending->status !== IntAttStatus::NA->value
 					&& (bool) $params->get('send_mail_attending_cancel', 0))
 				{
 					$this->sendMail($event, $currUser, $params->get('cancel_mail_text', ''));
@@ -213,7 +211,7 @@ class AttendingController extends FormController
 	 */
 	public function attend($eventId = null, $userId = null): void
 	{
-		$this->setAttending($eventId, $userId, IntAttStatusEnum::POSITIVE);
+		$this->setAttending($eventId, $userId, IntAttStatus::POSITIVE);
 	}
 
 	/**
@@ -226,7 +224,7 @@ class AttendingController extends FormController
 	 */
 	public function unattend($eventId = null, $userId = null): void
 	{
-		$this->setAttending($eventId, $userId, IntAttStatusEnum::NEGATIVE);
+		$this->setAttending($eventId, $userId, IntAttStatus::NEGATIVE);
 	}
 
 	/**
@@ -239,7 +237,7 @@ class AttendingController extends FormController
 	{
 		try
 		{
-			$this->setAttending($eventId, $userId, IntAttStatusEnum::GUEST);
+			$this->setAttending($eventId, $userId, IntAttStatus::GUEST);
 		}
 		catch (Exception $e)
 		{
@@ -343,7 +341,7 @@ class AttendingController extends FormController
 		foreach ($attendings as $attending)
 		{
 			if ($attending->users_user_id != $user->id
-				&& $attending->statusEnum === IntAttStatusEnum::POSITIVE
+				&& $attending->statusEnum === IntAttStatus::POSITIVE
 				&& $attending->users_user_id !== $event->organizerId
 				&& isset($attending->users_user_id)
 			)

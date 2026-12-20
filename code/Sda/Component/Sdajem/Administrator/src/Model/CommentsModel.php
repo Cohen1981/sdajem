@@ -11,8 +11,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 use Sda\Component\Sdajem\Administrator\Library\Collection\CommentsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Collection\CommentTableItemsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Item\CommentTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Comment;
 use function defined;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -121,13 +120,13 @@ class CommentsModel extends ListModel
 	/**
 	 * Retrieves a collection of comment table items.
 	 *
-	 * @return CommentTableItemsCollection A collection of comment table items.
+	 * @return CommentsCollection A collection of comment table items.
 	 * @throws \Exception
 	 * @since 1.5.3
 	 */
-	public function getItems(): CommentTableItemsCollection
+	public function getItems(): CommentsCollection
 	{
-		return new CommentTableItemsCollection(parent::getItems());
+		return new CommentsCollection(parent::getItems());
 	}
 
 	/**
@@ -171,7 +170,7 @@ class CommentsModel extends ListModel
 		$query = $db->getQuery(true);
 
 		// Select the required fields from the table.
-		$query = CommentTableItem::getBaseQuery($query, $db);
+		$query = Comment::getBaseQuery($query, $db);
 
 		$query->where($db->quoteName('c.sdajem_event_id') . '= :eventId');
 		$query->order($db->quoteName('c.timestamp') . ' DESC');

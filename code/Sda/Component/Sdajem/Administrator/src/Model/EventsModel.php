@@ -13,7 +13,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 use Sda\Component\Sdajem\Administrator\Library\Collection\EventsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use function defined;
 
@@ -162,7 +162,7 @@ class EventsModel extends ListModel
 		{
 			foreach ($items as $i => $item)
 			{
-				if ($item->eventStatus != EventStatusEnum::CONFIRMED->value)
+				if ($item->eventStatus != EventStatus::CONFIRMED->value)
 				{
 					unset($items[$i]);
 				}

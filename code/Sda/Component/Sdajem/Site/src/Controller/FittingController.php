@@ -16,8 +16,8 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\MVC\Model\ModelInterface;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Model\AttendingModel;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Administrator\Model\FittingsModel;
@@ -301,8 +301,8 @@ class FittingController extends FormController
 		}
 		$attending->fittings = json_encode(array_merge($fittings, $fIds));
 		$attending->users_user_id = $attending->users_user_id ?? null;
-		$attending->status = $attending->status ?? IntAttStatusEnum::POSITIVE->value;
-		$attending->eventStatus = $attending->eventStatus ?? EventStatusEnum::OPEN->value;
+		$attending->status = $attending->status ?? IntAttStatus::POSITIVE->value;
+		$attending->eventStatus = $attending->eventStatus ?? EventStatus::PLANNING->value;
 
 		$this->input->set('layout', 'modalreturn');
 		$return = '?option=com_sdajem&view=fittings&tmpl=component&layout=modalreturn&id=' . $attending->id . '&callContext=' . $this->input->get('callContext', '');

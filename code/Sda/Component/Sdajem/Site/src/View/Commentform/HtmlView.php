@@ -18,7 +18,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Interface\ItemInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\CommentTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Comment;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use Sda\Component\Sdajem\Site\Model\CommentformModel;
 use function defined;
@@ -42,10 +42,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	 */
 	protected $form;
 	/**
-	 * @var    CommentTableItem
+	 * @var    Comment
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected CommentTableItem $item;
+	protected Comment $item;
 	/**
 	 * @var    string
 	 * @since  __DEPLOY_VERSION__

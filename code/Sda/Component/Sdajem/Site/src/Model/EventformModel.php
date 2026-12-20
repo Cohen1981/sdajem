@@ -15,8 +15,8 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Item\EventTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use function defined;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -55,7 +55,7 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	 * @since   __DEPLOY_VERSION__
 	 *
 	 */
-	public function getItem($pk = null): EventTableItem
+	public function getItem($pk = null): Event
 	{
 		$pk = (int) (!empty($pk)) ? $pk : $this->getState('event.id');
 
@@ -161,8 +161,8 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	}
 
 	/**
-	 * @param   int|null         $pk    The primary key of the event
-	 * @param   EventStatusEnum  $enum  The new status of the event
+	 * @param   int|null     $pk    The primary key of the event
+	 * @param   EventStatus  $enum  The new status of the event
 	 *
 	 * @return boolean
 	 *
@@ -171,7 +171,7 @@ class EventformModel extends \Sda\Component\Sdajem\Administrator\Model\EventMode
 	 * @since 1.5.3
 	 *
 	 */
-	public function updateEventStatus(int|null $pk = null, EventStatusEnum $enum): bool
+	public function updateEventStatus(int|null $pk = null, EventStatus $enum): bool
 	{
 		if ($pk != null)
 		{

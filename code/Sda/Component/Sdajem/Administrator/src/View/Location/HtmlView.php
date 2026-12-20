@@ -18,7 +18,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\LocationTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Location;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use Sda\Component\Sdajem\Administrator\Model\LocationModel;
 
@@ -44,10 +44,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * The active item
 	 *
-	 * @var  LocationTableItem
+	 * @var  Location
 	 * @since   1.0.0
 	 */
-	protected LocationTableItem $item;
+	protected Location $item;
 
 	/**
 	 * Display the view.
@@ -149,11 +149,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 
 	/**
 	 *
-	 * @return LocationTableItem
+	 * @return Location
 	 *
 	 * @since 1.5.3
 	 */
-	public function getItem(): LocationTableItem
+	public function getItem(): Location
 	{
 		return $this->item;
 	}

@@ -13,10 +13,9 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\Database\DatabaseInterface;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
-use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
 use Sda\Component\Sdajem\Administrator\Table\AttendingTable;
 use stdClass;
 use function defined;
@@ -75,7 +74,7 @@ class AttendingModel extends AdminModel
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	protected function loadFormData(): AttendingTableItem
+	protected function loadFormData(): Attending
 	{
 		$app = Factory::getApplication();
 
@@ -89,7 +88,7 @@ class AttendingModel extends AdminModel
 
 		$this->preprocessData($this->typeAlias, $data);
 
-		return AttendingTableItem::createFromObject($data);
+		return Attending::createFromObject($data);
 	}
 
 	/**
@@ -110,13 +109,13 @@ class AttendingModel extends AdminModel
 	/**
 	 * @param   int|null  $pk  The primary key.
 	 *
-	 * @return AttendingTableItem
+	 * @return Attending
 	 *
 	 * @since 1.5.3
 	 */
-	public function getItem($pk = null): AttendingTableItem
+	public function getItem($pk = null): Attending
 	{
-		return AttendingTableItem::createFromObject(parent::getItem($pk));
+		return Attending::createFromObject(parent::getItem($pk));
 	}
 
 	/**
@@ -179,7 +178,7 @@ class AttendingModel extends AdminModel
 	 */
 	public function save($data): bool
 	{
-		$data = AttendingTableItem::createFromArray($data);
+		$data = Attending::createFromArray($data);
 
 		$task = Factory::getApplication()->input->getCmd('task');
 
@@ -189,10 +188,10 @@ class AttendingModel extends AdminModel
 		if (empty($data->is_interest))
 		{
 			$data->is_interest = ($event->eventStatusEnum
-				== EventStatusEnum::PLANING->value) ? 1 : 0;
+				== EventStatus::INTEREST->value) ? 1 : 0;
 		}
 
-		if ($data->status == IntAttStatusEnum::NEGATIVE->value || $data->status == IntAttStatusEnum::GUEST->value || $task == 'deleteFitting')
+		if ($data->status == IntAttStatus::NEGATIVE->value || $data->status == IntAttStatus::GUEST->value || $task == 'deleteFitting')
 		{
 			$userFittings = (new FittingsModel)->getFittingsForUser($data->users_user_id);
 

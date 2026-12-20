@@ -17,7 +17,7 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\FittingTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use function defined;
 
@@ -41,10 +41,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	protected $form;
 
 	/**
-	 * @var    FittingTableItem | object
+	 * @var    Fitting | object
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected FittingTableItem $item;
+	protected Fitting $item;
 
 	/**
 	 * @var    string
@@ -168,10 +168,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	}
 
 	/**
-	 * @return FittingTableItem The item retrieved by this method.
+	 * @return Fitting The item retrieved by this method.
 	 * @since 1.5.3
 	 */
-	public function getItem(): FittingTableItem
+	public function getItem(): Fitting
 	{
 		return $this->item;
 	}

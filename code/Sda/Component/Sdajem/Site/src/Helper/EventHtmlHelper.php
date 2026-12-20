@@ -70,42 +70,40 @@ abstract class EventHtmlHelper
 	{
 		foreach ($attendings as $attendee)
 		{
-			$card = '';
-
 			if (!empty($attendee->fittingItems) && count($attendee->fittingItems) > 0)
 			{
-				$card = '<div class="card">';
-				$card .= '<div class="card-body">';
-				$card .= '<p class="card-title"><b>' . SdaUserHelper::getDisplayName($attendee->attendee) . '</b></p>';
+				$cardStart = '<div class="card">';
+				$cardStart .= '<div class="card-body">';
+				$cardStart .= '<p class="card-title"><b>' . SdaUserHelper::getDisplayName($attendee->attendee) . '</b></p>';
+				$cardStart .= '<div class="card-text">';
 
 				$text = '';
 
 				foreach ($attendee->fittingItems as $fittingItem)
 				{
+
 					if (!(bool) $fittingItem->needSpace)
 					{
-						$text = '<div class="card-text">' . $fittingItem->title;
+						$text .= '<p>' . $fittingItem->title;
 
 						if ($fittingItem->description != '')
 						{
 							$text .= '&nbsp;<i class="fa fa-info-circle" aria-hidden="true">&nbsp;</i>';
-							$text .= '<p class="card-tooltip">' . $fittingItem->description;
+							$text .= '<span class="card-tooltip">' . $fittingItem->description;
 
 							if ($fittingItem->user->id !== $attendee->attendee->id)
 							{
 								$text .= '<br>' . Text::_('COM_SDAJEM_OWNER') . ':&nbsp;' . SdaUserHelper::getDisplayName($fittingItem->user);
 							}
 
-							$text .= '</p>';
+							$text .= '</span></p>';
 						}
-
-						$text .= '</div>';
 					}
 				}
 
 				if ($text !== '')
 				{
-					echo $card . $text . '</div></div>';
+					echo $cardStart . $text . '</div></div></div>';
 				}
 			}
 		}

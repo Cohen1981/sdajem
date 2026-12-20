@@ -24,8 +24,7 @@ use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Collection\AttendingsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\CommentsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Collection\FittingTableItemsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Item\ContactItem;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
@@ -80,10 +79,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 
 	/**
 	 * Fittings of the users
-	 * @var FittingTableItemsCollection|null
+	 * @var FittingsCollection|null
 	 * @since 1.5.3
 	 */
-	protected ?FittingTableItemsCollection $userFittings = null;
+	protected ?FittingsCollection $userFittings = null;
 
 	/**
 	 * @var string
@@ -280,10 +279,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * Get the user fittings
 	 *
-	 * @return FittingTableItemsCollection|null The fittings collection or null if not set
+	 * @return FittingsCollection|null The fittings collection or null if not set
 	 * @since 1.5.3
 	 */
-	public function getUserFittings(): ?FittingTableItemsCollection
+	public function getUserFittings(): ?FittingsCollection
 	{
 		return $this->userFittings;
 	}
@@ -299,7 +298,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$showFittings = (
 			(bool) $this->params->get('use_fittings', 0)
 			&& $this->getEventFittings() !== null
-			&& $this->item->eventStatusEnum !== EventStatusEnum::PLANING
+			&& $this->item->eventStatusEnum !== EventStatus::INTEREST
 			&& (!$this->getIdentity()->guest)
 		);
 		return $showFittings;
@@ -317,7 +316,7 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 			(bool) $this->params->get('sda_events_use_planer', 0)
 			&& (!$this->getIdentity()->guest)
 			&& $this->getEventFittings()->count() > 0
-			&& $this->item->eventStatusEnum !== EventStatusEnum::PLANING
+			&& $this->item->eventStatusEnum !== EventStatus::INTEREST
 		);
 
 		return $showPlaner;

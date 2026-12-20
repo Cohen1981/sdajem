@@ -19,7 +19,7 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Administrator\Library\Trait\AuthentificationTrait;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Site\Model\AttendingformModel;
@@ -165,7 +165,7 @@ class EventController extends FormController
 	 */
 	public function open(): void
 	{
-		$this->setEventStatus(EventStatusEnum::OPEN);
+		$this->setEventStatus(EventStatus::PLANNING);
 		$this->setViewLevel();
 		$this->setRedirect(Route::_($this->getReturnPage(), false));
 	}
@@ -176,7 +176,7 @@ class EventController extends FormController
 	 */
 	public function applied(): void
 	{
-		$this->setEventStatus(EventStatusEnum::APPLIED);
+		$this->setEventStatus(EventStatus::APPLIED);
 		$this->setViewLevel();
 		$this->setRedirect(Route::_($this->getReturnPage(), false));
 	}
@@ -187,7 +187,7 @@ class EventController extends FormController
 	 */
 	public function canceled(): void
 	{
-		$this->setEventStatus(EventStatusEnum::CANCELED);
+		$this->setEventStatus(EventStatus::CANCELED);
 		$this->setViewLevel();
 		$this->setRedirect(Route::_($this->getReturnPage(), false));
 	}
@@ -198,7 +198,7 @@ class EventController extends FormController
 	 */
 	public function confirmed(): void
 	{
-		$this->setEventStatus(EventStatusEnum::CONFIRMED);
+		$this->setEventStatus(EventStatus::CONFIRMED);
 		$this->setAccessLevel(1);
 		$this->setRedirect(Route::_($this->getReturnPage(), false));
 	}
@@ -208,19 +208,19 @@ class EventController extends FormController
 	 */
 	public function planing(): void
 	{
-		$this->setEventStatus(EventStatusEnum::PLANING);
+		$this->setEventStatus(EventStatus::INTEREST);
 		$this->setViewLevel();
 		$this->setRedirect(Route::_($this->getReturnPage(), false));
 	}
 
 	/**
-	 * @param   EventStatusEnum  $enum
+	 * @param   EventStatus  $enum
 	 *
 	 * @return void
 	 *
 	 * @since 1.2.0
 	 */
-	protected function setEventStatus(EventStatusEnum $enum): void
+	protected function setEventStatus(EventStatus $enum): void
 	{
 		$eventId = $this->input->get('eventId');
 

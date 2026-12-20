@@ -11,7 +11,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
-use Sda\Component\Sdajem\Administrator\Library\Item\CommentTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Comment;
 
 /**
  * @package     Sda\Component\Sdajem\Administrator\Model
@@ -62,7 +62,7 @@ class CommentModel extends AdminModel
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	protected function loadFormData(): CommentTableItem
+	protected function loadFormData(): Comment
 	{
 		$app = Factory::getApplication();
 
@@ -76,18 +76,18 @@ class CommentModel extends AdminModel
 
 		$this->preprocessData($this->typeAlias, $data);
 
-		return new CommentTableItem($data);
+		return new Comment($data);
 	}
 
 	/**
 	 * @param   int|null  $pk  The primary key.
 	 *
-	 * @return CommentTableItem
+	 * @return Comment
 	 *
 	 * @since 1.5.3
 	 */
-	public function getItem($pk = null): CommentTableItem
+	public function getItem($pk = null): Comment
 	{
-		return CommentTableItem::createFromObject(parent::getItem($pk));
+		return Comment::createFromObject(parent::getItem($pk));
 	}
 }

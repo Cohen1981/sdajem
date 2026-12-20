@@ -11,7 +11,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 
 /**
  * Field class for creating a list of attending statuses.
@@ -56,7 +56,7 @@ class AttendeestatuslistField extends ListField
 		$options[] = HTMLHelper::_('select.option', '', $header_title);
 
 		// Build the field options.
-		foreach (IntAttStatusEnum::cases() as $status)
+		foreach (IntAttStatus::cases() as $status)
 		{
 			$options[] = HTMLHelper::_('select.option', $status->value, Text::_($status->getAttendingStatusLabel()));
 		}

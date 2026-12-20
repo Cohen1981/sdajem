@@ -16,9 +16,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
-use Sda\Component\Sdajem\Administrator\Library\Collection\FittingTableItemsCollection;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Collection\FittingsCollection;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Library\Interface\ItemInterface;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
@@ -61,14 +61,14 @@ class Icon
 	}
 
 	/**
-	 * @param   IntAttStatusEnum  $status   the status of the attending
-	 * @param   bool              $planing  if true uses button text for interest
+	 * @param   IntAttStatus  $status   the status of the attending
+	 * @param   bool          $planing  if true uses button text for interest
 	 *
 	 * @return string   the html button
 	 *
 	 * @since 2.0.1
 	 */
-	private static function getButton(IntAttStatusEnum $status, bool $planing = false): string
+	private static function getButton(IntAttStatus $status, bool $planing = false): string
 	{
 		$button = '<button type="button" class="sda_button_spacer btn ' . $status->getButtonClass()
 			. '" onclick="Joomla.submitbutton(\'' . $status->getAction() . '\')">'
@@ -88,7 +88,7 @@ class Icon
 
 	/**
 	 * @param   Event                             $event     The event information
-	 * @param   FittingTableItemsCollection|null  $fittings  The fittings
+	 * @param   FittingsCollection|null  $fittings  The fittings
 	 * @param   Registry|null                     $params    The item parameters
 	 * @param   array                             $attribs   The attributes for the link
 	 *
@@ -98,7 +98,7 @@ class Icon
 	 */
 	public static function register(
 		Event                            $event,
-		FittingTableItemsCollection|null $fittings,
+		FittingsCollection|null $fittings,
 		Registry|null                    $params = null,
 		array                            $attribs = [],
 	): string
@@ -140,14 +140,14 @@ class Icon
 		// Get the user's attending status for the event.'
 		$interest = AttendingModel::getAttendingToEvent($user->id, $event->id);
 
-		if ($interest->statusEnum != IntAttStatusEnum::NA)
+		if ($interest->statusEnum != IntAttStatus::NA)
 		{
 			$text .= '<input type="hidden" name="attendingId" value="' . $interest->id . '"/>';
 		}
 		else
 		{
 			$interest             = new Attending;
-			$interest->statusEnum = IntAttStatusEnum::NA;
+			$interest->statusEnum = IntAttStatus::NA;
 		}
 
 		// check if there is a deadline for registration
@@ -163,16 +163,16 @@ class Icon
 		}
 
 		// Iterate over the IntAttStatusEnum cases and generate buttons for each status depending on the event status.
-		foreach (IntAttStatusEnum::cases() as $status)
+		foreach (IntAttStatus::cases() as $status)
 		{
 			// If the status is NA, skip it. There is no button for NA.
-			if ($status == IntAttStatusEnum::NA)
+			if ($status == IntAttStatus::NA)
 			{
 				continue;
 			}
 
 			// If the status is negative and the current interest status is not negative, show the button.
-			if ($status == IntAttStatusEnum::NEGATIVE
+			if ($status == IntAttStatus::NEGATIVE
 				&& $status != $interest->statusEnum)
 			{
 				$text .= Icon::getButton($status);
@@ -182,7 +182,7 @@ class Icon
 			// Depending on the event status we show different buttons
 			switch ($event->eventStatusEnum)
 			{
-				case EventStatusEnum::PLANING:
+				case EventStatus::INTEREST:
 					// If the status is not the same as the current interest status and in Time, show the button.
 					if ($status != $interest->statusEnum
 						&& $canRegister)
@@ -191,7 +191,7 @@ class Icon
 					}
 					break;
 
-				case EventStatusEnum::OPEN:
+				case EventStatus::PLANNING:
 					// if deadline is reached there is no other possibility except cancel
 					if (!$canRegister)
 					{
@@ -217,9 +217,9 @@ class Icon
 		 * sda_use_fittings have to be true and event status has to be everything but planing.
 		 * If the has until now only shown interests, we show the fittings.
 		 */
-		if ($uf && isset($fittings) && $event->eventStatusEnum != EventStatusEnum::PLANING &&
-			($interest->statusEnum != IntAttStatusEnum::POSITIVE || ($interest->statusEnum
-					== IntAttStatusEnum::POSITIVE
+		if ($uf && isset($fittings) && $event->eventStatusEnum != EventStatus::INTEREST &&
+			($interest->statusEnum != IntAttStatus::POSITIVE || ($interest->statusEnum
+					== IntAttStatus::POSITIVE
 					&& $interest->is_interest)
 			)
 		)
@@ -259,16 +259,16 @@ class Icon
 	/**
 	 * Switches the status of an event and generates the corresponding action link
 	 *
-	 * @param   Event            $event    The event object containing event information including the ID
-	 * @param   EventStatusEnum  $action   The specific event status action to perform
-	 * @param   array            $attribs  Additional HTML attributes for the generated link
+	 * @param   Event        $event    The event object containing event information including the ID
+	 * @param   EventStatus  $action   The specific event status action to perform
+	 * @param   array        $attribs  Additional HTML attributes for the generated link
 	 *
 	 * @return  string  The rendered HTML link for switching the event status
 	 * @since   1.2.0
 	 *
 	 */
-	public static function switchEventStatus(Event           $event,
-	                                         EventStatusEnum $action, array $attribs = []
+	public static function switchEventStatus(Event       $event,
+	                                         EventStatus $action, array $attribs = []
 	)
 	{
 		$uri = Uri::getInstance();

@@ -20,7 +20,7 @@ use Joomla\Filesystem\Exception\FilesystemException;
 use Joomla\Filesystem\File;
 use Joomla\Registry\Registry;
 use Joomla\Utilities\ArrayHelper;
-use Sda\Component\Sdajem\Administrator\Library\Item\EventTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Table\EventTable;
 use Sda\Component\Sdajem\Site\Model\AttendingModel;
 use stdClass;
@@ -79,22 +79,22 @@ class EventModel extends AdminModel
 	 *
 	 * @param   int|null  $pk  The id of the primary key.
 	 *
-	 * @return  EventTableItem
+	 * @return  Event
 	 * @since 1.0.0
 	 */
-	public function getItem($pk = null): EventTableItem
+	public function getItem($pk = null): Event
 	{
-		return EventTableItem::createFromObject(parent::getItem($pk));
+		return Event::createFromObject(parent::getItem($pk));
 	}
 
 	/**
 	 * Method to get the data that should be injected in the form.
 	 *
-	 * @return  EventTableItem  The data for the form.
+	 * @return  Event  The data for the form.
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	protected function loadFormData(): EventTableItem
+	protected function loadFormData(): Event
 	{
 		$app = Factory::getApplication();
 
@@ -113,7 +113,7 @@ class EventModel extends AdminModel
 			$data = ArrayHelper::toObject($data, stdClass::class);
 		}
 
-		return EventTableItem::createFromObject($data);
+		return Event::createFromObject($data);
 	}
 
 
@@ -188,7 +188,7 @@ class EventModel extends AdminModel
 		if ($pk > 0)
 		{
 			// get the event item and old start year
-			$event     = $this->getItem();
+			$event     = $this->getItem($pk);
 			$startYear = date('Y', strtotime($event->startDateTime));
 
 			// if the start year has changed we handle the event as a new event
@@ -241,13 +241,13 @@ class EventModel extends AdminModel
 	/**
 	 * Generates an iCalendar (.ics) file for a given event and writes it to the filesystem.
 	 *
-	 * @param   EventTableItem  $event  The event object containing the data required to generate the iCalendar file.
+	 * @param   Event  $event  The event object containing the data required to generate the iCalendar file.
 	 *
 	 * @return void
 	 * @since 1.7.2
 	 *
 	 */
-	private function makeIcal(EventTableItem $event): void
+	private function makeIcal(Event $event): void
 	{
 		$kb_ical = fopen(JPATH_SITE . '/files/' . $event->alias . '.ics', 'w') or die('Datei kann nicht gespeichert werden!');
 
@@ -317,7 +317,7 @@ class EventModel extends AdminModel
 	/**
 	 * Sends an email notification about a newly saved event to a group of recipients.
 	 *
-	 * @param   EventTableItem  $event            The event object containing the relevant event data.
+	 * @param   Event  $event            The event object containing the relevant event data.
 	 * @param   Registry        $componentParams  Configuration parameters from the component,
 	 *                                            including the user group for email recipients.
 	 *
@@ -325,7 +325,7 @@ class EventModel extends AdminModel
 	 * @throws Exception
 	 * @since 1.7.3
 	 */
-	private function sendMail(EventTableItem $event, Registry $componentParams
+	private function sendMail(Event $event, Registry $componentParams
 	): void
 	{
 		$mailer = Factory::getContainer()->get(MailerFactoryInterface::class)

@@ -16,7 +16,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Registry\Registry;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Administrator\Library\Trait\EventTableTrait;
 use function defined;
 
@@ -150,12 +150,12 @@ class EventTable extends Table
 		// set the eventStatus to OPEN if not set and the access level to the administrated value
 		if (!isset($this->eventStatus))
 		{
-			$this->eventStatus = EventStatusEnum::OPEN->value;
+			$this->eventStatus = EventStatus::PLANNING->value;
 			$this->access      = $params->get('sda_public_planing');
 		}
 
 		// set the access level to the administrated value if the eventStatus is not CONFIRMED or the event is private
-		if (!$this->eventStatus == EventStatusEnum::CONFIRMED->value || $isPrivate)
+		if (!$this->eventStatus == EventStatus::CONFIRMED->value || $isPrivate)
 		{
 			$this->access = $params->get('sda_public_planing');
 		}

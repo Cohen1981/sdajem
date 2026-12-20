@@ -15,8 +15,8 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\View\Events\HtmlView;
 
 /** @var HtmlView $this */
@@ -171,11 +171,11 @@ echo Route::_('?option=com_sdajem'); ?>" method="post" name="adminForm" id="admi
                                 </td>
                                 <td>
                                     <?php
-                                    echo Text::_(EventStatusEnum::from($item->eventStatus)->getStatusLabel()); ?>
+                                    echo Text::_(EventStatus::from($item->eventStatus)->getStatusLabel()); ?>
                                 </td>
                                 <td class="d-none d-md-table-cell">
                                     <?php
-                                    echo $item->interests->countAttendingStatus(IntAttStatusEnum::POSITIVE); ?>
+                                    echo $item->interests->countAttendingStatus(IntAttStatus::POSITIVE); ?>
                                 </td>
                                 <td class="text-center">
                                     <?php

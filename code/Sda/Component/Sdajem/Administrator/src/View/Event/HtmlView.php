@@ -16,7 +16,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\EventTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use Sda\Component\Sdajem\Administrator\Model\EventModel;
 
@@ -39,10 +39,10 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 	/**
 	 * The active item
 	 *
-	 * @var  EventTableItem
+	 * @var  Event
 	 * @since 1.5.3
 	 */
-	protected EventTableItem $item;
+	protected Event $item;
 
 	/**
 	 * Display the view.
@@ -144,11 +144,11 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 
 	/**
 	 *
-	 * @return EventTableItem
+	 * @return Event
 	 *
 	 * @since 1.5.3
 	 */
-	public function getItem(): EventTableItem
+	public function getItem(): Event
 	{
 		return $this->item;
 	}

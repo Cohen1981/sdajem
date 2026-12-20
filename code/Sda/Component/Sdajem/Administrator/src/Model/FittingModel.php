@@ -12,7 +12,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Sda\Component\Sdajem\Administrator\Library\Interface\ItemInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\FittingTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
 use Sda\Component\Sdajem\Administrator\Table\FittingTable;
 use function defined;
 
@@ -86,20 +86,20 @@ class FittingModel extends AdminModel
 
 		$this->preprocessData($this->typeAlias, $data);
 
-		return FittingTableItem::createFromObject($data);
+		return Fitting::createFromObject($data);
 	}
 
 	/**
 	 * @param   int|null  $pk  The primary key of the item to retrieve.
-	 *                         Retrieves an item as a FittingTableItem instance.
+	 *                         Retrieves an item as a Fitting instance.
 	 *
-	 * @return FittingTableItem The item retrieved and returned as a FittingTableItem instance.
+	 * @return Fitting The item retrieved and returned as a Fitting instance.
 	 * @since 1.5.3
 	 *
 	 */
-	public function getItem($pk = null): FittingTableItem
+	public function getItem($pk = null): Fitting
 	{
-		return FittingTableItem::createFromObject(parent::getItem($pk));
+		return Fitting::createFromObject(parent::getItem($pk));
 	}
 
 	/**

@@ -15,7 +15,7 @@ use Joomla\CMS\Language\Text;
  *
  * Event Attending Status
  */
-enum IntAttStatusEnum: int
+enum IntAttStatus: int
 {
 	case NA = 0;
 	case POSITIVE = 1;

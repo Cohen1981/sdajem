@@ -18,7 +18,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlFormViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Interface\ItemInterface;
-use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use Sda\Component\Sdajem\Site\Model\AttendingformModel;
 use function defined;
@@ -42,10 +42,10 @@ class HtmlView extends BaseHtmlView implements HtmlFormViewInterface
 	 */
 	protected $form;
 	/**
-	 * @var    AttendingTableItem
+	 * @var    Attending
 	 * @since  __DEPLOY_VERSION__
 	 */
-	protected AttendingTableItem $item;
+	protected Attending $item;
 	/**
 	 * @var    string
 	 * @since  __DEPLOY_VERSION__

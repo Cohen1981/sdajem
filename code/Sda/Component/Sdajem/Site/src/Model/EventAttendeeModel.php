@@ -12,8 +12,8 @@ namespace Sda\Component\Sdajem\Site\Model;
 
 defined('_JEXEC') or die();
 
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 
 /**
@@ -42,10 +42,10 @@ class EventAttendeeModel extends UserModel
 	protected ?int $users_user_id;
 
 	/**
-	 * @var IntAttStatusEnum|null
+	 * @var IntAttStatus|null
 	 * @since 1.5.3
 	 */
-	public ?IntAttStatusEnum $status;
+	public ?IntAttStatus $status;
 
 	/**
 	 * @var int
@@ -82,7 +82,7 @@ class EventAttendeeModel extends UserModel
 			$eventStatus       = (new EventModel())->getItem(
 				$data->event_id
 			)->eventStatusEnum;
-			$this->is_interest = ($eventStatus == EventStatusEnum::PLANING) ? 1
+			$this->is_interest = ($eventStatus == EventStatus::INTEREST) ? 1
 				: 0;
 		}
 		else

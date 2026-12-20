@@ -17,8 +17,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\Component\Content\Administrator\Helper\ContentHelper;
 use Joomla\Registry\Registry;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\Model\AttendingModel;
 use Sda\Component\Sdajem\Site\View\Events\HtmlView;
@@ -221,7 +221,7 @@ else
                                             <ul class="dropdown-menu">
 
                                                 <?php
-                                                foreach (EventStatusEnum::cases() as $status) :
+                                                foreach (EventStatus::cases() as $status) :
                                                     ?>
                                                     <?php
                                                     if ($status != $event->eventStatusEnum) :
@@ -329,14 +329,14 @@ else
                                 {
                                     echo '<div class="col-1"><span class="fa fa-users" aria-hidden="true"></span>&nbsp;</div>';
                                     echo '<div class="col-11">';
-                                    if ($event->eventStatusEnum <> EventStatusEnum::PLANING)
+                                    if ($event->eventStatusEnum <> EventStatus::INTEREST)
                                     {
                                         echo $event->interests->countFeedback() . ' ' . Text::_(
                                                         'COM_SDAJEM_FEEDBACK_COUNT'
                                                 ) . '<br>';
-                                        echo $event->interests->countAttendingStatus(IntAttStatusEnum::POSITIVE) . ' ' . Text::_(
+                                        echo $event->interests->countAttendingStatus(IntAttStatus::POSITIVE) . ' ' . Text::_(
                                                         'COM_SDAJEM_ATTENDEE_COUNT'
-                                                ) . ' / ' . $event->interests->countAttendingStatus(IntAttStatusEnum::GUEST) . ' ' . Text::_(
+                                                ) . ' / ' . $event->interests->countAttendingStatus(IntAttStatus::GUEST) . ' ' . Text::_(
                                                         'COM_SDAJEM_GUEST_COUNT'
                                                 );
                                     }
@@ -350,9 +350,9 @@ else
                                                 ($canDo->get('core.edit.own') && $event->created_by == $currentUser->id)
                                         )
                                         {
-                                            echo $event->interests->countAttendingStatus(IntAttStatusEnum::POSITIVE, true) . ' ' . Text::_(
+                                            echo $event->interests->countAttendingStatus(IntAttStatus::POSITIVE, true) . ' ' . Text::_(
                                                             'COM_SDAJEM_INTEREST_COUNT'
-                                                    ) . ' / ' . $event->interests->countAttendingStatus(IntAttStatusEnum::GUEST, true) . ' ' . Text::_(
+                                                    ) . ' / ' . $event->interests->countAttendingStatus(IntAttStatus::GUEST, true) . ' ' . Text::_(
                                                             'COM_SDAJEM_GUEST_COUNT'
                                                     );
                                         }
@@ -375,7 +375,7 @@ else
                                         ?>
                                         <div>
                                             <?php
-                                            if ($event->eventStatusEnum == EventStatusEnum::PLANING->value) :
+                                            if ($event->eventStatusEnum == EventStatus::INTEREST->value) :
                                                 ?>
 
                                                 <?php

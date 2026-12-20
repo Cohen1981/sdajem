@@ -14,7 +14,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\Registry\Registry;
-use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Site\Helper\SdaUserHelper;
 use Sda\Component\Sdajem\Site\View\Event\HtmlView;
 
@@ -93,7 +93,7 @@ else
                             </button>
                             <ul class="dropdown-menu">
 
-                                <?php foreach (EventStatusEnum::cases() as $status) : ?>
+                                <?php foreach (EventStatus::cases() as $status) : ?>
                                     <?php if ($status != $event->eventStatus) : ?>
                                         <li><?php echo HTMLHelper::_('sdajemIcon.switchEventStatus', $event, $status); ?></li>
                                     <?php endif; ?>

@@ -11,7 +11,7 @@ namespace Sda\Component\Sdajem\Site\Model;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Table\Table;
-use Sda\Component\Sdajem\Administrator\Library\Item\FittingTableItem;
+use Sda\Component\Sdajem\Administrator\Library\Item\Fitting;
 use Sda\Component\Sdajem\Administrator\Model\FittingModel;
 use function defined;
 
@@ -53,7 +53,7 @@ class FittingformModel extends FittingModel
 	 * @since   __DEPLOY_VERSION__
 	 *
 	 */
-	public function getItem($pk = null): FittingTableItem
+	public function getItem($pk = null): Fitting
 	{
 		$pk = (int) (!empty($pk)) ? $pk : $this->getState('fitting.id');
 

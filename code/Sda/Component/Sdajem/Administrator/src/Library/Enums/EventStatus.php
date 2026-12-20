@@ -14,13 +14,13 @@ use Joomla\CMS\Language\Text;
 /**
  * @since 1.0.0
  */
-enum EventStatusEnum: int
+enum EventStatus: int
 {
-	case OPEN = 0;
+	case PLANNING = 0;
 	case APPLIED = 1;
 	case CONFIRMED = 2;
 	case CANCELED = 3;
-	case PLANING = 4;
+	case INTEREST = 4;
 
 	/**
 	 *
@@ -34,11 +34,11 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN => 'COM_SDAJEM_EVENT_STATUS_OPEN',
+			self::PLANNING => 'COM_SDAJEM_EVENT_STATUS_OPEN',
 			self::APPLIED => 'COM_SDAJEM_EVENT_STATUS_APPLIED',
 			self::CONFIRMED => 'COM_SDAJEM_EVENT_STATUS_CONFIRMED',
 			self::CANCELED => 'COM_SDAJEM_EVENT_STATUS_CANCELED',
-			self::PLANING => 'COM_SDAJEM_EVENT_STATUS_PLANING'
+			self::INTEREST => 'COM_SDAJEM_EVENT_STATUS_PLANING'
 		};
 	}
 
@@ -54,11 +54,11 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN => 'event.open',
+			self::PLANNING => 'event.open',
 			self::APPLIED => 'event.applied',
 			self::CONFIRMED => 'event.confirmed',
 			self::CANCELED => 'event.canceled',
-			self::PLANING => 'event.planing'
+			self::INTEREST => 'event.planing'
 		};
 	}
 
@@ -74,7 +74,7 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN, self::PLANING => 'fas fa-question',
+			self::PLANNING, self::INTEREST => 'fas fa-question',
 			self::APPLIED => 'fas fa-clipboard',
 			self::CONFIRMED => 'fas fa-thumbs-up',
 			self::CANCELED => 'fas fa-thumbs-down'
@@ -91,11 +91,11 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN => '<span class="badge color-neutral eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_OPEN') . '</span>',
+			self::PLANNING => '<span class="badge color-neutral eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_OPEN') . '</span>',
 			self::APPLIED => '<span class="badge color-warning eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_APPLIED') . '</span>',
 			self::CONFIRMED => '<span class="badge color-ok eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_CONFIRMED') . '</span>',
 			self::CANCELED => '<span class="badge color-nok eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_CANCELED') . '</span>',
-			self::PLANING => '<span class="badge color-neutral eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_PLANING') . '</span>'
+			self::INTEREST => '<span class="badge color-neutral eventbatch">' . Text::_('COM_SDAJEM_EVENT_STATUS_PLANING') . '</span>'
 		};
 	}
 
@@ -109,7 +109,7 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN, self::PLANING => 'color-neutral',
+			self::PLANNING, self::INTEREST => 'color-neutral',
 			self::APPLIED => 'color-warning',
 			self::CONFIRMED => 'color-ok',
 			self::CANCELED => 'color-nok'
@@ -126,7 +126,7 @@ enum EventStatusEnum: int
 	{
 		return match ($this)
 		{
-			self::OPEN, self::PLANING => '#c7cfd2',
+			self::PLANNING, self::INTEREST => '#c7cfd2',
 			self::APPLIED => '#F9eb53',
 			self::CONFIRMED => '#4db942',
 			self::CANCELED => '#Bd181b'

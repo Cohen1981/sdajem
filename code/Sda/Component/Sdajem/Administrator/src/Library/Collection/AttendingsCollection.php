@@ -6,7 +6,7 @@
 
 namespace Sda\Component\Sdajem\Administrator\Library\Collection;
 
-use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatusEnum;
+use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
 use Sda\Component\Sdajem\Administrator\Library\Interface\CollectionInterface;
 use Sda\Component\Sdajem\Administrator\Library\Item\Attending;
 use Sda\Component\Sdajem\Administrator\Library\Trait\ItemsTrait;
@@ -39,14 +39,14 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 	}
 
 	/**
-	 * @param   IntAttStatusEnum  $status      the status of the attending to count
-	 * @param   bool              $isInterest  if the attending is interest (true if interest, false if attending)
+	 * @param   IntAttStatus  $status      the status of the attending to count
+	 * @param   bool          $isInterest  if the attending is interest (true if interest, false if attending)
 	 *
 	 * @return int  the count of attendings
 	 *
 	 * @since version 2.1.0
 	 */
-	public function countAttendingStatus(IntAttStatusEnum $status, bool $isInterest = false)
+	public function countAttendingStatus(IntAttStatus $status, bool $isInterest = false)
 	{
 		$count = 0;
 
@@ -80,7 +80,7 @@ class AttendingsCollection extends \ArrayObject implements CollectionInterface
 		{
 			if ((bool) $item->is_interest == $isInterest
 				&& isset($item->users_user_id)
-				&& $item->status !== IntAttStatusEnum::NA)
+				&& $item->status !== IntAttStatus::NA)
 			{
 				$count++;
 			}
