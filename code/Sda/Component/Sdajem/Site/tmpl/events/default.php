@@ -35,7 +35,7 @@ $wa->useScript('table.columns');
 $wa->useScript('form.validate');
 $wa->getRegistry()->addExtensionRegistryFile('com_sdajem');
 $wa->registerAndUseStyle('sdajem', 'com_sdajem/sdajem.css');
-$canChange = true;
+
 $canDo     = ContentHelper::getActions('com_sdajem');
 $listOrder = $this->escape($state->get('list.ordering'));
 $listDirn  = $this->escape($state->get('list.direction'));

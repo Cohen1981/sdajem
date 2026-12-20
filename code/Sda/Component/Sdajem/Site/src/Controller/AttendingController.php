@@ -23,7 +23,6 @@ use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Sda\Component\Sdajem\Administrator\Library\Enums\EventStatus;
 use Sda\Component\Sdajem\Administrator\Library\Enums\IntAttStatus;
-use Sda\Component\Sdajem\Administrator\Library\Item\AttendingTableItem;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Model\AttendingsModel;
 use Sda\Component\Sdajem\Site\Model\AttendingModel;
@@ -136,24 +135,16 @@ class AttendingController extends FormController
 		IntAttStatus $attStatus = IntAttStatus::NA
 	): void
 	{
-		$pks = $this->getPks();
-
-		// if called from event page, we get the event_id from input
-		if ($this->input->get('event_id'))
+		if ($eventId !== null)
 		{
-			$pks[0] = $this->input->get('event_id');
-			$fittings = $this->input->get('fittings', [], 'array');
+			$pks = [$eventId];
 		}
-		// if called from another function we assume $eventId is set
-		elseif ($eventId !== null)
-		{
-			$pks[0] = $eventId;
-		}
-		// if called from list page, we get the event_id from the input
 		else
 		{
-			$pks = $this->input->get('cid');
+			$pks = $this->getPks();
 		}
+
+		$fittings = $this->input->get('fittings', [], 'array');
 
 		$this->app->setUserState('com_sdajem.callContext', $this->input->get('callContext', ''));
 

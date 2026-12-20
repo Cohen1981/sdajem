@@ -44,6 +44,23 @@ enum EventStatus: int
 
 	/**
 	 *
+	 * @return bool
+	 *
+	 * @since 2.4.0
+	 *
+	 * Can register for event status
+	 */
+	public function getCanRegister(): bool
+	{
+		return match ($this)
+		{
+			self::PLANNING, self::INTEREST => true,
+			default => false
+		};
+	}
+
+	/**
+	 *
 	 * @return string
 	 *
 	 * @since 1.0.0

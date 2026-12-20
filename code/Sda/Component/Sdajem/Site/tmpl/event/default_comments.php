@@ -25,7 +25,7 @@ $wa->useScript('form.validate');
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'event');
 $user    = $this->getIdentity();
-$tparams = $this->getParams();
+$params = $this->getParams();
 
 $event = $this->getItem();
 
@@ -44,13 +44,13 @@ $event = $this->getItem();
 
             <div class="row justify-content-between sda_comment_row">
 
-                <?php if ($tparams->get('sda_avatar_field_name') && $tparams->get('sda_use_avatar')): ?>
+                <?php if ($params->get('sda_avatar_field_name') && $params->get('sda_use_avatar')): ?>
                     <div class="col-auto d-none d-sm-block align-items-start" style="width: 100px;">
 
                         <?php
-                        if (!is_null($comment->commentUser->userData[$tparams->get('sda_avatar_field_name')]))
+                        if (!is_null($comment->commentUser->userData[$params->get('sda_avatar_field_name')]))
                         {
-                            echo $comment->commentUser->userData[$tparams->get('sda_avatar_field_name')]->value;
+                            echo $comment->commentUser->userData[$params->get('sda_avatar_field_name')]->value;
                         }
                         ?>
 

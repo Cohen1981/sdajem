@@ -21,8 +21,8 @@ use Sda\Component\Sdajem\Site\View\Event\HtmlView;
 /** @var HtmlView $this */
 
 $wa = $this->getDocument()->getWebAssetManager();
-
 $wa->getRegistry()->addExtensionRegistryFile('com_sdajem');
+
 $wa->useStyle('com_sdajem.sdajem');
 $wa->useScript('com_sdajem.checkbox');
 $wa->useScript('com_sdajem.jumpToAnchor');
@@ -50,8 +50,6 @@ $params = $this->getParams();
 $organizer = (($this->getOrganizer()) ?? null);
 
 $host = (($this->getHost()) ?? null);
-
-$uAdressString = null;
 
 if ($user->guest)
 {
@@ -139,6 +137,7 @@ else
         </div>
     </div>
 
+    <!-- Basic event infos -->
     <div class="sda_row clearfix">
         <?php if ($event->image) : ?>
             <div class="sdajem_teaser_image">
@@ -185,6 +184,7 @@ else
         <?php endif; ?>
         <!-- Location end -->
 
+        <!-- Host -->
         <?php if (isset($event->hostId) && $params->get('sda_use_host')) : ?>
             <?php
             $status    = ($this->activeAccordion === 'event.host') ? 'show' : '';
@@ -204,6 +204,7 @@ else
             </div>
         <?php endif; ?>
 
+        <!-- Attendings -->
         <?php if ($params->get('sda_use_attending') && !$user->guest): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.attending') ? 'show' : '';
@@ -233,6 +234,7 @@ else
             </div>
         <?php endif; ?>
 
+        <!-- Planing area -->
         <?php if ($this->showPlaner()): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.planing') ? 'show' : '';
@@ -266,6 +268,7 @@ else
 
         <?php endif; ?>
 
+        <!-- Comments -->
         <?php if ($params->get('sda_events_use_comments') && !$user->guest): ?>
             <?php
             $status    = ($this->activeAccordion === 'event.comment') ? 'show' : '';

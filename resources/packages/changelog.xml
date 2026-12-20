@@ -55,7 +55,7 @@
         <type>component</type>
         <version>2.3.1</version>
         <fix>
-            <item></item>
+            <item>Deleting of obsolete files on component update</item>
         </fix>
     </changelog>
     <changelog>
@@ -65,6 +65,7 @@
         <change>
             <item>Change status PLANING to INTEREST and OPEN to PLANNING</item>
             <item>Reworked ItemClasses for streamlining the development</item>
+            <item>Reworked the event registration checks</item>
         </change>
     </changelog>
 </changelogs>

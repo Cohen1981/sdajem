@@ -472,7 +472,7 @@ class Event extends ItemClass
 			$item->comments = $commentsModel->getCommentsToEvent($item->id);
 		}
 
-		if ($params->get('sda_use_attending'))
+		if ($params->get('sda_use_attending') && isset($item->id))
 		{
 			$attendingsModel = new AttendingsModel();
 			$item->interests = $attendingsModel->getAttendingsToEvent($item->id);

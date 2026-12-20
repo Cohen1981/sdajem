@@ -97,10 +97,10 @@ class Icon
 	 * @since 1.0.0
 	 */
 	public static function register(
-		Event                            $event,
-		FittingsCollection|null $fittings,
-		Registry|null                    $params = null,
-		array                            $attribs = [],
+		Event                           $event,
+		FittingsCollection|null         $fittings,
+		Registry|null                   $params = null,
+		array                           $attribs = [],
 	): string
 	{
 		$user = Factory::getApplication()->getIdentity();
@@ -150,16 +150,15 @@ class Icon
 			$interest->statusEnum = IntAttStatus::NA;
 		}
 
+		$canRegister = $event->eventStatusEnum->getCanRegister();
+
 		// check if there is a deadline for registration
-		if (isset($event->registerUntil))
+		if ($canRegister
+			&& isset($event->registerUntil))
 		{
 			$registerUntil = date('Y-m-d', strtotime($event->registerUntil));
 			$now           = date('Y-m-d');
 			$canRegister   = $registerUntil >= $now;
-		}
-		else
-		{
-			$canRegister = true;
 		}
 
 		// Iterate over the IntAttStatusEnum cases and generate buttons for each status depending on the event status.
@@ -210,41 +209,47 @@ class Icon
 		$params = ComponentHelper::getParams('com_sdajem');
 		$params = $params->merge($event->getEventParams());
 
-		$uf     = (bool) $params->get('use_fittings');
-		$uf     = ($uf) ? $uf : (bool) $params->get('sda_events_use_planer');
+		// set up a few variables for easier testing
+		$useFittings        = (bool) $params->get('use_fittings');
+		$usePlaner          = (bool) $params->get('sda_events_use_planer');
+		$showFittings       = ($useFittings || $usePlaner);
+		$allowedEventStatus = ($event->eventStatusEnum != EventStatus::CONFIRMED && $event->eventStatusEnum != EventStatus::INTEREST);
+		$allowedIntStatus   = ($interest->statusEnum != IntAttStatus::POSITIVE ||  $interest->is_interest);
 
-		/*
-		 * sda_use_fittings have to be true and event status has to be everything but planing.
-		 * If the has until now only shown interests, we show the fittings.
-		 */
-		if ($uf && isset($fittings) && $event->eventStatusEnum != EventStatus::INTEREST &&
-			($interest->statusEnum != IntAttStatus::POSITIVE || ($interest->statusEnum
-					== IntAttStatus::POSITIVE
-					&& $interest->is_interest)
-			)
+		if ($showFittings
+			&& isset($fittings)
+			&& $allowedEventStatus
+			&& $allowedIntStatus
+			&& $canRegister
 		)
 		{
 			$text .= '<div class="sda_row"> <div class="sda_attendee_container">';
 
 			foreach ($fittings as $i => $fitting)
 			{
-				$text .= '<div class="card">';
-				$text .= HTMLHelper::image($fitting->image, '');
-				$text .= '<div class="card-body">';
-				$text .= '<h5 class="card-title">' . $fitting->title . '</h5>';
-				$text .= '<p class="card-text">' . $fitting->description . '</p>';
-				$text .= '<input type="checkbox" name="fittings[]" value="' . $fitting->id . '"';
-
-				if ($fitting->standard == 1)
+				if (
+					($useFittings && !$fitting->needSpace)
+					|| ($usePlaner && $fitting->needSpace)
+				)
 				{
-					$text .= ' checked="true"/>';
-				}
-				else
-				{
-					$text .= '/>';
-				}
+					$text .= '<div class="card">';
+					$text .= HTMLHelper::image($fitting->image, '');
+					$text .= '<div class="card-body">';
+					$text .= '<h5 class="card-title">' . $fitting->title . '</h5>';
+					$text .= '<p class="card-text">' . $fitting->description . '</p>';
+					$text .= '<input type="checkbox" name="fittings[]" value="' . $fitting->id . '"';
 
-				$text .= '</div></div>';
+					if ($fitting->standard == 1)
+					{
+						$text .= ' checked="true"/>';
+					}
+					else
+					{
+						$text .= '/>';
+					}
+
+					$text .= '</div></div>';
+				}
 			}
 
 			$text .= '</div></div>';

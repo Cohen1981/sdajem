@@ -20,7 +20,7 @@ defined('_JEXEC') or die();
 
 $canDo   = ContentHelper::getActions('com_sdajem', 'location');
 $user    = $this->getIdentity();
-$tparams = $this->getParams();
+$params = $this->getParams();
 
 $location = (($this->getLocation()) ?? null);
 
