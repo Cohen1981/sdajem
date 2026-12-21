@@ -72,4 +72,13 @@
             <item>Support ISO and European date values when calculating event end dates, and synchronize the visible field with Joomla's calendar picker</item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.4.0.1</version>
+        <fix>
+            <item>Small css fixes</item>
+            <item>Solved translation issues in component configuration</item>
+        </fix>
+    </changelog>
 </changelogs>

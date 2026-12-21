@@ -297,6 +297,11 @@ return new class () implements ServiceProviderInterface {
 						'/administrator/components/com_sdajem/src/Controller/FittingtypeController.php',
 						'/administrator/components/com_sdajem/src/Controller/FittingtypesController.php',
 						'/administrator/components/com_sdajem/forms/filter_fittingtypes.xml',
+						// From 2.4.0 to 2.4.1
+						'administrator/language/de-DE/com_sdajem.ini',
+						'administrator/language/de-DE/com_sdajem.sys.ini',
+						'administrator/language/en-GB/com_sdajem.ini',
+						'administrator/language/en-GB/com_sdajem.ini',
 					];
 
 					$folders = [
