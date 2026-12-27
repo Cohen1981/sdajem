@@ -1,0 +1,84 @@
+.sda-calendar-grid
+  display: grid
+  grid-template-columns: repeat(7, 1fr)
+  gap: 1px
+  background-color: var(--bs-border-color, #dee2e6)
+  border: 1px solid var(--bs-border-color, #dee2e6)
+
+.sda-calendar-header
+  background-color: var(--bs-light, #f8f9fa)
+  padding: 0.5rem
+  text-align: center
+  font-weight: 600
+
+.sda-calendar-day
+  background-color: #fff
+  min-height: 95px
+  padding: 0.35rem
+  display: flex
+  flex-direction: column
+  gap: 3px
+  min-width: 0 /* Verhindert, dass langer Text die Grid-Spalte aufbläht */
+
+  a
+    text-decoration: none !important
+
+.sda-calendar-day.empty
+  background-color: var(--bs-light, #f8f9fa)
+
+.sda-calendar-day.today
+  background-color: var(--bs-warning-bg-subtle, #fff3cd)
+
+.sda-event-bar
+  position: relative
+  font-size: 0.75rem
+  padding: 2px 6px
+  color: #fff
+  cursor: pointer
+
+.sda-event-start
+  border-top-left-radius: 4px
+  border-bottom-left-radius: 4px
+  margin-left: 2px
+
+.sda-event-end
+  border-top-right-radius: 4px
+  border-bottom-right-radius: 4px
+  margin-right: 2px
+
+.sda-event-title
+  position: absolute
+  left: 6px
+  top: 50%
+  transform: translateY(-50%)
+  z-index: 5 /* Liegt über den Balken der Folgetage */
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+  pointer-events: none /* Klicks & Hover-Popovers gehen sauber durch */
+  /* Berechnet die Breite exakt über alle verbundenen Tageszellen inkl. Padding & 1px Grid-Gap */
+  width: calc(var(--span-days, 1) * 100% + (var(--span-days, 1) - 1) * (0.7rem + 1px) - 12px)
+
+.sda-event-cont-left
+  margin-left: -0.35rem
+  padding-left: 0.5rem
+
+.sda-event-cont-right
+  margin-right: -0.35rem
+  padding-right: 0.5rem
+
+.color-ok
+  background-color: #4f914f
+  color: #ffffff
+
+.color-nok
+  background-color: #A62C40
+  color: #ffffff
+
+.color-neutral
+  background-color: #d2d2d2
+  color: #000000
+
+.color-warning
+  background-color: #fcc019
+  color: #000000

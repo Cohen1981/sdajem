@@ -16,6 +16,11 @@
       "uri": "com_sdajem/sdajem.css"
     },
     {
+      "name": "com_sdajem.sda_calendar",
+      "type": "style",
+      "uri": "com_sdajem/sda_calendar.css"
+    },
+    {
       "name": "com_sdajem.svgcss",
       "type": "style",
       "uri": "com_sdajem/subjx.css"

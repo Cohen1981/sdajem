@@ -84,6 +84,10 @@ class DisplayController extends BaseController
 				$view = $this->getView('events', $viewType);
 				$view->setModel($this->getModel('events', 'administrator'), true);
 				break;
+			case 'calendar':
+				$view = $this->getView('calendar', $viewType);
+				$view->setModel($this->getModel('events', 'administrator'), true);
+				break;
 			case 'comments':
 				$view = $this->getView('comments', $viewType);
 				$view->setModel($this->getModel('comments', 'administrator'), true);

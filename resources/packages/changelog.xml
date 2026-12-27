@@ -81,4 +81,15 @@
             <item>Solved translation issues in component configuration</item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.4.1.0</version>
+        <fix>
+            <item>configuration option for user group and host category name was overwritten on update</item>
+        </fix>
+        <addition>
+            <item>Added calendar view for events. Showing the months with an event</item>
+        </addition>
+    </changelog>
 </changelogs>

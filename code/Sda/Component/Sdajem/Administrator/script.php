@@ -226,7 +226,9 @@ return new class () implements ServiceProviderInterface {
 					$newParams->sda_public_planing = $currentParams->sda_public_planing ?? 2;
 					$newParams->sda_use_attending = $currentParams->sda_use_attending ?? 1;
 					$newParams->sda_use_organizer = $currentParams->sda_use_organizer ?? 0;
+					$newParams->sda_user_group_name = $currentParams->sda_user_group_name ?? '';
 					$newParams->sda_use_host = $currentParams->sda_use_host ?? 0;
+					$newParams->sda_host_category_name = $currentParams->sda_host_category_name ?? '';
 					$newParams->sda_use_location = $currentParams->sda_use_location ?? 1;
 					$newParams->sda_show_old_events = $currentParams->sda_show_old_events ?? 0;
 					$newParams->sda_events_use_comments = $currentParams->sda_events_use_comments ?? 0;

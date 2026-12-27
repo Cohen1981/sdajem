@@ -2,6 +2,8 @@
   --survivants-color-primary: hsl(210deg, 9%, 31%);
   --survivants-color-link: #A62C40;
   --survivants-color-menu: #f5f5f5;
+  --primary-rgb: 72, 79, 86;
+  --warning-rgb: 252, 192, 25;
 }
 
 a {

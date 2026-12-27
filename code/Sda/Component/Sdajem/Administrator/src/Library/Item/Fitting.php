@@ -130,7 +130,9 @@ class Fitting extends ItemClass
 	{
 		$item = parent::createFromArray($data);
 
-		$item->user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($item->user_id);
+		if (isset($item->user_id)) {
+			$item->user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($item->user_id);
+		}
 
 		return $item;
 	}
