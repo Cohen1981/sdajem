@@ -246,7 +246,7 @@ unset($months);
 
                                 if (isset($event->registerUntil))
                                 {
-                                    $popoverBody .= '<br><small>' . Text::_('COM_SDAJEM_FIELD_ATTENDINGS_UNTIL') . ': ' . htmlspecialchars($event->registerUntil->format('d.m.Y'), ENT_QUOTES, 'UTF-8') . '</small>';
+                                    $popoverBody .= '<br><small>' . Text::_('COM_SDAJEM_FIELD_ATTENDINGS_UNTIL') . ': ' . HTMLHelper::date($event->registerUntil, 'd.m.Y') . '</small>';
                                 }
 
                                 if (isset($event->location))
