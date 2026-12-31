@@ -34,11 +34,11 @@
 }
 .sdajem_content_container .sda_attendee_container .card .card-tooltip {
   visibility: hidden;
-  width: 130px;
+  min-width: 200px;
   background-color: black;
   color: #ffffff;
   text-align: center;
-  padding: 5px 0;
+  padding: 5px;
   border-radius: 6px;
   position: absolute;
   z-index: 1;

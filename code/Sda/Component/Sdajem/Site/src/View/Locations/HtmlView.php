@@ -20,6 +20,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Collection\LocationsCollection;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlListViewInterface;
+use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
 use SimpleXMLElement;
 
 /**
@@ -27,6 +28,8 @@ use SimpleXMLElement;
  */
 class HtmlView extends BaseHtmlView implements HtmlListViewInterface
 {
+	use HtmlViewTrait;
+
 	/**
 	 * A collection of locations
 	 *

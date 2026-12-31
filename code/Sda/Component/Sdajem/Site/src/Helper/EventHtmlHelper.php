@@ -75,7 +75,7 @@ abstract class EventHtmlHelper
 				$cardStart = '<div class="card">';
 				$cardStart .= '<div class="card-body">';
 				$cardStart .= '<p class="card-title"><b>' . SdaUserHelper::getDisplayName($attendee->attendee) . '</b></p>';
-				$cardStart .= '<div class="card-text">';
+				$cardStart .= '<div>';
 
 				$text = '';
 
@@ -84,7 +84,7 @@ abstract class EventHtmlHelper
 
 					if (!(bool) $fittingItem->needSpace)
 					{
-						$text .= '<p>' . $fittingItem->title;
+						$text .= '<p class="card-text">' . $fittingItem->title;
 
 						if ($fittingItem->description != '')
 						{

@@ -54,6 +54,17 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
+        <field
+                name="sda_public_planing"
+                type="sql"
+                label="COM_SDAJEM_VIEWLEVEL_NAME"
+                sql_select="vl.*"
+                sql_from="#__viewlevels AS vl"
+                key_field="id"
+                value_field="title"
+                description="COM_SDAJEM_VIEWLEVEL_DESC"
+                default="2"
+        />
     </fieldset>
 
     <fieldset
@@ -248,23 +259,6 @@
                 default=""
                 description="COM_SDAJEM_FIELD_CANCEL_MAIL_TEXT_DESC"
                 showon="send_mail_attending_cancel:1"
-        />
-    </fieldset>
-    <fieldset
-            name="view_permissions"
-            label="COM_SDAJEM_FIELDS_VIEWS_CONFIG"
-            description="COM_SDAJEM_FIELDS_VIEWS_CONFIG_DESC"
-    >
-        <field
-                name="sda_public_planing"
-                type="sql"
-                label="COM_SDAJEM_VIEWLEVEL_NAME"
-                sql_select="vl.*"
-                sql_from="#__viewlevels AS vl"
-                key_field="id"
-                value_field="title"
-                description="COM_SDAJEM_VIEWLEVEL_DESC"
-                default="2"
         />
     </fieldset>
     <fieldset

@@ -108,5 +108,9 @@
             <item>Added configuration option for date offset</item>
             <item>Small layout changes on the calendar view</item>
         </change>
+        <fix>
+            <item>Fixed css issues in event view. Fitting tooltip now only for the actual fitting item the pointer is hovering</item>
+            <item>Locations view was missing user awareness</item>
+        </fix>
     </changelog>
 </changelogs>
