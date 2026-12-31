@@ -106,6 +106,7 @@
         <version>2.4.2</version>
         <change>
             <item>Added configuration option for date offset</item>
+            <item>Small layout changes on the calendar view</item>
         </change>
     </changelog>
 </changelogs>

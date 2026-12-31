@@ -155,7 +155,7 @@ unset($months);
         }
         ?>
 
-        <div class="container mt-5">
+        <div class="sda-calendar-container">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white text-center">
                     <h4 class="mb-0"><?= HTMLHelper::_('date', "$year-$month-01", 'F') . ' ' . $year ?></h4>
