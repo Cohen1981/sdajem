@@ -93,6 +93,7 @@ $onclick  = $this->escape($function);
                 endforeach; ?>
                 </tbody>
             </table>
+            <?php echo $this->pagination->getListFooter(); ?>
         <?php
         endif; ?>
         <input type="hidden" name="task" value="">

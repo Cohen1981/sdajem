@@ -114,4 +114,12 @@
             <item>Backend even form now has the same behavior as the frontend</item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.4.2.1</version>
+        <fix>
+            <item>missing pagination in locations modal</item>
+        </fix>
+    </changelog>
 </changelogs>

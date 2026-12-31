@@ -71,6 +71,7 @@ $onclick  = $this->escape($function);
                 <?php endforeach; ?>
                 </tbody>
             </table>
+            <?php echo $this->pagination->getListFooter(); ?>
         <?php endif; ?>
         <input type="hidden" name="task" value="">
         <input type="hidden" name="forcedLanguage" value="<?php echo $app->input->get('forcedLanguage', '', 'CMD'); ?>">
