@@ -15,6 +15,7 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\Registry\Registry;
 use Sda\Component\Sdajem\Administrator\Library\Interface\HtmlViewInterface;
 use Sda\Component\Sdajem\Administrator\Library\Item\Event;
 use Sda\Component\Sdajem\Administrator\Library\Trait\HtmlViewTrait;
@@ -61,6 +62,22 @@ class HtmlView extends BaseHtmlView implements HtmlViewInterface
 		$this->item = $model->getItem();
 
 		$this->addToolbar();
+
+		$this->state = $model->getState();
+
+		$itemParams           = new Registry($this->item->params);
+		$params               = $this->params = $this->state->get('params');
+
+		$this->state->set('params', $params->merge($itemParams));
+
+		$this->dateOffset = (int) $this->state->get('params')->get('dateOffset', 0);
+
+		$usePlaner = $this->state->get('params')->get('sda_events_use_planer');
+		$useFitting = $this->state->get('params')->get('use_fittings');
+
+		$this->form->setFieldAttribute('sda_events_use_planer', 'default', $usePlaner, 'params');
+		$this->form->setFieldAttribute('use_fittings', 'default', $useFitting, 'params');
+
 		parent::display($tpl);
 	}
 

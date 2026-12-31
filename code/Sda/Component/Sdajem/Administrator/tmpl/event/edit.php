@@ -24,7 +24,8 @@ $this->useCoreUI        = true;
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
         ->useScript('inlinehelp')
-        ->useScript('form.validate');
+        ->useScript('form.validate')
+        ->useScript('com_sdajem.calendar');
 
 $layout = 'edit';
 $tmpl   = $input->get('tmpl', '', 'cmd') === 'component' ? '&tmpl=component' : '';
@@ -113,6 +114,7 @@ echo Route::_('?option=com_sdajem&layout=' . $layout . $tmpl . '&id=' . (int) $t
         echo HTMLHelper::_('uitab.endTabSet'); ?>
     </div>
     <input type="hidden" name="task" value="">
+    <input type="hidden" id="dateOffset" name="dateOffset" value="<?php echo $this->dateOffset; ?>">
     <?php
     echo HTMLHelper::_('form.token'); ?>
 </form>
