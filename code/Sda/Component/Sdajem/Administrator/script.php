@@ -238,6 +238,7 @@ return new class () implements ServiceProviderInterface {
 					$newParams->send_mail_attending_cancel = $currentParams->send_mail_attending_cancel ?? 0;
 					$newParams->cancel_mail_text = $currentParams->cancel_mail_text ?? 'Canceled';
 					$newParams->display_name = $currentParams->display_name ?? 'username';
+					$newParams->dateOffset = $currentParams->dateOffset ?? 1;
 
 					if ($newParams != $currentParams)
 					{

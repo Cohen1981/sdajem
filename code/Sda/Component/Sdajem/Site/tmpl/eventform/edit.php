@@ -98,6 +98,7 @@ $wa->useScript('com_sdajem.calendar');
         <div class="mb-2 row g-4">
             <input type="hidden" name="return" value="<?php echo $this->returnPageEdit; ?>">
             <input type="hidden" name="task" value=""/>
+            <input type="hidden" id="dateOffset" name="dateOffset" value="<?php echo $this->dateOffset; ?>"/>
             <?php echo HTMLHelper::_('form.token'); ?>
         </div>
     </form>

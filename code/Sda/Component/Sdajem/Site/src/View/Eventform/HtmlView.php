@@ -68,6 +68,12 @@ class HtmlView extends BaseHtmlView
 	protected $params;
 
 	/**
+	 * @var int Offset between start and end date
+	 * @since version 2.4.2
+	 */
+	public int $dateOffset;
+
+	/**
 	 * Execute and display a template script.
 	 *
 	 * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
@@ -98,6 +104,8 @@ class HtmlView extends BaseHtmlView
 
 		$this->form->setFieldAttribute('sda_events_use_planer', 'default', $usePlaner, 'params');
 		$this->form->setFieldAttribute('use_fittings', 'default', $useFitting, 'params');
+
+		$this->dateOffset = (int) $this->state->get('params')->get('dateOffset', 0);
 
 		if (empty($this->item->id))
 		{

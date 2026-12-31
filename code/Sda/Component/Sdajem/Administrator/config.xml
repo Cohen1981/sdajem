@@ -39,11 +39,35 @@
                 default=""
         />
     </fieldset>
+
+    <fieldset
+            name="events"
+            label="COM_SDAJEM_FIELDS_EVENTS_CONFIG"
+            >
+        <field
+                name="sda_show_old_events"
+                type="list"
+                label="COM_SDAJEM_FIELD_SHOW_OLD_EVENTS_LABEL"
+                default="0"
+                description="COM_SDAJEM_FIELD_SHOW_OLD_EVENTS_DESC"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+
     <fieldset
             name="event"
             label="COM_SDAJEM_FIELDS_EVENT_CONFIG"
             description="COM_SDAJEM_FIELDS_EVENT_CONFIG_DESC"
     >
+        <field
+                name="dateOffset"
+                type="number"
+                label="COM_SDAJEM_FIELD_DATE_OFFSET_LABEL"
+                default="1"
+                description="COM_SDAJEM_FIELD_DATE_OFFSET_DESC"
+        />
         <field
                 name="sda_use_attending"
                 type="list"
@@ -103,16 +127,6 @@
                 label="COM_SDAJEM_FIELD_USE_LOCATION_LABEL"
                 default="1"
                 description="COM_SDAJEM_FIELD_USE_LOCATION_DESC"
-        >
-            <option value="0">JNO</option>
-            <option value="1">JYES</option>
-        </field>
-        <field
-                name="sda_show_old_events"
-                type="list"
-                label="COM_SDAJEM_FIELD_SHOW_OLD_EVENTS_LABEL"
-                default="0"
-                description="COM_SDAJEM_FIELD_SHOW_OLD_EVENTS_DESC"
         >
             <option value="0">JNO</option>
             <option value="1">JYES</option>

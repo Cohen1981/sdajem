@@ -100,4 +100,12 @@
             <item>displaying registerUntil broke calendar view</item>
         </fix>
     </changelog>
+    <changelog>
+        <element>com_sdajem</element>
+        <type>component</type>
+        <version>2.4.2</version>
+        <change>
+            <item>Added configuration option for date offset</item>
+        </change>
+    </changelog>
 </changelogs>

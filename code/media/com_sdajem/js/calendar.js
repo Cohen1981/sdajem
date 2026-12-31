@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     const startInput = document.getElementById('jform_startDateTime');
     const endInput = document.getElementById('jform_endDateTime');
+
     if (!startInput || !endInput) return;
 
     const endCalendarWrapper = endInput.closest('.field-calendar');
+    const dateOffset = document.getElementById('dateOffset');
 
     // Helper: Erkennt automatisch ISO (YYYY-MM-DD) und Euro (dd.mm.YYYY) Formate
     const parseFlexibleDateTime = (str) => {
@@ -58,8 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetDate = parseFlexibleDateTime(rawDateTime);
         if (!targetDate || isNaN(targetDate.getTime())) return;
 
-        // Offset: 2 Tage hinzufügen
-        targetDate.setDate(targetDate.getDate() + 2);
+        // Offset: x Tage hinzufügen
+        targetDate.setDate(targetDate.getDate() + Math.round(dateOffset.value));
 
         const formattedEuro = formatEuroDateTime(targetDate);
         const formattedIso = formatIsoDateTime(targetDate);
